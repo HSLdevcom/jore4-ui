@@ -38,12 +38,6 @@ export type ResultSelection = {
   readonly excluded: ReadonlyArray<string>;
 };
 
-export const defaultResultSelection: ResultSelection = {
-  selectionState: 'ALL_SELECTED',
-  included: [],
-  excluded: [],
-};
-
 export type KnownFlatIds = {
   readonly listingMode: 'flat';
   // We only need a single flat list of ids.

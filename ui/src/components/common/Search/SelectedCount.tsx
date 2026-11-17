@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { twMerge } from 'tailwind-merge';
 import { ResultSelection } from './ResultSelection';
 
+const testIds = { selected: 'RouteSearch::Results::SelectedCount' };
+
 function getSelectedCount(
   resultSelection: ResultSelection,
   resultCount: number,
@@ -42,6 +44,7 @@ export const SelectedCount: FC<SelectedCountProps> = ({
         'flex h-7 min-w-25 items-center justify-center rounded bg-background px-2 text-sm',
         className,
       )}
+      data-testid={testIds.selected}
     >
       {t(($) => $.selected, { count: selectedCount })}
     </div>

@@ -1834,5 +1834,35 @@
       "toggleRouteVisibility": "Show route {{routeLabel}} {{direction}} on the map",
       "routeStopsOverlayRowActions": "More actions for stop {{stopLabel}}"
     }
+  },
+  "routeSearch": {
+    "fieldLabels": {
+      "query": "Search",
+      "transportModes": "Transport Mode",
+      "priorities": "Priority",
+      "typesOfLines": "Line Type"
+    },
+    "line": {
+      "lastChangedBy": "Changed by: {{name}} | Comment: {{versionComment}}"
+    },
+    "route": {
+      "versionComment": "Comment: {{versionComment}}",
+      "selectForExport": "Select route {{identifier}} for export",
+      "routeTimetables": "Route Timetables"
+    },
+    "results": {
+      "resultCount": "{{count}} search result",
+      "resultCount_other": "{{count}} search results",
+
+      "failedToFetch": "Failed to fetch routes! Reason: {{reason}}",
+      "tryToRefetch": "Try to refetch"
+    },
+    "sortBy": {
+      "label": "Label",
+      "name": "Name",
+      "validityStart": "Valid from",
+      "validityEnd": "Valid till",
+      "changed": "Changed"
+    }
   }
 }

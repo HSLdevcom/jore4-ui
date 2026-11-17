@@ -1,0 +1,7 @@
+export enum SortRoutesBy {
+  LABEL = 'LABEL',
+  NAME = 'NAME',
+  VALIDITY_START = 'VALIDITY_START',
+  VALIDITY_END = 'VALIDITY_END',
+  CHANGED = 'CHANGED',
+}

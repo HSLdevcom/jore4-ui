@@ -24,6 +24,7 @@ type DirectionBadgeProps = {
   readonly className?: string;
   readonly vehicleMode?: ReusableComponentsVehicleModeEnum;
   readonly lineType?: RouteTypeOfLineEnum;
+  readonly testId?: string;
 };
 
 export const DirectionBadge: FC<DirectionBadgeProps> = ({
@@ -31,6 +32,7 @@ export const DirectionBadge: FC<DirectionBadgeProps> = ({
   className,
   vehicleMode,
   lineType,
+  testId = testIds.container,
 }) => {
   const { t } = useTranslation();
 
@@ -43,7 +45,7 @@ export const DirectionBadge: FC<DirectionBadgeProps> = ({
   return (
     <span
       title={directionText}
-      data-testid={testIds.container}
+      data-testid={testId}
       className={twMerge(
         'flex h-9 w-9 items-center justify-center text-2xl font-bold text-white',
         backgroundColor,

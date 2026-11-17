@@ -3,7 +3,7 @@ type IsSelectedOptions = {
   readonly considerAll: boolean;
 };
 
-export class MultiselectDropDown {
+export class MultiselectDropDown<OptionEnum extends string = string> {
   readonly baseId: string;
 
   constructor(baseId: string) {
@@ -22,11 +22,14 @@ export class MultiselectDropDown {
     this.getDropdown().click();
   }
 
-  toggleOption(option: string) {
+  toggleOption(option: OptionEnum | string) {
     this.getOption(option).click();
   }
 
-  isSelected(option: string, options: Partial<IsSelectedOptions> = {}) {
+  isSelected(
+    option: OptionEnum | string,
+    options: Partial<IsSelectedOptions> = {},
+  ) {
     const { isSelected = true, considerAll = false } = options;
 
     if (!considerAll) {
@@ -46,7 +49,7 @@ export class MultiselectDropDown {
     }
   }
 
-  isNotSelected(option: string, considerAll = false) {
+  isNotSelected(option: OptionEnum | string, considerAll = false) {
     this.isSelected(option, { isSelected: false, considerAll });
   }
 

@@ -16,7 +16,8 @@ import {
   assertIsAKnownIds,
   assertIsAResultSelection,
   assertIsAnArrayOfStrings,
-  defaultResultSelection,
+  defaultAllSelectedResultSelection,
+  defaultNoneSelectedResultSelection,
 } from '../ResultSelection';
 import {
   FiltersShape,
@@ -96,12 +97,21 @@ export function makeDefaultValues<
   };
 }
 
-export const defaultSearchPageHistoryState: SearchPageHistoryState = {
-  searchIsExpanded: false,
-  selectedGroups: [],
-  resultSelection: defaultResultSelection,
-  knownStopIds: { listingMode: 'flat', ids: [] },
-};
+export const defaultSearchPageAllSelectedHistoryState: SearchPageHistoryState =
+  {
+    searchIsExpanded: false,
+    selectedGroups: [],
+    resultSelection: defaultAllSelectedResultSelection,
+    knownStopIds: { listingMode: 'flat', ids: [] },
+  };
+
+export const defaultSearchPageNoneSelectedHistoryState: SearchPageHistoryState =
+  {
+    searchIsExpanded: false,
+    selectedGroups: [],
+    resultSelection: defaultNoneSelectedResultSelection,
+    knownStopIds: { listingMode: 'flat', ids: [] },
+  };
 
 export function assertHistoryStateShape(
   state: SimpleRecord,
@@ -202,6 +212,7 @@ export function useSearchPageRouterState<
   serializers: UrlStateSerializers<SearchPageUrlFlatState<Filters, SortBy>>,
   deserializers: UrlStateDeserializers<SearchPageUrlFlatState<Filters, SortBy>>,
   defaultValues: SearchPageUrlFlatState<Filters, SortBy>,
+  defaultHistoryValues: SearchPageHistoryState,
 ) {
   const {
     state: { search, history },
@@ -217,7 +228,7 @@ export function useSearchPageRouterState<
       defaultValues,
     },
     history: {
-      defaultValues: defaultSearchPageHistoryState,
+      defaultValues: defaultHistoryValues,
       assertShape: assertHistoryStateShape,
     },
   });

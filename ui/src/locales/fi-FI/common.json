@@ -1834,5 +1834,40 @@
       "toggleRouteVisibility": "Näytä reitti {{routeLabel}} {{direction}} kartalla",
       "routeStopsOverlayRowActions": "Lisää toimintoja pysäkille {{stopLabel}}"
     }
+  },
+  "routeSearch": {
+    "fieldLabels": {
+      "query": "Haku",
+      "transportModes": "Liikennemuoto",
+      "priorities": "Prioriteetti",
+      "typesOfLines": "Linjantyyppi",
+      "searchFor": "Hakukohde"
+    },
+    "searchFor": {
+      "routes": "Reitit",
+      "lines": "Linjat"
+    },
+    "line": {
+      "lastChangedBy": "Muokkaaja: {{name}} | Kommentti: {{versionComment}}"
+    },
+    "route": {
+      "versionComment": "Kommentti: {{versionComment}}",
+      "selectForExport": "Valitse reitti {{identifier}} Hastus-vientiin",
+      "routeTimetables": "Reitin aikataulut"
+    },
+    "results": {
+      "resultCount": "{{count}} hakutulos",
+      "resultCount_other": "{{count}} hakutulosta",
+
+      "failedToFetch": "Reittien noutaminen epäonnistui! Syy: {{reason}}",
+      "tryToRefetch": "Yritä noutaa reitit uudelleen"
+    },
+    "sortBy": {
+      "label": "Tunnus",
+      "name": "Nimi",
+      "validityStart": "Alkaa",
+      "validityEnd": "Päättyy",
+      "changed": "Päivitetty"
+    }
   }
 }

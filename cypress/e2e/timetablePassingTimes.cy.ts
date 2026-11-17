@@ -10,8 +10,7 @@ import { Tag } from '../enums';
 import {
   ObservationDateControl,
   PassingTimesByStopTableRowPassingTime,
-  SearchResultsPage,
-  TimetablesMainPage,
+  RouteSearch,
   VehicleScheduleDetailsPage,
 } from '../pageObjects';
 import { PassingTimesByStopTable } from '../pageObjects/timetables/PassingTimesByStopTable';
@@ -55,9 +54,10 @@ describe('Timetable passing times', { tags: [Tag.Timetables] }, () => {
     { tags: [Tag.Smoke, Tag.HastusImport] },
     () => {
       cy.visit('/timetables');
-      TimetablesMainPage.searchContainer.getSearchInput().type('901{enter}');
-
-      SearchResultsPage.getRouteLineTableRowByLabel('901').click();
+      RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+      RouteSearch.results.route.withinRow('901_1', (row) =>
+        row.getLinkToTimetables().click(),
+      );
 
       ObservationDateControl.setObservationDate('2023-04-29');
 
@@ -138,9 +138,10 @@ describe('Timetable passing times', { tags: [Tag.Timetables] }, () => {
 
   it('Should show arrival times', { tags: [Tag.HastusImport] }, () => {
     cy.visit('/timetables');
-    TimetablesMainPage.searchContainer.getSearchInput().type('901{enter}');
-
-    SearchResultsPage.getRouteLineTableRowByLabel('901').click();
+    RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+    RouteSearch.results.route.withinRow('901_1', (row) =>
+      row.getLinkToTimetables().click(),
+    );
 
     ObservationDateControl.setObservationDate('2023-04-29');
 

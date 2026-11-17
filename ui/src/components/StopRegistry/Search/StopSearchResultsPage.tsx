@@ -5,7 +5,7 @@ import { areEqual } from '../../../utils';
 import { CloseIconButton } from '../../common/Buttons';
 import { OpenDefaultMapButton, PageTitle } from '../../common/Jore';
 import { Container, Row } from '../../common/LayoutComponents';
-import { defaultResultSelection } from '../../common/Search/ResultSelection';
+import { defaultAllSelectedResultSelection } from '../../common/Search/ResultSelection';
 import { StopsByLineSearchResults } from './ByLine';
 import { StopSearchByStopResults } from './ByStop';
 import { StopSearchBar } from './Components';
@@ -110,7 +110,7 @@ const StopSearchResultPageImpl: FC = () => {
     });
     setHistoryState((p) => ({
       ...p,
-      resultSelection: defaultResultSelection,
+      resultSelection: defaultAllSelectedResultSelection,
       selectedGroups: [],
       knownStopIds: resultWillBeGrouped(nextFilters)
         ? { listingMode: 'grouped', ids: [], groups: {} }

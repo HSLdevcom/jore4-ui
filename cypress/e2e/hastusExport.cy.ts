@@ -1,3 +1,4 @@
+import { Priority } from '@hsl/jore4-test-db-manager/dist/CypressSpecExports';
 import {
   buildInfraLinksAlongRoute,
   buildStopsOnInfraLinks,
@@ -6,12 +7,10 @@ import {
 } from '../datasets/base';
 import { Tag } from '../enums';
 import {
-  ExportToolBar,
   LineDetailsPage,
   LineRouteList,
   Navbar,
-  RouteLineTableRow,
-  RoutesAndLinesPage,
+  RouteSearch,
   TimingSettingsForm,
   Toast,
 } from '../pageObjects';
@@ -61,14 +60,15 @@ describe('Hastus export', { tags: [Tag.HastusExport] }, () => {
     // 'should export route', since there is only one route within this line. So should skip until
     // we have more data.
     it('Should export a line', { tags: [Tag.Lines, Tag.Smoke] }, () => {
-      cy.visit('/routes');
+      cy.visit('/routes/search?query=901&priorities=10');
 
-      RoutesAndLinesPage.searchContainer.getSearchInput().type('901{enter}');
-      RoutesAndLinesPage.exportToolBar.getToggleSelectingButton().click();
-      RoutesAndLinesPage.routeLineTableRow
-        .getRouteLineTableRowCheckbox('901')
-        .check();
-      RoutesAndLinesPage.exportToolBar.getExportSelectedButton().click();
+      RouteSearch.results.line.withinLine('901', (line) => {
+        line.getSelectAll().should('not.be.checked');
+        line.getSelectAll().click();
+        line.getSelectAll().should('be.checked');
+      });
+
+      RouteSearch.results.getExportToHastus().click();
       cy.wait('@hastusExport').its('response.statusCode').should('equal', 200);
       cy.readFile(exportFilePath).then((exportedFile) => {
         cy.readFile(comparisonRouteExportFilePath).should('eq', exportedFile);
@@ -77,12 +77,15 @@ describe('Hastus export', { tags: [Tag.HastusExport] }, () => {
 
     it('Should export a route', { tags: [Tag.Routes] }, () => {
       // Skip searching via UI
-      cy.visit('/routes/search?query=901&priorities=10&displayedType=routes');
-      RoutesAndLinesPage.exportToolBar.getToggleSelectingButton().click();
-      RoutesAndLinesPage.routeLineTableRow
-        .getRouteLineTableRowCheckbox('901')
-        .check();
-      RoutesAndLinesPage.exportToolBar.getExportSelectedButton().click();
+      cy.visit('/routes/search?query=901&priorities=10');
+
+      RouteSearch.results.line.withinLineRoute('901', '901_1', (row) => {
+        row.getSelect().should('not.be.checked');
+        row.getSelect().click();
+        row.getSelect().should('be.checked');
+      });
+
+      RouteSearch.results.getExportToHastus().click();
       cy.wait('@hastusExport').its('response.statusCode').should('equal', 200);
       cy.readFile(exportFilePath).then((exportedFile) => {
         cy.readFile(comparisonRouteExportFilePath).should('eq', exportedFile);
@@ -119,13 +122,19 @@ describe('Hastus export', { tags: [Tag.HastusExport] }, () => {
         TimingSettingsForm.getSavebutton().click();
 
         Navbar.getRoutesAndLinesLink().click();
-        RoutesAndLinesPage.searchContainer.getSearchInput().type('901{enter}');
+        RouteSearch.basicFilters.extraFilters.getChevronToggle().click();
+        RouteSearch.extraFilters.priorityFilter.setSelection(Priority.Standard);
+        RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
 
-        ExportToolBar.getToggleSelectingButton().click();
-        RouteLineTableRow.getRouteLineTableRowCheckbox('901').check();
-        ExportToolBar.getExportSelectedButton().click();
+        RouteSearch.results.line.withinLineRoute('901', '901_1', (row) => {
+          row.getSelect().should('not.be.checked');
+          row.getSelect().click();
+          row.getSelect().should('be.checked');
+        });
+
+        RouteSearch.results.getExportToHastus().click();
         Toast.expectDangerToast(
-          'Seuraavia reittejä ei voida viedä: 901 (outbound). Ensimmäisen ja viimeisen pysäkin täytyy olla asetettuna käyttämään Hastus-paikkaa.',
+          'Seuraavia reittejä ei voida viedä: 901 1️⃣. Ensimmäisen ja viimeisen pysäkin täytyy olla asetettuna käyttämään Hastus-paikkaa.',
         );
       },
     );
@@ -155,14 +164,21 @@ describe('Hastus export', { tags: [Tag.HastusExport] }, () => {
         );
         TimingSettingsForm.getIsUsedAsTimingPointCheckbox().click();
         TimingSettingsForm.getSavebutton().click();
-        Navbar.getRoutesAndLinesLink().click();
-        RoutesAndLinesPage.searchContainer.getSearchInput().type('901{enter}');
 
-        ExportToolBar.getToggleSelectingButton().click();
-        RouteLineTableRow.getRouteLineTableRowCheckbox('901').check();
-        ExportToolBar.getExportSelectedButton().click();
+        Navbar.getRoutesAndLinesLink().click();
+        RouteSearch.basicFilters.extraFilters.getChevronToggle().click();
+        RouteSearch.extraFilters.priorityFilter.setSelection(Priority.Standard);
+        RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+
+        RouteSearch.results.line.withinLineRoute('901', '901_1', (row) => {
+          row.getSelect().should('not.be.checked');
+          row.getSelect().click();
+          row.getSelect().should('be.checked');
+        });
+
+        RouteSearch.results.getExportToHastus().click();
         Toast.expectDangerToast(
-          'Seuraavia reittejä ei voida viedä: 901 (outbound). Ensimmäisen ja viimeisen pysäkin täytyy olla asetettuna käyttämään Hastus-paikkaa.',
+          'Seuraavia reittejä ei voida viedä: 901 1️⃣. Ensimmäisen ja viimeisen pysäkin täytyy olla asetettuna käyttämään Hastus-paikkaa.',
         );
       },
     );
@@ -209,14 +225,21 @@ describe('Hastus export', { tags: [Tag.HastusExport] }, () => {
         );
         TimingSettingsForm.getIsUsedAsTimingPointCheckbox().click();
         TimingSettingsForm.getSavebutton().click();
-        Navbar.getRoutesAndLinesLink().click();
-        RoutesAndLinesPage.searchContainer.getSearchInput().type('901{enter}');
 
-        ExportToolBar.getToggleSelectingButton().click();
-        RouteLineTableRow.getRouteLineTableRowCheckbox('901').check();
-        ExportToolBar.getExportSelectedButton().click();
+        Navbar.getRoutesAndLinesLink().click();
+        RouteSearch.basicFilters.extraFilters.getChevronToggle().click();
+        RouteSearch.extraFilters.priorityFilter.setSelection(Priority.Standard);
+        RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+
+        RouteSearch.results.line.withinLineRoute('901', '901_1', (row) => {
+          row.getSelect().should('not.be.checked');
+          row.getSelect().click();
+          row.getSelect().should('be.checked');
+        });
+
+        RouteSearch.results.getExportToHastus().click();
         Toast.expectDangerToast(
-          'Seuraavia reittejä ei voida viedä: 901 (outbound). Ensimmäisen ja viimeisen pysäkin täytyy olla asetettuna käyttämään Hastus-paikkaa.',
+          'Seuraavia reittejä ei voida viedä: 901 1️⃣. Ensimmäisen ja viimeisen pysäkin täytyy olla asetettuna käyttämään Hastus-paikkaa.',
         );
       },
     );
