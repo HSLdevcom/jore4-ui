@@ -17,7 +17,7 @@ const noIds: ReadonlyArray<string> = [];
 /**
  * Return a normalized ALL selected state.
  */
-function selectAll(): ResultSelection {
+export function selectAll(): ResultSelection {
   return {
     selectionState: 'ALL_SELECTED',
     excluded: noIds,
@@ -28,7 +28,7 @@ function selectAll(): ResultSelection {
 /**
  * Return a normalized NONE selected state.
  */
-function selectNone(): ResultSelection {
+export function selectNone(): ResultSelection {
   return {
     selectionState: 'NONE_SELECTED',
     excluded: noIds,

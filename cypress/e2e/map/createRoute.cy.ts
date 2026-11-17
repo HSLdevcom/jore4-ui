@@ -241,7 +241,7 @@ describe('Route creation', rootOpts, () => {
       // Check from the line routes overlay that everything is correct
       LineRoutesOverlay.getHeader().should('contain', '901');
       LineRoutesOverlay.getRouteRow('901Y', RouteDirectionEnum.Outbound)
-        .should('contain', '901Y 56')
+        .should('contain', '901Y_56')
         .and('contain', 'Test route');
       RouteStopsOverlay.getRouteStopsOverlayRows().should('have.length', 4);
       RouteStopsOverlay.getNthRouteStopsOverlayRow(0).shouldHaveText(
@@ -399,7 +399,7 @@ describe('Route creation', rootOpts, () => {
 
     LineRoutesOverlay.getHeader().should('contain', '8543');
     LineRoutesOverlay.getRouteRow('1112Y', RouteDirectionEnum.Outbound)
-      .should('contain', '1112Y 56')
+      .should('contain', '1112Y_56')
       .and('contain', 'Test tram route');
     RouteStopsOverlay.getRouteStopsOverlayRows().should('have.length', 2);
     RouteStopsOverlay.getNthRouteStopsOverlayRow(0).shouldHaveText(
@@ -607,7 +607,7 @@ describe('Route creation', rootOpts, () => {
         const [longitude, latitude] = stopCoordinatesByLabel.E2E005;
         MapPage.map.clickAtCoordinates(longitude, latitude);
         MapPage.map.waitForLoadToComplete();
-        RouteStopsOverlay.getHeader().should('contain', '901Y 56');
+        RouteStopsOverlay.getHeader().should('contain', '901Y_56');
       }
 
       const cancelDrawing = () => {
@@ -621,7 +621,7 @@ describe('Route creation', rootOpts, () => {
       cancelDrawing();
       ConfirmationDialog.getCancelButton().click();
       ConfirmationDialog.getConfirmButton().should('not.exist');
-      RouteStopsOverlay.getHeader().should('contain', '901Y 56');
+      RouteStopsOverlay.getHeader().should('contain', '901Y_56');
 
       cancelDrawing();
       ConfirmationDialog.getConfirmButton()
