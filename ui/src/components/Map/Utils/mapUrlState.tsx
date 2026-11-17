@@ -13,7 +13,7 @@ import {
 import { areEqual, memoizeOne } from '../../../utils';
 import {
   ResultSelection,
-  defaultResultSelection,
+  defaultAllSelectedResultSelection,
   selectionStateValues,
 } from '../../common/Search/ResultSelection';
 import {
@@ -53,7 +53,7 @@ type MapUrlFlatState = DisplayedRouteParams &
 const defaultValues: MapUrlFlatState = {
   ...defaultDisplayedRouteParams,
   ...defaultFilters,
-  ...defaultResultSelection,
+  ...defaultAllSelectedResultSelection,
   ...defaultViewPortParams,
 };
 
@@ -238,7 +238,7 @@ const MapUrlStateContext = createContext<ReturnType<typeof useMapUrlState>>({
   state: {
     displayedRoute: defaultDisplayedRouteParams,
     filters: defaultFilters,
-    resultSelection: defaultResultSelection,
+    resultSelection: defaultAllSelectedResultSelection,
     viewPort: defaultViewPortParams,
   },
   setDisplayedRoute: placeHolderMapUrlStateContextFunction,

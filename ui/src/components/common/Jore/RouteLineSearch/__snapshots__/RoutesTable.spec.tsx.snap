@@ -523,8 +523,14 @@ exports[`<RoutesTable /> Renders the table with route data (routes and lines) 1`
                   title=""
                 >
                   <h2>
-                    <b>
-                      1
+                    <b
+                      data-testid="RouteLabel::RouteLabel"
+                    >
+                      <span
+                        data-testid="RouteLabel::RouteLabel::Label"
+                      >
+                        1
+                      </span>
                     </b>
                   </h2>
                   <i
@@ -658,8 +664,14 @@ exports[`<RoutesTable /> Renders the table with route data (timetables) 1`] = `
                   title=""
                 >
                   <h2>
-                    <b>
-                      1
+                    <b
+                      data-testid="RouteLabel::RouteLabel"
+                    >
+                      <span
+                        data-testid="RouteLabel::RouteLabel::Label"
+                      >
+                        1
+                      </span>
                     </b>
                   </h2>
                   <i

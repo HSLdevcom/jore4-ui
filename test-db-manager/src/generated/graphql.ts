@@ -12,6 +12,8 @@ export type Scalars = {
   Boolean: { input: boolean; output: boolean; }
   Int: { input: number; output: number; }
   Float: { input: number; output: number; }
+  _int4: { input: any; output: any; }
+  _text: { input: any; output: any; }
   _uuid: { input: any; output: any; }
   bigint: { input: any; output: any; }
   bytea: { input: any; output: any; }
@@ -5068,12 +5070,28 @@ export type QueryRoot = {
   route_line_change_history_aggregate: RouteLineChangeHistoryAggregate;
   /** fetch data from the table: "route.line_change_history" using primary key columns */
   route_line_change_history_by_pk?: Maybe<RouteLineChangeHistory>;
+  /** fetch data from the table: "route.line_search" */
+  route_line_search: Array<RouteLineSearch>;
+  /** fetch aggregated fields from the table: "route.line_search" */
+  route_line_search_aggregate: RouteLineSearchAggregate;
   /** fetch data from the table: "route.route" */
   route_route: Array<RouteRoute>;
   /** fetch aggregated fields from the table: "route.route" */
   route_route_aggregate: RouteRouteAggregate;
   /** fetch data from the table: "route.route" using primary key columns */
   route_route_by_pk?: Maybe<RouteRoute>;
+  /** fetch data from the table: "route.route_search" */
+  route_route_search: Array<RouteRouteSearch>;
+  /** fetch aggregated fields from the table: "route.route_search" */
+  route_route_search_aggregate: RouteRouteSearchAggregate;
+  /** execute function "route.search_for_lines" which returns "route.line_search" */
+  route_search_for_lines: Array<RouteLineSearch>;
+  /** execute function "route.search_for_lines" and query aggregates on result of table type "route.line_search" */
+  route_search_for_lines_aggregate: RouteLineSearchAggregate;
+  /** execute function "route.search_for_routes" which returns "route.route_search" */
+  route_search_for_routes: Array<RouteRouteSearch>;
+  /** execute function "route.search_for_routes" and query aggregates on result of table type "route.route_search" */
+  route_search_for_routes_aggregate: RouteRouteSearchAggregate;
   /** fetch data from the table: "route.type_of_line" */
   route_type_of_line: Array<RouteTypeOfLine>;
   /** fetch aggregated fields from the table: "route.type_of_line" */
@@ -5544,6 +5562,24 @@ export type QueryRootRouteLineChangeHistoryByPkArgs = {
 };
 
 
+export type QueryRootRouteLineSearchArgs = {
+  distinct_on?: InputMaybe<Array<RouteLineSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteLineSearchOrderBy>>;
+  where?: InputMaybe<RouteLineSearchBoolExp>;
+};
+
+
+export type QueryRootRouteLineSearchAggregateArgs = {
+  distinct_on?: InputMaybe<Array<RouteLineSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteLineSearchOrderBy>>;
+  where?: InputMaybe<RouteLineSearchBoolExp>;
+};
+
+
 export type QueryRootRouteRouteArgs = {
   distinct_on?: InputMaybe<Array<RouteRouteSelectColumn>>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -5564,6 +5600,64 @@ export type QueryRootRouteRouteAggregateArgs = {
 
 export type QueryRootRouteRouteByPkArgs = {
   route_id: Scalars['uuid']['input'];
+};
+
+
+export type QueryRootRouteRouteSearchArgs = {
+  distinct_on?: InputMaybe<Array<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
+};
+
+
+export type QueryRootRouteRouteSearchAggregateArgs = {
+  distinct_on?: InputMaybe<Array<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
+};
+
+
+export type QueryRootRouteSearchForLinesArgs = {
+  args: RouteSearchForLinesArgs;
+  distinct_on?: InputMaybe<Array<RouteLineSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteLineSearchOrderBy>>;
+  where?: InputMaybe<RouteLineSearchBoolExp>;
+};
+
+
+export type QueryRootRouteSearchForLinesAggregateArgs = {
+  args: RouteSearchForLinesArgs;
+  distinct_on?: InputMaybe<Array<RouteLineSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteLineSearchOrderBy>>;
+  where?: InputMaybe<RouteLineSearchBoolExp>;
+};
+
+
+export type QueryRootRouteSearchForRoutesArgs = {
+  args: RouteSearchForRoutesArgs;
+  distinct_on?: InputMaybe<Array<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
+};
+
+
+export type QueryRootRouteSearchForRoutesAggregateArgs = {
+  args: RouteSearchForRoutesArgs;
+  distinct_on?: InputMaybe<Array<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
 };
 
 
@@ -7630,6 +7724,230 @@ export type RouteLinePrependInput = {
   short_name_i18n?: InputMaybe<Scalars['jsonb']['input']>;
 };
 
+/** columns and relationships of "route.line_search" */
+export type RouteLineSearch = {
+  __typename?: 'route_line_search';
+  line_id?: Maybe<Scalars['uuid']['output']>;
+  line_label?: Maybe<Scalars['String']['output']>;
+  line_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  line_last_changed_by?: Maybe<Scalars['String']['output']>;
+  line_name_fi?: Maybe<Scalars['String']['output']>;
+  line_number?: Maybe<Scalars['Int']['output']>;
+  line_primary_vehicle_mode?: Maybe<Scalars['String']['output']>;
+  line_priority?: Maybe<Scalars['Int']['output']>;
+  line_type_of_line?: Maybe<Scalars['String']['output']>;
+  line_validity_end?: Maybe<Scalars['date']['output']>;
+  line_validity_start?: Maybe<Scalars['date']['output']>;
+  line_version_comment?: Maybe<Scalars['String']['output']>;
+};
+
+/** aggregated selection of "route.line_search" */
+export type RouteLineSearchAggregate = {
+  __typename?: 'route_line_search_aggregate';
+  aggregate?: Maybe<RouteLineSearchAggregateFields>;
+  nodes: Array<RouteLineSearch>;
+};
+
+/** aggregate fields of "route.line_search" */
+export type RouteLineSearchAggregateFields = {
+  __typename?: 'route_line_search_aggregate_fields';
+  avg?: Maybe<RouteLineSearchAvgFields>;
+  count: Scalars['Int']['output'];
+  max?: Maybe<RouteLineSearchMaxFields>;
+  min?: Maybe<RouteLineSearchMinFields>;
+  stddev?: Maybe<RouteLineSearchStddevFields>;
+  stddev_pop?: Maybe<RouteLineSearchStddevPopFields>;
+  stddev_samp?: Maybe<RouteLineSearchStddevSampFields>;
+  sum?: Maybe<RouteLineSearchSumFields>;
+  var_pop?: Maybe<RouteLineSearchVarPopFields>;
+  var_samp?: Maybe<RouteLineSearchVarSampFields>;
+  variance?: Maybe<RouteLineSearchVarianceFields>;
+};
+
+
+/** aggregate fields of "route.line_search" */
+export type RouteLineSearchAggregateFieldsCountArgs = {
+  columns?: InputMaybe<Array<RouteLineSearchSelectColumn>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** aggregate avg on columns */
+export type RouteLineSearchAvgFields = {
+  __typename?: 'route_line_search_avg_fields';
+  line_number?: Maybe<Scalars['Float']['output']>;
+  line_priority?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Boolean expression to filter rows from the table "route.line_search". All fields are combined with a logical 'AND'. */
+export type RouteLineSearchBoolExp = {
+  _and?: InputMaybe<Array<RouteLineSearchBoolExp>>;
+  _not?: InputMaybe<RouteLineSearchBoolExp>;
+  _or?: InputMaybe<Array<RouteLineSearchBoolExp>>;
+  line_id?: InputMaybe<UuidComparisonExp>;
+  line_label?: InputMaybe<StringComparisonExp>;
+  line_last_changed?: InputMaybe<TimestamptzComparisonExp>;
+  line_last_changed_by?: InputMaybe<StringComparisonExp>;
+  line_name_fi?: InputMaybe<StringComparisonExp>;
+  line_number?: InputMaybe<IntComparisonExp>;
+  line_primary_vehicle_mode?: InputMaybe<StringComparisonExp>;
+  line_priority?: InputMaybe<IntComparisonExp>;
+  line_type_of_line?: InputMaybe<StringComparisonExp>;
+  line_validity_end?: InputMaybe<DateComparisonExp>;
+  line_validity_start?: InputMaybe<DateComparisonExp>;
+  line_version_comment?: InputMaybe<StringComparisonExp>;
+};
+
+/** aggregate max on columns */
+export type RouteLineSearchMaxFields = {
+  __typename?: 'route_line_search_max_fields';
+  line_id?: Maybe<Scalars['uuid']['output']>;
+  line_label?: Maybe<Scalars['String']['output']>;
+  line_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  line_last_changed_by?: Maybe<Scalars['String']['output']>;
+  line_name_fi?: Maybe<Scalars['String']['output']>;
+  line_number?: Maybe<Scalars['Int']['output']>;
+  line_primary_vehicle_mode?: Maybe<Scalars['String']['output']>;
+  line_priority?: Maybe<Scalars['Int']['output']>;
+  line_type_of_line?: Maybe<Scalars['String']['output']>;
+  line_validity_end?: Maybe<Scalars['date']['output']>;
+  line_validity_start?: Maybe<Scalars['date']['output']>;
+  line_version_comment?: Maybe<Scalars['String']['output']>;
+};
+
+/** aggregate min on columns */
+export type RouteLineSearchMinFields = {
+  __typename?: 'route_line_search_min_fields';
+  line_id?: Maybe<Scalars['uuid']['output']>;
+  line_label?: Maybe<Scalars['String']['output']>;
+  line_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  line_last_changed_by?: Maybe<Scalars['String']['output']>;
+  line_name_fi?: Maybe<Scalars['String']['output']>;
+  line_number?: Maybe<Scalars['Int']['output']>;
+  line_primary_vehicle_mode?: Maybe<Scalars['String']['output']>;
+  line_priority?: Maybe<Scalars['Int']['output']>;
+  line_type_of_line?: Maybe<Scalars['String']['output']>;
+  line_validity_end?: Maybe<Scalars['date']['output']>;
+  line_validity_start?: Maybe<Scalars['date']['output']>;
+  line_version_comment?: Maybe<Scalars['String']['output']>;
+};
+
+/** Ordering options when selecting data from "route.line_search". */
+export type RouteLineSearchOrderBy = {
+  line_id?: InputMaybe<OrderBy>;
+  line_label?: InputMaybe<OrderBy>;
+  line_last_changed?: InputMaybe<OrderBy>;
+  line_last_changed_by?: InputMaybe<OrderBy>;
+  line_name_fi?: InputMaybe<OrderBy>;
+  line_number?: InputMaybe<OrderBy>;
+  line_primary_vehicle_mode?: InputMaybe<OrderBy>;
+  line_priority?: InputMaybe<OrderBy>;
+  line_type_of_line?: InputMaybe<OrderBy>;
+  line_validity_end?: InputMaybe<OrderBy>;
+  line_validity_start?: InputMaybe<OrderBy>;
+  line_version_comment?: InputMaybe<OrderBy>;
+};
+
+/** select columns of table "route.line_search" */
+export enum RouteLineSearchSelectColumn {
+  /** column name */
+  LineId = 'line_id',
+  /** column name */
+  LineLabel = 'line_label',
+  /** column name */
+  LineLastChanged = 'line_last_changed',
+  /** column name */
+  LineLastChangedBy = 'line_last_changed_by',
+  /** column name */
+  LineNameFi = 'line_name_fi',
+  /** column name */
+  LineNumber = 'line_number',
+  /** column name */
+  LinePrimaryVehicleMode = 'line_primary_vehicle_mode',
+  /** column name */
+  LinePriority = 'line_priority',
+  /** column name */
+  LineTypeOfLine = 'line_type_of_line',
+  /** column name */
+  LineValidityEnd = 'line_validity_end',
+  /** column name */
+  LineValidityStart = 'line_validity_start',
+  /** column name */
+  LineVersionComment = 'line_version_comment'
+}
+
+/** aggregate stddev on columns */
+export type RouteLineSearchStddevFields = {
+  __typename?: 'route_line_search_stddev_fields';
+  line_number?: Maybe<Scalars['Float']['output']>;
+  line_priority?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_pop on columns */
+export type RouteLineSearchStddevPopFields = {
+  __typename?: 'route_line_search_stddev_pop_fields';
+  line_number?: Maybe<Scalars['Float']['output']>;
+  line_priority?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_samp on columns */
+export type RouteLineSearchStddevSampFields = {
+  __typename?: 'route_line_search_stddev_samp_fields';
+  line_number?: Maybe<Scalars['Float']['output']>;
+  line_priority?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Streaming cursor of the table "route_line_search" */
+export type RouteLineSearchStreamCursorInput = {
+  /** Stream column input with initial value */
+  initial_value: RouteLineSearchStreamCursorValueInput;
+  /** cursor ordering */
+  ordering?: InputMaybe<CursorOrdering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type RouteLineSearchStreamCursorValueInput = {
+  line_id?: InputMaybe<Scalars['uuid']['input']>;
+  line_label?: InputMaybe<Scalars['String']['input']>;
+  line_last_changed?: InputMaybe<Scalars['timestamptz']['input']>;
+  line_last_changed_by?: InputMaybe<Scalars['String']['input']>;
+  line_name_fi?: InputMaybe<Scalars['String']['input']>;
+  line_number?: InputMaybe<Scalars['Int']['input']>;
+  line_primary_vehicle_mode?: InputMaybe<Scalars['String']['input']>;
+  line_priority?: InputMaybe<Scalars['Int']['input']>;
+  line_type_of_line?: InputMaybe<Scalars['String']['input']>;
+  line_validity_end?: InputMaybe<Scalars['date']['input']>;
+  line_validity_start?: InputMaybe<Scalars['date']['input']>;
+  line_version_comment?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregate sum on columns */
+export type RouteLineSearchSumFields = {
+  __typename?: 'route_line_search_sum_fields';
+  line_number?: Maybe<Scalars['Int']['output']>;
+  line_priority?: Maybe<Scalars['Int']['output']>;
+};
+
+/** aggregate var_pop on columns */
+export type RouteLineSearchVarPopFields = {
+  __typename?: 'route_line_search_var_pop_fields';
+  line_number?: Maybe<Scalars['Float']['output']>;
+  line_priority?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate var_samp on columns */
+export type RouteLineSearchVarSampFields = {
+  __typename?: 'route_line_search_var_samp_fields';
+  line_number?: Maybe<Scalars['Float']['output']>;
+  line_priority?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate variance on columns */
+export type RouteLineSearchVarianceFields = {
+  __typename?: 'route_line_search_variance_fields';
+  line_number?: Maybe<Scalars['Float']['output']>;
+  line_priority?: Maybe<Scalars['Float']['output']>;
+};
+
 /** select columns of table "route.line" */
 export enum RouteLineSelectColumn {
   /** column name */
@@ -8378,6 +8696,369 @@ export type RouteRoutePrependInput = {
   origin_short_name_i18n?: InputMaybe<Scalars['jsonb']['input']>;
 };
 
+/** columns and relationships of "route.route_search" */
+export type RouteRouteSearch = {
+  __typename?: 'route_route_search';
+  /** An array relationship */
+  journey_patterns: Array<JourneyPatternJourneyPattern>;
+  /** An aggregate relationship */
+  journey_patterns_aggregate: JourneyPatternJourneyPatternAggregate;
+  line_id?: Maybe<Scalars['uuid']['output']>;
+  line_label?: Maybe<Scalars['String']['output']>;
+  line_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  line_last_changed_by?: Maybe<Scalars['String']['output']>;
+  line_name_fi?: Maybe<Scalars['String']['output']>;
+  line_number?: Maybe<Scalars['Int']['output']>;
+  line_primary_vehicle_mode?: Maybe<Scalars['String']['output']>;
+  line_priority?: Maybe<Scalars['Int']['output']>;
+  line_type_of_line?: Maybe<Scalars['String']['output']>;
+  line_validity_end?: Maybe<Scalars['date']['output']>;
+  line_validity_start?: Maybe<Scalars['date']['output']>;
+  line_version_comment?: Maybe<Scalars['String']['output']>;
+  route_direction?: Maybe<Scalars['String']['output']>;
+  route_id?: Maybe<Scalars['uuid']['output']>;
+  route_label?: Maybe<Scalars['String']['output']>;
+  route_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  route_last_changed_by?: Maybe<Scalars['String']['output']>;
+  route_name_fi?: Maybe<Scalars['String']['output']>;
+  route_priority?: Maybe<Scalars['Int']['output']>;
+  route_unique_label?: Maybe<Scalars['String']['output']>;
+  route_validity_end?: Maybe<Scalars['date']['output']>;
+  route_validity_start?: Maybe<Scalars['date']['output']>;
+  route_variant?: Maybe<Scalars['smallint']['output']>;
+  route_version_comment?: Maybe<Scalars['String']['output']>;
+};
+
+
+/** columns and relationships of "route.route_search" */
+export type RouteRouteSearchJourneyPatternsArgs = {
+  distinct_on?: InputMaybe<Array<JourneyPatternJourneyPatternSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<JourneyPatternJourneyPatternOrderBy>>;
+  where?: InputMaybe<JourneyPatternJourneyPatternBoolExp>;
+};
+
+
+/** columns and relationships of "route.route_search" */
+export type RouteRouteSearchJourneyPatternsAggregateArgs = {
+  distinct_on?: InputMaybe<Array<JourneyPatternJourneyPatternSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<JourneyPatternJourneyPatternOrderBy>>;
+  where?: InputMaybe<JourneyPatternJourneyPatternBoolExp>;
+};
+
+/** aggregated selection of "route.route_search" */
+export type RouteRouteSearchAggregate = {
+  __typename?: 'route_route_search_aggregate';
+  aggregate?: Maybe<RouteRouteSearchAggregateFields>;
+  nodes: Array<RouteRouteSearch>;
+};
+
+/** aggregate fields of "route.route_search" */
+export type RouteRouteSearchAggregateFields = {
+  __typename?: 'route_route_search_aggregate_fields';
+  avg?: Maybe<RouteRouteSearchAvgFields>;
+  count: Scalars['Int']['output'];
+  max?: Maybe<RouteRouteSearchMaxFields>;
+  min?: Maybe<RouteRouteSearchMinFields>;
+  stddev?: Maybe<RouteRouteSearchStddevFields>;
+  stddev_pop?: Maybe<RouteRouteSearchStddevPopFields>;
+  stddev_samp?: Maybe<RouteRouteSearchStddevSampFields>;
+  sum?: Maybe<RouteRouteSearchSumFields>;
+  var_pop?: Maybe<RouteRouteSearchVarPopFields>;
+  var_samp?: Maybe<RouteRouteSearchVarSampFields>;
+  variance?: Maybe<RouteRouteSearchVarianceFields>;
+};
+
+
+/** aggregate fields of "route.route_search" */
+export type RouteRouteSearchAggregateFieldsCountArgs = {
+  columns?: InputMaybe<Array<RouteRouteSearchSelectColumn>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** aggregate avg on columns */
+export type RouteRouteSearchAvgFields = {
+  __typename?: 'route_route_search_avg_fields';
+  line_number?: Maybe<Scalars['Float']['output']>;
+  line_priority?: Maybe<Scalars['Float']['output']>;
+  route_priority?: Maybe<Scalars['Float']['output']>;
+  route_variant?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Boolean expression to filter rows from the table "route.route_search". All fields are combined with a logical 'AND'. */
+export type RouteRouteSearchBoolExp = {
+  _and?: InputMaybe<Array<RouteRouteSearchBoolExp>>;
+  _not?: InputMaybe<RouteRouteSearchBoolExp>;
+  _or?: InputMaybe<Array<RouteRouteSearchBoolExp>>;
+  journey_patterns?: InputMaybe<JourneyPatternJourneyPatternBoolExp>;
+  journey_patterns_aggregate?: InputMaybe<JourneyPatternJourneyPatternAggregateBoolExp>;
+  line_id?: InputMaybe<UuidComparisonExp>;
+  line_label?: InputMaybe<StringComparisonExp>;
+  line_last_changed?: InputMaybe<TimestamptzComparisonExp>;
+  line_last_changed_by?: InputMaybe<StringComparisonExp>;
+  line_name_fi?: InputMaybe<StringComparisonExp>;
+  line_number?: InputMaybe<IntComparisonExp>;
+  line_primary_vehicle_mode?: InputMaybe<StringComparisonExp>;
+  line_priority?: InputMaybe<IntComparisonExp>;
+  line_type_of_line?: InputMaybe<StringComparisonExp>;
+  line_validity_end?: InputMaybe<DateComparisonExp>;
+  line_validity_start?: InputMaybe<DateComparisonExp>;
+  line_version_comment?: InputMaybe<StringComparisonExp>;
+  route_direction?: InputMaybe<StringComparisonExp>;
+  route_id?: InputMaybe<UuidComparisonExp>;
+  route_label?: InputMaybe<StringComparisonExp>;
+  route_last_changed?: InputMaybe<TimestamptzComparisonExp>;
+  route_last_changed_by?: InputMaybe<StringComparisonExp>;
+  route_name_fi?: InputMaybe<StringComparisonExp>;
+  route_priority?: InputMaybe<IntComparisonExp>;
+  route_unique_label?: InputMaybe<StringComparisonExp>;
+  route_validity_end?: InputMaybe<DateComparisonExp>;
+  route_validity_start?: InputMaybe<DateComparisonExp>;
+  route_variant?: InputMaybe<SmallintComparisonExp>;
+  route_version_comment?: InputMaybe<StringComparisonExp>;
+};
+
+/** aggregate max on columns */
+export type RouteRouteSearchMaxFields = {
+  __typename?: 'route_route_search_max_fields';
+  line_id?: Maybe<Scalars['uuid']['output']>;
+  line_label?: Maybe<Scalars['String']['output']>;
+  line_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  line_last_changed_by?: Maybe<Scalars['String']['output']>;
+  line_name_fi?: Maybe<Scalars['String']['output']>;
+  line_number?: Maybe<Scalars['Int']['output']>;
+  line_primary_vehicle_mode?: Maybe<Scalars['String']['output']>;
+  line_priority?: Maybe<Scalars['Int']['output']>;
+  line_type_of_line?: Maybe<Scalars['String']['output']>;
+  line_validity_end?: Maybe<Scalars['date']['output']>;
+  line_validity_start?: Maybe<Scalars['date']['output']>;
+  line_version_comment?: Maybe<Scalars['String']['output']>;
+  route_direction?: Maybe<Scalars['String']['output']>;
+  route_id?: Maybe<Scalars['uuid']['output']>;
+  route_label?: Maybe<Scalars['String']['output']>;
+  route_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  route_last_changed_by?: Maybe<Scalars['String']['output']>;
+  route_name_fi?: Maybe<Scalars['String']['output']>;
+  route_priority?: Maybe<Scalars['Int']['output']>;
+  route_unique_label?: Maybe<Scalars['String']['output']>;
+  route_validity_end?: Maybe<Scalars['date']['output']>;
+  route_validity_start?: Maybe<Scalars['date']['output']>;
+  route_variant?: Maybe<Scalars['smallint']['output']>;
+  route_version_comment?: Maybe<Scalars['String']['output']>;
+};
+
+/** aggregate min on columns */
+export type RouteRouteSearchMinFields = {
+  __typename?: 'route_route_search_min_fields';
+  line_id?: Maybe<Scalars['uuid']['output']>;
+  line_label?: Maybe<Scalars['String']['output']>;
+  line_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  line_last_changed_by?: Maybe<Scalars['String']['output']>;
+  line_name_fi?: Maybe<Scalars['String']['output']>;
+  line_number?: Maybe<Scalars['Int']['output']>;
+  line_primary_vehicle_mode?: Maybe<Scalars['String']['output']>;
+  line_priority?: Maybe<Scalars['Int']['output']>;
+  line_type_of_line?: Maybe<Scalars['String']['output']>;
+  line_validity_end?: Maybe<Scalars['date']['output']>;
+  line_validity_start?: Maybe<Scalars['date']['output']>;
+  line_version_comment?: Maybe<Scalars['String']['output']>;
+  route_direction?: Maybe<Scalars['String']['output']>;
+  route_id?: Maybe<Scalars['uuid']['output']>;
+  route_label?: Maybe<Scalars['String']['output']>;
+  route_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  route_last_changed_by?: Maybe<Scalars['String']['output']>;
+  route_name_fi?: Maybe<Scalars['String']['output']>;
+  route_priority?: Maybe<Scalars['Int']['output']>;
+  route_unique_label?: Maybe<Scalars['String']['output']>;
+  route_validity_end?: Maybe<Scalars['date']['output']>;
+  route_validity_start?: Maybe<Scalars['date']['output']>;
+  route_variant?: Maybe<Scalars['smallint']['output']>;
+  route_version_comment?: Maybe<Scalars['String']['output']>;
+};
+
+/** Ordering options when selecting data from "route.route_search". */
+export type RouteRouteSearchOrderBy = {
+  journey_patterns_aggregate?: InputMaybe<JourneyPatternJourneyPatternAggregateOrderBy>;
+  line_id?: InputMaybe<OrderBy>;
+  line_label?: InputMaybe<OrderBy>;
+  line_last_changed?: InputMaybe<OrderBy>;
+  line_last_changed_by?: InputMaybe<OrderBy>;
+  line_name_fi?: InputMaybe<OrderBy>;
+  line_number?: InputMaybe<OrderBy>;
+  line_primary_vehicle_mode?: InputMaybe<OrderBy>;
+  line_priority?: InputMaybe<OrderBy>;
+  line_type_of_line?: InputMaybe<OrderBy>;
+  line_validity_end?: InputMaybe<OrderBy>;
+  line_validity_start?: InputMaybe<OrderBy>;
+  line_version_comment?: InputMaybe<OrderBy>;
+  route_direction?: InputMaybe<OrderBy>;
+  route_id?: InputMaybe<OrderBy>;
+  route_label?: InputMaybe<OrderBy>;
+  route_last_changed?: InputMaybe<OrderBy>;
+  route_last_changed_by?: InputMaybe<OrderBy>;
+  route_name_fi?: InputMaybe<OrderBy>;
+  route_priority?: InputMaybe<OrderBy>;
+  route_unique_label?: InputMaybe<OrderBy>;
+  route_validity_end?: InputMaybe<OrderBy>;
+  route_validity_start?: InputMaybe<OrderBy>;
+  route_variant?: InputMaybe<OrderBy>;
+  route_version_comment?: InputMaybe<OrderBy>;
+};
+
+/** select columns of table "route.route_search" */
+export enum RouteRouteSearchSelectColumn {
+  /** column name */
+  LineId = 'line_id',
+  /** column name */
+  LineLabel = 'line_label',
+  /** column name */
+  LineLastChanged = 'line_last_changed',
+  /** column name */
+  LineLastChangedBy = 'line_last_changed_by',
+  /** column name */
+  LineNameFi = 'line_name_fi',
+  /** column name */
+  LineNumber = 'line_number',
+  /** column name */
+  LinePrimaryVehicleMode = 'line_primary_vehicle_mode',
+  /** column name */
+  LinePriority = 'line_priority',
+  /** column name */
+  LineTypeOfLine = 'line_type_of_line',
+  /** column name */
+  LineValidityEnd = 'line_validity_end',
+  /** column name */
+  LineValidityStart = 'line_validity_start',
+  /** column name */
+  LineVersionComment = 'line_version_comment',
+  /** column name */
+  RouteDirection = 'route_direction',
+  /** column name */
+  RouteId = 'route_id',
+  /** column name */
+  RouteLabel = 'route_label',
+  /** column name */
+  RouteLastChanged = 'route_last_changed',
+  /** column name */
+  RouteLastChangedBy = 'route_last_changed_by',
+  /** column name */
+  RouteNameFi = 'route_name_fi',
+  /** column name */
+  RoutePriority = 'route_priority',
+  /** column name */
+  RouteUniqueLabel = 'route_unique_label',
+  /** column name */
+  RouteValidityEnd = 'route_validity_end',
+  /** column name */
+  RouteValidityStart = 'route_validity_start',
+  /** column name */
+  RouteVariant = 'route_variant',
+  /** column name */
+  RouteVersionComment = 'route_version_comment'
+}
+
+/** aggregate stddev on columns */
+export type RouteRouteSearchStddevFields = {
+  __typename?: 'route_route_search_stddev_fields';
+  line_number?: Maybe<Scalars['Float']['output']>;
+  line_priority?: Maybe<Scalars['Float']['output']>;
+  route_priority?: Maybe<Scalars['Float']['output']>;
+  route_variant?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_pop on columns */
+export type RouteRouteSearchStddevPopFields = {
+  __typename?: 'route_route_search_stddev_pop_fields';
+  line_number?: Maybe<Scalars['Float']['output']>;
+  line_priority?: Maybe<Scalars['Float']['output']>;
+  route_priority?: Maybe<Scalars['Float']['output']>;
+  route_variant?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_samp on columns */
+export type RouteRouteSearchStddevSampFields = {
+  __typename?: 'route_route_search_stddev_samp_fields';
+  line_number?: Maybe<Scalars['Float']['output']>;
+  line_priority?: Maybe<Scalars['Float']['output']>;
+  route_priority?: Maybe<Scalars['Float']['output']>;
+  route_variant?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Streaming cursor of the table "route_route_search" */
+export type RouteRouteSearchStreamCursorInput = {
+  /** Stream column input with initial value */
+  initial_value: RouteRouteSearchStreamCursorValueInput;
+  /** cursor ordering */
+  ordering?: InputMaybe<CursorOrdering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type RouteRouteSearchStreamCursorValueInput = {
+  line_id?: InputMaybe<Scalars['uuid']['input']>;
+  line_label?: InputMaybe<Scalars['String']['input']>;
+  line_last_changed?: InputMaybe<Scalars['timestamptz']['input']>;
+  line_last_changed_by?: InputMaybe<Scalars['String']['input']>;
+  line_name_fi?: InputMaybe<Scalars['String']['input']>;
+  line_number?: InputMaybe<Scalars['Int']['input']>;
+  line_primary_vehicle_mode?: InputMaybe<Scalars['String']['input']>;
+  line_priority?: InputMaybe<Scalars['Int']['input']>;
+  line_type_of_line?: InputMaybe<Scalars['String']['input']>;
+  line_validity_end?: InputMaybe<Scalars['date']['input']>;
+  line_validity_start?: InputMaybe<Scalars['date']['input']>;
+  line_version_comment?: InputMaybe<Scalars['String']['input']>;
+  route_direction?: InputMaybe<Scalars['String']['input']>;
+  route_id?: InputMaybe<Scalars['uuid']['input']>;
+  route_label?: InputMaybe<Scalars['String']['input']>;
+  route_last_changed?: InputMaybe<Scalars['timestamptz']['input']>;
+  route_last_changed_by?: InputMaybe<Scalars['String']['input']>;
+  route_name_fi?: InputMaybe<Scalars['String']['input']>;
+  route_priority?: InputMaybe<Scalars['Int']['input']>;
+  route_unique_label?: InputMaybe<Scalars['String']['input']>;
+  route_validity_end?: InputMaybe<Scalars['date']['input']>;
+  route_validity_start?: InputMaybe<Scalars['date']['input']>;
+  route_variant?: InputMaybe<Scalars['smallint']['input']>;
+  route_version_comment?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregate sum on columns */
+export type RouteRouteSearchSumFields = {
+  __typename?: 'route_route_search_sum_fields';
+  line_number?: Maybe<Scalars['Int']['output']>;
+  line_priority?: Maybe<Scalars['Int']['output']>;
+  route_priority?: Maybe<Scalars['Int']['output']>;
+  route_variant?: Maybe<Scalars['smallint']['output']>;
+};
+
+/** aggregate var_pop on columns */
+export type RouteRouteSearchVarPopFields = {
+  __typename?: 'route_route_search_var_pop_fields';
+  line_number?: Maybe<Scalars['Float']['output']>;
+  line_priority?: Maybe<Scalars['Float']['output']>;
+  route_priority?: Maybe<Scalars['Float']['output']>;
+  route_variant?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate var_samp on columns */
+export type RouteRouteSearchVarSampFields = {
+  __typename?: 'route_route_search_var_samp_fields';
+  line_number?: Maybe<Scalars['Float']['output']>;
+  line_priority?: Maybe<Scalars['Float']['output']>;
+  route_priority?: Maybe<Scalars['Float']['output']>;
+  route_variant?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate variance on columns */
+export type RouteRouteSearchVarianceFields = {
+  __typename?: 'route_route_search_variance_fields';
+  line_number?: Maybe<Scalars['Float']['output']>;
+  line_priority?: Maybe<Scalars['Float']['output']>;
+  route_priority?: Maybe<Scalars['Float']['output']>;
+  route_variant?: Maybe<Scalars['Float']['output']>;
+};
+
 /** select columns of table "route.route" */
 export enum RouteRouteSelectColumn {
   /** column name */
@@ -8695,6 +9376,23 @@ export type RouteRouteVarianceOrderBy = {
   accounting_distance_in_metres?: InputMaybe<OrderBy>;
   priority?: InputMaybe<OrderBy>;
   variant?: InputMaybe<OrderBy>;
+};
+
+export type RouteSearchForLinesArgs = {
+  observationDate?: InputMaybe<Scalars['date']['input']>;
+  priorities?: InputMaybe<Scalars['_int4']['input']>;
+  query?: InputMaybe<Scalars['String']['input']>;
+  transportationModes?: InputMaybe<Scalars['_text']['input']>;
+  typesOfLines?: InputMaybe<Scalars['_text']['input']>;
+};
+
+export type RouteSearchForRoutesArgs = {
+  observationDate?: InputMaybe<Scalars['date']['input']>;
+  onLineIds?: InputMaybe<Scalars['_uuid']['input']>;
+  priorities?: InputMaybe<Scalars['_int4']['input']>;
+  query?: InputMaybe<Scalars['String']['input']>;
+  transportationModes?: InputMaybe<Scalars['_text']['input']>;
+  typesOfLines?: InputMaybe<Scalars['_text']['input']>;
 };
 
 /** columns and relationships of "route.type_of_line" */
@@ -60961,6 +61659,12 @@ export type SubscriptionRoot = {
   route_line_change_history_by_pk?: Maybe<RouteLineChangeHistory>;
   /** fetch data from the table in a streaming manner: "route.line_change_history" */
   route_line_change_history_stream: Array<RouteLineChangeHistory>;
+  /** fetch data from the table: "route.line_search" */
+  route_line_search: Array<RouteLineSearch>;
+  /** fetch aggregated fields from the table: "route.line_search" */
+  route_line_search_aggregate: RouteLineSearchAggregate;
+  /** fetch data from the table in a streaming manner: "route.line_search" */
+  route_line_search_stream: Array<RouteLineSearch>;
   /** fetch data from the table in a streaming manner: "route.line" */
   route_line_stream: Array<RouteLine>;
   /** fetch data from the table: "route.route" */
@@ -60969,8 +61673,22 @@ export type SubscriptionRoot = {
   route_route_aggregate: RouteRouteAggregate;
   /** fetch data from the table: "route.route" using primary key columns */
   route_route_by_pk?: Maybe<RouteRoute>;
+  /** fetch data from the table: "route.route_search" */
+  route_route_search: Array<RouteRouteSearch>;
+  /** fetch aggregated fields from the table: "route.route_search" */
+  route_route_search_aggregate: RouteRouteSearchAggregate;
+  /** fetch data from the table in a streaming manner: "route.route_search" */
+  route_route_search_stream: Array<RouteRouteSearch>;
   /** fetch data from the table in a streaming manner: "route.route" */
   route_route_stream: Array<RouteRoute>;
+  /** execute function "route.search_for_lines" which returns "route.line_search" */
+  route_search_for_lines: Array<RouteLineSearch>;
+  /** execute function "route.search_for_lines" and query aggregates on result of table type "route.line_search" */
+  route_search_for_lines_aggregate: RouteLineSearchAggregate;
+  /** execute function "route.search_for_routes" which returns "route.route_search" */
+  route_search_for_routes: Array<RouteRouteSearch>;
+  /** execute function "route.search_for_routes" and query aggregates on result of table type "route.route_search" */
+  route_search_for_routes_aggregate: RouteRouteSearchAggregate;
   /** fetch data from the table: "route.type_of_line" */
   route_type_of_line: Array<RouteTypeOfLine>;
   /** fetch aggregated fields from the table: "route.type_of_line" */
@@ -61548,6 +62266,31 @@ export type SubscriptionRootRouteLineChangeHistoryStreamArgs = {
 };
 
 
+export type SubscriptionRootRouteLineSearchArgs = {
+  distinct_on?: InputMaybe<Array<RouteLineSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteLineSearchOrderBy>>;
+  where?: InputMaybe<RouteLineSearchBoolExp>;
+};
+
+
+export type SubscriptionRootRouteLineSearchAggregateArgs = {
+  distinct_on?: InputMaybe<Array<RouteLineSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteLineSearchOrderBy>>;
+  where?: InputMaybe<RouteLineSearchBoolExp>;
+};
+
+
+export type SubscriptionRootRouteLineSearchStreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<RouteLineSearchStreamCursorInput>>;
+  where?: InputMaybe<RouteLineSearchBoolExp>;
+};
+
+
 export type SubscriptionRootRouteLineStreamArgs = {
   batch_size: Scalars['Int']['input'];
   cursor: Array<InputMaybe<RouteLineStreamCursorInput>>;
@@ -61578,10 +62321,75 @@ export type SubscriptionRootRouteRouteByPkArgs = {
 };
 
 
+export type SubscriptionRootRouteRouteSearchArgs = {
+  distinct_on?: InputMaybe<Array<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
+};
+
+
+export type SubscriptionRootRouteRouteSearchAggregateArgs = {
+  distinct_on?: InputMaybe<Array<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
+};
+
+
+export type SubscriptionRootRouteRouteSearchStreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: Array<InputMaybe<RouteRouteSearchStreamCursorInput>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
+};
+
+
 export type SubscriptionRootRouteRouteStreamArgs = {
   batch_size: Scalars['Int']['input'];
   cursor: Array<InputMaybe<RouteRouteStreamCursorInput>>;
   where?: InputMaybe<RouteRouteBoolExp>;
+};
+
+
+export type SubscriptionRootRouteSearchForLinesArgs = {
+  args: RouteSearchForLinesArgs;
+  distinct_on?: InputMaybe<Array<RouteLineSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteLineSearchOrderBy>>;
+  where?: InputMaybe<RouteLineSearchBoolExp>;
+};
+
+
+export type SubscriptionRootRouteSearchForLinesAggregateArgs = {
+  args: RouteSearchForLinesArgs;
+  distinct_on?: InputMaybe<Array<RouteLineSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteLineSearchOrderBy>>;
+  where?: InputMaybe<RouteLineSearchBoolExp>;
+};
+
+
+export type SubscriptionRootRouteSearchForRoutesArgs = {
+  args: RouteSearchForRoutesArgs;
+  distinct_on?: InputMaybe<Array<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
+};
+
+
+export type SubscriptionRootRouteSearchForRoutesAggregateArgs = {
+  args: RouteSearchForRoutesArgs;
+  distinct_on?: InputMaybe<Array<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<Array<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
 };
 
 

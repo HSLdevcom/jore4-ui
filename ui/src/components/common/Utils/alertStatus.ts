@@ -4,7 +4,7 @@ import { Priority, isTemporaryPriority } from '../../../types/enums';
 import { isEndingSoon } from '../../../utils';
 import { DateLike } from '../../../utils/time';
 
-enum AlertLevel {
+export enum AlertLevel {
   NoAlert,
   Basic,
   Warning,

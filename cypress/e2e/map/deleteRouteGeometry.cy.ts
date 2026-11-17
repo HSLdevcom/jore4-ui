@@ -18,9 +18,8 @@ import {
   MapFooter,
   MapPage,
   RouteEditor,
+  RouteSearch,
   RouteStopsOverlay,
-  RoutesAndLinesPage,
-  SearchResultsPage,
 } from '../../pageObjects';
 import { UUID } from '../../types';
 import { SupportedResources, insertToDbHelper } from '../../utils';
@@ -68,13 +67,11 @@ describe(
 
     function openExistingRoute(expectedStops = originalStops) {
       cy.visit('/routes');
-      RoutesAndLinesPage.searchContainer.getSearchInput().type('901{enter}');
-      // Switching result types must not overwrite the pending search query.
-      cy.location('search').should('include', 'query=901');
-      SearchResultsPage.getRoutesResultsButton().click();
-      SearchResultsPage.getShowRouteOnMapButton()
-        .should('have.length', 1)
-        .click();
+      RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+      RouteSearch.results.route.withinRow('901_1', (row) =>
+        row.getOpenOnMap().click(),
+      );
+
       LineRoutesOverlay.getRouteRow(
         '901',
         RouteDirectionEnum.Outbound,

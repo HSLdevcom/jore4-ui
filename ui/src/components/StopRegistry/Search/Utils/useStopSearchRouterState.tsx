@@ -4,6 +4,7 @@ import { ZodArray, ZodTypeAny, z } from 'zod';
 import { AllOptionEnum, NullOptionEnum } from '../../../../utils';
 import {
   SearchPageUrlFlatState,
+  defaultSearchPageAllSelectedHistoryState,
   makeDefaultValues,
   makeDeserializers,
   makeSerializers,
@@ -196,6 +197,7 @@ function useStopSearchRouterStateImpl() {
     serializers,
     deserializers,
     defaultValues,
+    defaultSearchPageAllSelectedHistoryState,
   );
 }
 

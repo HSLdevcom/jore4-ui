@@ -19,8 +19,8 @@ import {
   Map,
   MapItemTypeFiltersOverlay,
   MapObservationDateFiltersOverlay,
+  RouteSearch,
   RouteStopsOverlay,
-  SearchResultsPage,
 } from '../../pageObjects';
 import { UUID } from '../../types';
 import { SupportedResources, insertToDbHelper } from '../../utils';
@@ -62,12 +62,10 @@ const draftRoute = {
 
 function showLineOnMap(label: string, priorities: ReadonlyArray<Priority>) {
   // Skip searching via the UI.
-  cy.visit(
-    `/routes/search?query=${label}&priorities=${priorities.join(',')}&displayedType=lines`,
+  cy.visit(`/routes/search?query=${label}&priorities=${priorities.join(',')}`);
+  RouteSearch.results.route.withinRow({ label, direction: 1 }, (row) =>
+    row.getOpenOnMap().click(),
   );
-  SearchResultsPage.getRouteLineTableRowByLabel(label).within(() => {
-    SearchResultsPage.getShowLineOnMapButton().click();
-  });
   Map.waitForLoadToComplete();
 }
 
@@ -251,7 +249,7 @@ describe(
         LineRoutesOverlay.getRouteRows().should('have.length', 3);
         // The route rows of a variant and its base route share the test id,
         // so assert the variant from the overlay contents.
-        LineRoutesOverlay.getOverlay().should('contain', '901 1');
+        LineRoutesOverlay.getOverlay().should('contain', '901_1');
       });
 
       cy.section('And hidden again when disabled', () => {
