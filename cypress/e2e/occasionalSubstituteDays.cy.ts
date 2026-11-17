@@ -11,9 +11,8 @@ import {
   Navbar,
   ObservationDateControl,
   OccasionalSubstitutePeriodForm,
-  SearchResultsPage,
+  RouteSearch,
   SubstituteDaySettingsPage,
-  TimetablesMainPage,
   Toast,
   VehicleScheduleDetailsPage,
 } from '../pageObjects';
@@ -88,8 +87,10 @@ describe('Occasional substitute operating periods', rootTags, () => {
 
       // Navigate to route's timetable
       Navbar.getTimetablesLink().click();
-      TimetablesMainPage.searchContainer.getSearchInput().type('901{enter}');
-      SearchResultsPage.getRouteLineTableRowByLabel('901').click();
+      RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+      RouteSearch.results.route.withinRow('901_1', (row) =>
+        row.getLinkToTimetables().click(),
+      );
       ObservationDateControl.setObservationDate('2023-03-08');
       VehicleScheduleDetailsPage.getShowAllValidSwitch().click();
 
@@ -139,7 +140,7 @@ describe('Occasional substitute operating periods', rootTags, () => {
 
       // Remove the substitute day
       Navbar.getTimetablesLink().click();
-      TimetablesMainPage.getSettingsButton().click();
+      RouteSearch.getSettingsButton().click();
       SubstituteDaySettingsPage.observationPeriodForm.setStartDate(
         '2023-03-08',
       );
@@ -156,8 +157,10 @@ describe('Occasional substitute operating periods', rootTags, () => {
 
       // Navigate to route's timetable
       Navbar.getTimetablesLink().click();
-      TimetablesMainPage.searchContainer.getSearchInput().type('901{enter}');
-      SearchResultsPage.getRouteLineTableRowByLabel('901').click();
+      RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+      RouteSearch.results.route.withinRow('901_1', (row) =>
+        row.getLinkToTimetables().click(),
+      );
       ObservationDateControl.setObservationDate('2023-03-08');
 
       VehicleScheduleDetailsPage.getRouteSectionByLabelAndDirection(
@@ -222,8 +225,10 @@ describe('Occasional substitute operating periods', rootTags, () => {
 
     // Navigate to route's timetable
     Navbar.getTimetablesLink().click();
-    TimetablesMainPage.searchContainer.getSearchInput().type('901{enter}');
-    SearchResultsPage.getRouteLineTableRowByLabel('901').click();
+    RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+    RouteSearch.results.route.withinRow('901_1', (row) =>
+      row.getLinkToTimetables().click(),
+    );
     ObservationDateControl.setObservationDate('2023-01-21');
 
     VehicleScheduleDetailsPage.getRouteSectionByLabelAndDirection(
@@ -290,8 +295,10 @@ describe('Occasional substitute operating periods', rootTags, () => {
 
     // Navigate to route's timetable
     Navbar.getTimetablesLink().click();
-    TimetablesMainPage.searchContainer.getSearchInput().type('901{enter}');
-    SearchResultsPage.getRouteLineTableRowByLabel('901').click();
+    RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+    RouteSearch.results.route.withinRow('901_1', (row) =>
+      row.getLinkToTimetables().click(),
+    );
     ObservationDateControl.setObservationDate('2023-03-18');
 
     VehicleScheduleDetailsPage.getRouteSectionByLabelAndDirection(

@@ -15,9 +15,8 @@ import {
   PassingTimesByStopTable,
   PassingTimesByStopTableRowPassingTime,
   PreviewTimetablesPage,
+  RouteSearch,
   RouteTimetablesSection,
-  SearchResultsPage,
-  TimetablesMainPage,
   Toast,
   VehicleScheduleDetailsPage,
 } from '../pageObjects';
@@ -94,7 +93,7 @@ describe('Timetable replacement and combination', rootTags, () => {
 
         // Navigate to timetables import and import new timetable that overlaps with the existing
         Navbar.getTimetablesLink().click();
-        TimetablesMainPage.getImportButton().click();
+        RouteSearch.getImportButton().click();
         ImportTimetablesPage.selectFileToImport(IMPORT_FILENAME);
         ImportTimetablesPage.getUploadButton().click();
         Toast.expectSuccessToast(
@@ -108,8 +107,10 @@ describe('Timetable replacement and combination', rootTags, () => {
 
         // Navigate to timetables page
         Navbar.getTimetablesLink().click();
-        TimetablesMainPage.searchContainer.getSearchInput().type('901{enter}');
-        SearchResultsPage.getRouteLineTableRowByLabel('901').click();
+        RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+        RouteSearch.results.route.withinRow('901_1', (row) =>
+          row.getLinkToTimetables().click(),
+        );
 
         // Check that the imported timetable is in effect on the first day of its validity
         ObservationDateControl.setObservationDate('2023-04-01');
@@ -191,7 +192,7 @@ describe('Timetable replacement and combination', rootTags, () => {
 
         // Navigate to timetables import and import new timetable that overlaps with the existing
         Navbar.getTimetablesLink().click();
-        TimetablesMainPage.getImportButton().click();
+        RouteSearch.getImportButton().click();
         ImportTimetablesPage.selectFileToImport(IMPORT_FILENAME);
         ImportTimetablesPage.getUploadButton().click();
         Toast.expectSuccessToast(
@@ -264,7 +265,7 @@ describe('Timetable replacement and combination', rootTags, () => {
 
         // Navigate to timetables import and import new timetable with combine
         Navbar.getTimetablesLink().click();
-        TimetablesMainPage.getImportButton().click();
+        RouteSearch.getImportButton().click();
         ImportTimetablesPage.selectFileToImport(IMPORT_FILENAME);
         ImportTimetablesPage.getUploadButton().click();
         Toast.expectSuccessToast(
@@ -282,8 +283,10 @@ describe('Timetable replacement and combination', rootTags, () => {
 
         // Navigate to timetables page
         Navbar.getTimetablesLink().click();
-        TimetablesMainPage.searchContainer.getSearchInput().type('901{enter}');
-        SearchResultsPage.getRouteLineTableRowByLabel('901').click();
+        RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+        RouteSearch.results.route.withinRow('901_1', (row) =>
+          row.getLinkToTimetables().click(),
+        );
 
         // Check that the existing and imported timetables are now combined
         ObservationDateControl.setObservationDate('2023-04-01');
@@ -458,7 +461,7 @@ describe('Timetable replacement and combination', rootTags, () => {
 
         // Navigate to timetables import and import new timetable with combine
         Navbar.getTimetablesLink().click();
-        TimetablesMainPage.getImportButton().click();
+        RouteSearch.getImportButton().click();
         ImportTimetablesPage.selectFileToImport(IMPORT_FILENAME);
         ImportTimetablesPage.getUploadButton().click();
         Toast.expectSuccessToast(
@@ -517,7 +520,7 @@ describe('Timetable replacement and combination', rootTags, () => {
 
         // Navigate to timetables import and import new timetable with combine
         Navbar.getTimetablesLink().click();
-        TimetablesMainPage.getImportButton().click();
+        RouteSearch.getImportButton().click();
         ImportTimetablesPage.selectFileToImport(IMPORT_FILENAME);
         ImportTimetablesPage.getUploadButton().click();
         Toast.expectSuccessToast(
@@ -602,7 +605,7 @@ describe('Timetable replacement and combination', rootTags, () => {
 
         // Navigate to timetables import and import new timetable with combine
         Navbar.getTimetablesLink().click();
-        TimetablesMainPage.getImportButton().click();
+        RouteSearch.getImportButton().click();
         ImportTimetablesPage.selectFileToImport(IMPORT_FILENAME);
         ImportTimetablesPage.getUploadButton().click();
         Toast.expectSuccessToast(

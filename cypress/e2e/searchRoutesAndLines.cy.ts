@@ -1,9 +1,9 @@
+import { StopRegistryTransportModeType } from '@hsl/jore4-test-db-manager/dist/CypressSpecExports';
 import pick from 'lodash/pick';
 import { getClonedBaseDbResources } from '../datasets/base';
 import { Tag } from '../enums';
-import { RoutesAndLinesPage, SearchResultsPage } from '../pageObjects';
+import { RouteSearch } from '../pageObjects';
 import { insertToDbHelper } from '../utils';
-import { expectGraphQLCallToSucceed } from '../utils/assertions';
 
 const dbResources = pick(getClonedBaseDbResources(), 'lines', 'routes');
 
@@ -15,100 +15,82 @@ describe('Verify that route and line search works', rootTags, () => {
     cy.setupTests();
     cy.mockLogin();
     cy.visit('/routes');
-    RoutesAndLinesPage.searchContainer.getSearchInput().clear();
   });
 
   it(
     'Searches for a line with exact label',
     { tags: [Tag.Lines, Tag.Smoke] },
     () => {
-      RoutesAndLinesPage.searchContainer.getSearchInput().type('9999{enter}');
-      expectGraphQLCallToSucceed('@gqlSearchLinesAndRoutes');
+      RouteSearch.basicFilters.searchForDropdown.openSearchForDropdown();
+      RouteSearch.basicFilters.searchForDropdown.selectSearchFor('Linjat');
+      RouteSearch.basicFilters.query.getSearchInput().type('9999{enter}');
 
-      SearchResultsPage.getSearchResultsContainer().should(
-        'contain',
-        '1 hakutulosta',
+      RouteSearch.results.getResultCount().should('contain', '1 hakutulos');
+
+      RouteSearch.results.line.withinLine('9999', (line) =>
+        line.getLabelAndName().should('contain', 'line 9999'),
       );
-      SearchResultsPage.getLinesSearchResultTable()
-        .should('contain', 'line 9999')
-        .and('not.contain', 'line 9998');
+      RouteSearch.results.line.getLine('9998').should('not.exist');
     },
   );
 
   it('Searches for lines with an asterisk', { tags: [Tag.Lines] }, () => {
-    RoutesAndLinesPage.searchContainer.getSearchInput().type('9*{enter}');
-    expectGraphQLCallToSucceed('@gqlSearchLinesAndRoutes');
+    RouteSearch.basicFilters.searchForDropdown.openSearchForDropdown();
+    RouteSearch.basicFilters.searchForDropdown.selectSearchFor('Linjat');
+    RouteSearch.basicFilters.query.getSearchInput().type('9*{enter}');
 
-    SearchResultsPage.getSearchResultsContainer().should(
-      'contain',
-      '3 hakutulosta',
-    );
-    SearchResultsPage.getLinesSearchResultTable()
-      .should('contain', '9999')
-      .and('contain', '9888')
-      .and('contain', '901');
-    SearchResultsPage.getLinesSearchResultTable()
-      .should('not.contain', '8888')
-      .and('not.contain', '8889');
+    RouteSearch.results.getResultCount().should('contain', '3 hakutulosta');
+
+    RouteSearch.results.line.getLine('901').shouldBeVisible();
+    RouteSearch.results.line.getLine('9999').shouldBeVisible();
+    RouteSearch.results.line.getLine('9888').shouldBeVisible();
+
+    RouteSearch.results.line.getLine('8888').should('not.exist');
+    RouteSearch.results.line.getLine('8889').should('not.exist');
   });
 
   it(
     'Searches for a route with an exact label',
     { tags: [Tag.Routes, Tag.Smoke] },
     () => {
-      RoutesAndLinesPage.searchContainer.getSearchInput().type('1999{enter}');
-      expectGraphQLCallToSucceed('@gqlSearchLinesAndRoutes');
+      RouteSearch.basicFilters.query.getSearchInput().type('1999{enter}');
 
-      SearchResultsPage.getRoutesResultsButton().click();
-      SearchResultsPage.getSearchResultsContainer().should(
-        'contain',
-        '1 hakutulosta',
+      RouteSearch.results.getResultCount().should('contain', '1 hakutulos');
+
+      RouteSearch.results.line.withinLineRoute('9999', '1999_2', (route) =>
+        route.routeLabel.getLabel().shouldBeVisible().and('contain', '1999'),
       );
-      SearchResultsPage.getRoutesSearchResultTable()
-        .should('contain', '1999')
-        .and('not.contain', '1888');
     },
   );
 
   it('Searches for routes with an asterisk', { tags: Tag.Routes }, () => {
-    RoutesAndLinesPage.searchContainer.getSearchInput().type('1*{enter}');
-    expectGraphQLCallToSucceed('@gqlSearchLinesAndRoutes');
+    RouteSearch.basicFilters.query.getSearchInput().type('1*{enter}');
 
-    SearchResultsPage.getRoutesResultsButton().click();
-    SearchResultsPage.getSearchResultsContainer().should(
-      'contain',
-      '3 hakutulosta',
+    RouteSearch.results.getResultCount().should('contain', '3 hakutulosta');
+
+    RouteSearch.results.route.withinRow('1999_2', (route) =>
+      route.routeLabel.getLabel().shouldBeVisible().and('contain', '1999'),
     );
-    SearchResultsPage.getRoutesSearchResultTable()
-      .should('contain', 'route 1999')
-      .and('contain', 'route 1888')
-      .and('contain', 'route 1112');
+    RouteSearch.results.route.withinRow('1888_2', (route) =>
+      route.routeLabel.getLabel().shouldBeVisible().and('contain', '1888'),
+    );
+    RouteSearch.results.route.withinRow('1112_1', (route) =>
+      route.routeLabel.getLabel().shouldBeVisible().and('contain', '1112'),
+    );
   });
 
   it(
     'Should show valid results according to the observation date',
     { tags: [Tag.Lines, Tag.Routes] },
     () => {
-      RoutesAndLinesPage.searchContainer.getSearchInput().type('*');
-      RoutesAndLinesPage.searchContainer.setObservationDate('2024-04-01');
-      RoutesAndLinesPage.searchContainer.getSearchButton().click();
-      expectGraphQLCallToSucceed('@gqlSearchLinesAndRoutes');
+      RouteSearch.basicFilters.query.getSearchInput().type('*');
+      RouteSearch.basicFilters
+        .getObservationDateFilter()
+        .clearAndType('2024-04-01');
+      RouteSearch.basicFilters.query.getSearchButton().click();
 
-      SearchResultsPage.getLinesResultsButton().click();
-      SearchResultsPage.getLinesSearchResultTable()
-        // Line 1777 is valid in 2024.
-        .should('contain', '1777')
-        // 8889 is always valid.
-        .and('contain', '8889')
-        // The other two are not valid in 2024.
-        .and('not.contain', '2666')
-        .and('not.contain', '1666');
-      SearchResultsPage.getRoutesResultsButton().click();
-      SearchResultsPage.getRoutesSearchResultTable()
-        // Route 2333 is valid in 2024 and the other two are not
-        .should('contain', '2333')
-        .and('not.contain', '1222')
-        .and('not.contain', '1111');
+      RouteSearch.results.route.getRow('2333_2').shouldBeVisible();
+      RouteSearch.results.route.getRow('1111_1').should('not.exist');
     },
   );
 
@@ -116,26 +98,37 @@ describe('Verify that route and line search works', rootTags, () => {
     'Should show valid results according to the selected transportation modes',
     { tags: [Tag.Lines, Tag.Routes] },
     () => {
-      RoutesAndLinesPage.searchContainer.getSearchInput().type('*');
-      RoutesAndLinesPage.searchContainer.getChevron().click();
-      RoutesAndLinesPage.searchContainer
-        .toggleTransportationMode('bus')
-        .click();
+      // Search Tram routes
+      RouteSearch.basicFilters.query.getSearchInput().type('*');
+      RouteSearch.basicFilters.extraFilters.getChevronToggle().click();
+      RouteSearch.extraFilters.transportationModeFilter.setSelected(
+        StopRegistryTransportModeType.Bus,
+        false,
+      );
+      RouteSearch.extraFilters.transportationModeFilter.setSelected(
+        StopRegistryTransportModeType.Tram,
+        true,
+      );
+      RouteSearch.basicFilters.query.getSearchButton().click();
 
-      RoutesAndLinesPage.searchContainer.getExpandedSearchButton().click();
-      expectGraphQLCallToSucceed('@gqlSearchLinesAndRoutes');
+      // Tram route only visible
+      RouteSearch.results.getResultCount().should('contain', '1 hakutulos');
+      RouteSearch.results.route.getRow('1112_1').shouldBeVisible();
 
-      SearchResultsPage.getLinesResultsButton().click();
-      SearchResultsPage.getLinesSearchResultTable()
-        .should('not.contain', '1777')
-        .and('not.contain', '8889')
-        .and('not.contain', '2666')
-        .and('not.contain', '1666');
-      SearchResultsPage.getRoutesResultsButton().click();
-      SearchResultsPage.getRoutesSearchResultTable()
-        .should('not.contain', '2333')
-        .and('not.contain', '1222')
-        .and('not.contain', '1111');
+      // Search Bus routes
+      RouteSearch.extraFilters.transportationModeFilter.setSelected(
+        StopRegistryTransportModeType.Bus,
+        true,
+      );
+      RouteSearch.extraFilters.transportationModeFilter.setSelected(
+        StopRegistryTransportModeType.Tram,
+        false,
+      );
+      RouteSearch.basicFilters.query.getSearchButton().click();
+
+      // Tram route not in results
+      RouteSearch.results.getResultCount().should('contain', '4 hakutulosta');
+      RouteSearch.results.route.getRow('1112_1').should('not.exist');
     },
   );
 });

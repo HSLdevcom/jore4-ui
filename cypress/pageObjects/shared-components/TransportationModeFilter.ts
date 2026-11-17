@@ -1,8 +1,14 @@
 import { StopRegistryTransportModeType } from '@hsl/jore4-test-db-manager/dist/CypressSpecExports';
 
 export class TransportationModeFilter {
+  private readonly prefix: string;
+
+  constructor(prefix: string) {
+    this.prefix = prefix;
+  }
+
   getCheckbox(mode: StopRegistryTransportModeType) {
-    return cy.getByTestId(`StopSearchBar::transportationMode::${mode}`);
+    return cy.getByTestId(`${this.prefix}::transportationMode::${mode}`);
   }
 
   isSelected(mode: StopRegistryTransportModeType) {

@@ -1,8 +1,11 @@
-import { MultiselectDropDown } from './MultiselectDropDown';
-import { PriorityFilter } from './PriorityFilter';
+import { StopRegistryShelterType } from '@hsl/jore4-test-db-manager/dist/CypressSpecExports';
+import {
+  MultiselectDropDown,
+  PriorityFilter,
+  SearchForDropdown,
+  TransportationModeFilter,
+} from '../../shared-components';
 import { SearchCriteriaRadioButtons } from './SearchCriteriaRadioButtons';
-import { SearchForDropdown } from './SearchForDropdown';
-import { TransportationModeFilter } from './TransportationModeFilter';
 
 export class StopSearchBar {
   static municipality = new MultiselectDropDown(
@@ -15,19 +18,23 @@ export class StopSearchBar {
 
   static infoSpots = new MultiselectDropDown('StopSearchBar::infoSpotsFilter');
 
-  static priority = new PriorityFilter();
+  static priority = new PriorityFilter('StopSearchBar');
 
   static searchCriteriaRadioButtons = new SearchCriteriaRadioButtons();
 
-  static searchForDropdown = new SearchForDropdown();
+  static searchForDropdown = new SearchForDropdown(
+    'StopSearchBar::SearchForDropdown',
+  );
 
-  static shelters = new MultiselectDropDown('StopSearchBar::shelterFilter');
+  static shelters = new MultiselectDropDown<StopRegistryShelterType>(
+    'StopSearchBar::shelterFilter',
+  );
 
   static stopState = new MultiselectDropDown('StopSearchBar::stopStateFilter');
 
   static stopOwner = new MultiselectDropDown('StopSearchBar::stopOwnerFilter');
 
-  static transportationMode = new TransportationModeFilter();
+  static transportationMode = new TransportationModeFilter('StopSearchBar');
 
   static getObservationDateInput() {
     return cy.getByTestId('StopSearchBar::observationDateInput');

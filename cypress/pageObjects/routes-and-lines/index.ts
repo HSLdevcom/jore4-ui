@@ -10,6 +10,7 @@ export * from './RouteReportDownloadMenu';
 export * from './RouteRow';
 export * from './RouteStopListItem';
 export * from './RoutesAndLinesPage';
+export * from './RouteSearch';
 export * from './SearchContainer';
 export * from './SearchResultsPage';
 export * from './StopsNeedingUpdateModal';

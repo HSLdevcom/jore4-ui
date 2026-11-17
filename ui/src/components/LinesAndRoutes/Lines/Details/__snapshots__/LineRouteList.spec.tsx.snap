@@ -67,8 +67,14 @@ exports[`<LineRouteList /> Renders the route with stops along its geometry 1`] =
               class="ml-2 w-[6ch] text-xl"
               data-testid="RouteRow::label"
             >
-              <b>
-                65x
+              <b
+                data-testid="RouteLabel::RouteLabel"
+              >
+                <span
+                  data-testid="RouteLabel::RouteLabel::Label"
+                >
+                  65x
+                </span>
               </b>
             </span>
           </div>
@@ -303,8 +309,14 @@ exports[`<LineRouteList /> Renders the route with stops along its geometry 2`] =
               class="ml-2 w-[6ch] text-xl"
               data-testid="RouteRow::label"
             >
-              <b>
-                65x
+              <b
+                data-testid="RouteLabel::RouteLabel"
+              >
+                <span
+                  data-testid="RouteLabel::RouteLabel::Label"
+                >
+                  65x
+                </span>
               </b>
             </span>
           </div>
@@ -1013,8 +1025,14 @@ exports[`<LineRouteList /> Renders the route with stops along its geometry 3`] =
               class="ml-2 w-[6ch] text-xl"
               data-testid="RouteRow::label"
             >
-              <b>
-                65x
+              <b
+                data-testid="RouteLabel::RouteLabel"
+              >
+                <span
+                  data-testid="RouteLabel::RouteLabel::Label"
+                >
+                  65x
+                </span>
               </b>
             </span>
           </div>

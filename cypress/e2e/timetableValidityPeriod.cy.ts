@@ -13,9 +13,8 @@ import { Tag } from '../enums';
 import {
   ObservationDateControl,
   PassingTimesByStopTable,
+  RouteSearch,
   RouteTimetablesSection,
-  SearchResultsPage,
-  TimetablesMainPage,
   Toast,
   VehicleScheduleDetailsPage,
   VehicleServiceTable,
@@ -61,9 +60,10 @@ describe('Timetable validity period', () => {
       () => {
         cy.visit('timetables');
 
-        TimetablesMainPage.searchContainer.getSearchInput().type('901{enter}');
-
-        SearchResultsPage.getRouteLineTableRowByLabel('901').click();
+        RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+        RouteSearch.results.route.withinRow('901_1', (row) =>
+          row.getLinkToTimetables().click(),
+        );
 
         ObservationDateControl.setObservationDate('2023-04-29');
 

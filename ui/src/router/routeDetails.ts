@@ -43,7 +43,7 @@ export const Path = {
 } as const;
 
 export type PathValue = (typeof Path)[keyof typeof Path];
-type QueryParams = Partial<
+export type QueryParams = Partial<
   Readonly<
     Record<
       QueryParameterName,

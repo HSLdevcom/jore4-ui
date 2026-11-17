@@ -192,7 +192,13 @@ function buildCacheDefinition() {
       route_line: {
         keyFields: ['line_id'],
       },
+      route_line_search: {
+        keyFields: ['line_id'],
+      },
       route_route: {
+        keyFields: ['route_id'],
+      },
+      route_route_search: {
         keyFields: ['route_id'],
       },
       service_pattern_scheduled_stop_point: {

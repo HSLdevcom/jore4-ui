@@ -19,7 +19,6 @@ import { getUserInfo } from '../api/user';
 import { TaskListDisplay } from '../components/common/AsyncTaskList';
 import { NavigationBlocker } from '../components/common/Forms/NavigationBlocker';
 import { PageTitle } from '../components/common/Jore';
-import { SearchResultPage } from '../components/common/Jore/RouteLineSearch/SearchResultPage';
 import { Navbar } from '../components/common/Navbar';
 import { LineChangeHistoryPage } from '../components/LinesAndRoutes/Lines/ChangeHistory/LineChangeHistoryPage';
 import { CreateNewLinePage } from '../components/LinesAndRoutes/Lines/Create/CreateNewLinePage';
@@ -28,6 +27,10 @@ import { LineDraftsPage } from '../components/LinesAndRoutes/Lines/Drafts/LineDr
 import { EditLinePage } from '../components/LinesAndRoutes/Lines/Edit/EditLinePage';
 import { EditRoutePage } from '../components/LinesAndRoutes/Routes/EditRoute/EditRoutePage';
 import { RouteVersionsPage } from '../components/LinesAndRoutes/Routes/RouteVersions';
+import {
+  RouteSearchPage,
+  RouteSearchTarget,
+} from '../components/LinesAndRoutes/Routes/Search';
 import { MainPage } from '../components/main/MainPage';
 import { MapPage } from '../components/Map';
 import {
@@ -201,7 +204,7 @@ const joreRoutes: ReadonlyArray<SimpleJoreRoute> = [
   {
     path: Path.routesSearch,
     protected: true,
-    element: <SearchResultPage />,
+    element: <RouteSearchPage searchTarget={RouteSearchTarget.ROUTE} />,
   },
   {
     path: Path.editRoute,
@@ -285,7 +288,7 @@ const joreRoutes: ReadonlyArray<SimpleJoreRoute> = [
   {
     path: Path.timetablesSearch,
     protected: true,
-    element: <SearchResultPage />,
+    element: <RouteSearchPage searchTarget={RouteSearchTarget.TIMETABLES} />,
   },
   {
     path: Path.lineTimetables,

@@ -16,10 +16,9 @@ import {
   MapFooter,
   MapPage,
   RouteEditor,
+  RouteSearch,
   RouteStopsOverlay,
   RouteStopsOverlayRow,
-  RoutesAndLinesPage,
-  SearchResultsPage,
   StopDetailsPage,
   ValidityPeriodForm,
 } from '../../pageObjects';
@@ -65,13 +64,10 @@ describe('Edit route geometry', { tags: [Tag.Routes, Tag.Map] }, () => {
     cy.visit('/routes');
 
     cy.section('Open route on map', () => {
-      RoutesAndLinesPage.searchContainer.getSearchInput().type('901{enter}');
-      SearchResultsPage.getRoutesResultsButton().click();
-      SearchResultsPage.getShowRouteOnMapButton().click();
-      LineRoutesOverlay.getRouteRow(
-        '901',
-        RouteDirectionEnum.Outbound,
-      ).shouldBeVisible();
+      RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+      RouteSearch.results.route.withinRow('901_1', (row) =>
+        row.getOpenOnMap().click(),
+      );
     });
 
     cy.section(
@@ -129,11 +125,10 @@ describe('Edit route geometry', { tags: [Tag.Routes, Tag.Map] }, () => {
     { tags: [Tag.Smoke, Tag.Network], scrollBehavior: 'bottom' },
     () => {
       cy.visit('/routes');
-      RoutesAndLinesPage.searchContainer.getSearchInput().type('901{enter}');
-
-      SearchResultsPage.getRoutesResultsButton().click();
-
-      SearchResultsPage.getShowRouteOnMapButton().click();
+      RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+      RouteSearch.results.route.withinRow('901_1', (row) =>
+        row.getOpenOnMap().click(),
+      );
 
       Map.zoomIn(3);
 

@@ -12,18 +12,15 @@ import {
   ConfirmTimetablesImportModal,
   ConfirmationDialog,
   ErrorModal,
-  ExportToolBar,
   ImportTimetablesPage,
   Navbar,
   ObservationDateControl,
   PassingTimesByStopTable,
   PreviewTimetablesPage,
-  RouteLineTableRow,
+  RouteSearch,
   RouteTimetablesSection,
-  SearchResultsPage,
   TimeRangeControl,
   TimetableVersionsPage,
-  TimetablesMainPage,
   Toast,
   VehicleScheduleDetailsPage,
   VehicleScheduleFrameBlocksView,
@@ -75,16 +72,17 @@ describe('Timetable import', rootTags, () => {
 
       const IMPORT_FILENAME = 'hastusImportSaturday901Apr-Jun2023.exp';
 
-      cy.visit('/routes/search?query=901&priorities=10&displayedType=routes');
+      cy.visit('/routes/search?query=901&priorities=10&');
       // Export the route
-      ExportToolBar.getToggleSelectingButton().click();
-      RouteLineTableRow.getRouteLineTableRowCheckbox('901').check();
-      ExportToolBar.getExportSelectedButton().click();
+      RouteSearch.results.line.withinLine('901', (line) =>
+        line.getSelectAll().click(),
+      );
+      RouteSearch.results.getExportToHastus().click();
       cy.wait('@hastusExport').its('response.statusCode').should('equal', 200);
 
       // Import a timetable for the exported route
       Navbar.getTimetablesLink().click();
-      TimetablesMainPage.getImportButton().click();
+      RouteSearch.getImportButton().click();
       ImportTimetablesPage.selectFileToImport(IMPORT_FILENAME);
       ImportTimetablesPage.getUploadButton().click();
       Toast.expectSuccessToast(`Tiedoston ${IMPORT_FILENAME} lataus onnistui`);
@@ -205,10 +203,13 @@ describe('Timetable import', rootTags, () => {
 
       // Navigate to timetables page
       Navbar.getTimetablesLink().click();
-      TimetablesMainPage.searchContainer.getSearchInput().type('901{enter}');
-      SearchResultsPage.getRouteLineTableRowByLabel('901').click();
-
-      ObservationDateControl.setObservationDate('2023-04-29');
+      RouteSearch.basicFilters
+        .getObservationDateFilter()
+        .clearAndType('2023-04-29');
+      RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+      RouteSearch.results.line.withinLineRoute('901', '901_1', (route) =>
+        route.getLinkToTimetables().click(),
+      );
 
       // Check the imported timetable
       RouteTimetablesSection.getRouteSectionHeadingButton(
@@ -410,7 +411,7 @@ describe('Timetable import', rootTags, () => {
       const IMPORT_FILENAME_2 = 'hastusImportSunday901June2023.exp';
 
       cy.visit('/timetables');
-      TimetablesMainPage.getImportButton().click();
+      RouteSearch.getImportButton().click();
       ImportTimetablesPage.selectFilesToImport([
         IMPORT_FILENAME,
         IMPORT_FILENAME_2,
@@ -486,7 +487,7 @@ describe('Timetable import', rootTags, () => {
 
       cy.visit('/');
       Navbar.getTimetablesLink().click();
-      TimetablesMainPage.getImportButton().click();
+      RouteSearch.getImportButton().click();
       ImportTimetablesPage.selectFilesToImport([IMPORT_FILENAME]);
       ImportTimetablesPage.getUploadButton().click();
 
@@ -514,11 +515,14 @@ describe('Timetable import', rootTags, () => {
 
       // Navigate to timetables page
       Navbar.getTimetablesLink().click();
-      TimetablesMainPage.searchContainer.getSearchInput().type('901{enter}');
-      SearchResultsPage.getRouteLineTableRowByLabel('901').click();
-
       // Check that the original Standard priority Saturday timetable is unchanged
-      ObservationDateControl.setObservationDate('2023-01-07');
+      RouteSearch.basicFilters
+        .getObservationDateFilter()
+        .clearAndType('2023-01-07');
+      RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+      RouteSearch.results.line.withinLineRoute('901', '901_1', (route) =>
+        route.getLinkToTimetables().click(),
+      );
 
       VehicleScheduleDetailsPage.getRouteSectionByLabelAndDirection(
         '901',
@@ -575,7 +579,7 @@ describe('Timetable import', rootTags, () => {
       const IMPORT_FILENAME = 'hastusImportSaturday901Apr-Jun2023.exp';
 
       cy.visit('/timetables');
-      TimetablesMainPage.getImportButton().click();
+      RouteSearch.getImportButton().click();
       ImportTimetablesPage.selectFileToImport(IMPORT_FILENAME);
       ImportTimetablesPage.getUploadButton().click();
 
@@ -603,11 +607,14 @@ describe('Timetable import', rootTags, () => {
 
       // Navigate to timetables page
       Navbar.getTimetablesLink().click();
-      TimetablesMainPage.searchContainer.getSearchInput().type('901{enter}');
-      SearchResultsPage.getRouteLineTableRowByLabel('901').click();
-
       // Check the original Standard priority Saturday timetable within timerange of the draft
-      ObservationDateControl.setObservationDate('2023-04-01');
+      RouteSearch.basicFilters
+        .getObservationDateFilter()
+        .clearAndType('2023-04-01');
+      RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+      RouteSearch.results.line.withinLineRoute('901', '901_1', (route) =>
+        route.getLinkToTimetables().click(),
+      );
 
       VehicleScheduleDetailsPage.getRouteSectionByLabelAndDirection(
         '901',
@@ -672,7 +679,7 @@ describe('Timetable import', rootTags, () => {
       const IMPORT_FILENAME = 'hastusImportSaturday901specialDay2023.exp';
 
       cy.visit('/timetables');
-      TimetablesMainPage.getImportButton().click();
+      RouteSearch.getImportButton().click();
       ImportTimetablesPage.selectFileToImport(IMPORT_FILENAME);
       ImportTimetablesPage.getUploadButton().click();
 
@@ -731,11 +738,14 @@ describe('Timetable import', rootTags, () => {
 
       // Navigate to timetables page
       Navbar.getTimetablesLink().click();
-      TimetablesMainPage.searchContainer.getSearchInput().type('901{enter}');
-      SearchResultsPage.getRouteLineTableRowByLabel('901').click();
-
       // Check the original Standard priority Saturday timetable is unchanged
-      ObservationDateControl.setObservationDate('2023-01-07');
+      RouteSearch.basicFilters
+        .getObservationDateFilter()
+        .clearAndType('2023-01-07');
+      RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+      RouteSearch.results.line.withinLineRoute('901', '901_1', (route) =>
+        route.getLinkToTimetables().click(),
+      );
 
       VehicleScheduleDetailsPage.getRouteSectionByLabelAndDirection(
         '901',
@@ -786,7 +796,7 @@ describe('Timetable import', rootTags, () => {
       const IMPORT_FILENAME_2 = 'hastusImportSaturday901Apr-Jun2023.exp';
 
       cy.visit('/timetables');
-      TimetablesMainPage.getImportButton().click();
+      RouteSearch.getImportButton().click();
       ImportTimetablesPage.selectFilesToImport([
         IMPORT_FILENAME,
         IMPORT_FILENAME_2,
@@ -815,7 +825,7 @@ describe('Timetable import', rootTags, () => {
 
       cy.visit('/timetables');
       // Import a timetable for the route
-      TimetablesMainPage.getImportButton().click();
+      RouteSearch.getImportButton().click();
       ImportTimetablesPage.selectFileToImport(IMPORT_FILENAME);
       ImportTimetablesPage.getUploadButton().click();
 
@@ -828,11 +838,14 @@ describe('Timetable import', rootTags, () => {
 
       // Navigate to timetables page
       Navbar.getTimetablesLink().click();
-      TimetablesMainPage.searchContainer.getSearchInput().type('901{enter}');
-      SearchResultsPage.getRouteLineTableRowByLabel('901').click();
-
       // Check the original Standard priority Saturday timetable is unchanged
-      ObservationDateControl.setObservationDate('2023-01-07');
+      RouteSearch.basicFilters
+        .getObservationDateFilter()
+        .clearAndType('2023-01-07');
+      RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+      RouteSearch.results.line.withinLineRoute('901', '901_1', (route) =>
+        route.getLinkToTimetables().click(),
+      );
 
       // Check the imported timetable on a Saturday, which is the day type of the timetable in the import file
       VehicleScheduleDetailsPage.getShowAllValidSwitch().click();
@@ -881,11 +894,11 @@ describe('Timetable import', rootTags, () => {
 
       cy.visit('/timetables');
       // Import a timetable for the exported route
-      TimetablesMainPage.getImportButton().click();
+      RouteSearch.getImportButton().click();
       ImportTimetablesPage.selectFileToImport(IMPORT_FILENAME);
       // Import a timetable for the exported route
       Navbar.getTimetablesLink().click();
-      TimetablesMainPage.getImportButton().click();
+      RouteSearch.getImportButton().click();
       ImportTimetablesPage.selectFileToImport(IMPORT_FILENAME);
 
       ErrorModal.getModal().should('not.exist');

@@ -12,9 +12,8 @@ import {
   ObservationDateControl,
   ObservationPeriodForm,
   OccasionalSubstitutePeriodForm,
-  SearchResultsPage,
+  RouteSearch,
   SubstituteDaySettingsPage,
-  TimetablesMainPage,
   Toast,
   VehicleScheduleDetailsPage,
 } from '../pageObjects';
@@ -59,7 +58,6 @@ describe('Common substitute operating periods', rootTags, () => {
     'Should create and delete a common substitute operating period successfully',
     { tags: [Tag.Smoke] },
     () => {
-      const { searchContainer } = TimetablesMainPage;
       cy.visit('/timetables/settings');
 
       // Make sure the page is clear
@@ -90,8 +88,10 @@ describe('Common substitute operating periods', rootTags, () => {
         .should('be.disabled');
       SubstituteDaySettingsPage.close();
 
-      searchContainer.getSearchInput().type('901{enter}');
-      SearchResultsPage.getRouteLineTableRowByLabel('901').click();
+      RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+      RouteSearch.results.route.withinRow('901_1', (row) =>
+        row.getLinkToTimetables().click(),
+      );
 
       ObservationDateControl.setObservationDate('2023-12-26');
 
@@ -171,7 +171,7 @@ describe('Common substitute operating periods', rootTags, () => {
 
       // Navigate back to timetable settings to remove the added common substitute day
       Navbar.getTimetablesLink().click();
-      TimetablesMainPage.openSettings();
+      RouteSearch.getSettingsButton().click();
 
       // Make sure the page is clear
       ObservationPeriodForm.setObservationPeriod('2023-01-01', '2023-12-31');
@@ -192,8 +192,10 @@ describe('Common substitute operating periods', rootTags, () => {
         .should('be.disabled');
       SubstituteDaySettingsPage.close();
 
-      searchContainer.getSearchInput().type('901{enter}');
-      SearchResultsPage.getRouteLineTableRowByLabel('901').click();
+      RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+      RouteSearch.results.route.withinRow('901_1', (row) =>
+        row.getLinkToTimetables().click(),
+      );
 
       ObservationDateControl.setObservationDate('2023-12-26');
 
@@ -261,7 +263,6 @@ describe('Common substitute operating periods', rootTags, () => {
   );
 
   it("Should create and delete a 'No traffic' common substitute operating period successfully", () => {
-    const { searchContainer } = TimetablesMainPage;
     cy.visit('/timetables/settings');
 
     // Make sure the page is clear
@@ -292,8 +293,10 @@ describe('Common substitute operating periods', rootTags, () => {
       .should('be.disabled');
     SubstituteDaySettingsPage.close();
 
-    searchContainer.getSearchInput().type('901{enter}');
-    SearchResultsPage.getRouteLineTableRowByLabel('901').click();
+    RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+    RouteSearch.results.route.withinRow('901_1', (row) =>
+      row.getLinkToTimetables().click(),
+    );
 
     // Check that there is no trafficking on boxing day
     ObservationDateControl.setObservationDate('2023-12-26');
@@ -328,7 +331,7 @@ describe('Common substitute operating periods', rootTags, () => {
 
     // Navigate back to timetable settings
     Navbar.getTimetablesLink().click();
-    TimetablesMainPage.openSettings();
+    RouteSearch.getSettingsButton().click();
 
     // Make sure the page is clear
     ObservationPeriodForm.setObservationPeriod('2023-02-02', '2023-02-02');
@@ -350,8 +353,10 @@ describe('Common substitute operating periods', rootTags, () => {
       .should('be.disabled');
     SubstituteDaySettingsPage.close();
 
-    searchContainer.getSearchInput().type('901{enter}');
-    SearchResultsPage.getRouteLineTableRowByLabel('901').click();
+    RouteSearch.basicFilters.query.getSearchInput().type('901{enter}');
+    RouteSearch.results.route.withinRow('901_1', (row) =>
+      row.getLinkToTimetables().click(),
+    );
 
     // Check that the Boxing day schedule has trafficking
     ObservationDateControl.setObservationDate('2023-12-26');

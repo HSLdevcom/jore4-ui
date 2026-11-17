@@ -3,32 +3,36 @@ import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { twMerge } from 'tailwind-merge';
 import { Priority } from '../../../types/enums';
+import { PrioritySymbol } from '../../common';
 import { Visible } from '../../common/LayoutComponents';
-import { PrioritySymbol } from '../../common/PrioritySymbol';
 
 const testIds = {
   closeButton: 'AlertPopover::closeButton',
 };
 
 type AlertPopoverProps = {
+  readonly className?: string;
   readonly title: string;
   readonly description: string;
-  readonly alertIcon: string | undefined;
+  readonly alertIcon: string | undefined | null;
   readonly priority?: Priority;
+  readonly testId?: string;
 };
 
 export const AlertPopover: FC<AlertPopoverProps> = ({
+  className,
   title,
   description,
   alertIcon,
   priority,
+  testId,
 }) => {
   const { t } = useTranslation();
 
   return (
     <Visible visible={!!alertIcon}>
-      <Popover>
-        <PopoverButton aria-label={title}>
+      <Popover className={className}>
+        <PopoverButton data-testid={testId} title={title} aria-label={title}>
           {priority ? (
             <PrioritySymbol priority={priority} variant="large" />
           ) : (

@@ -2,6 +2,7 @@ import {
   ReusableComponentsVehicleModeEnum,
   StopRegistryTransportModeType,
 } from '../../generated/graphql';
+import { JoreStopRegistryTransportModeType } from '../../types/stop-registry';
 
 const vehicleModeValues = Object.values(ReusableComponentsVehicleModeEnum);
 
@@ -96,4 +97,27 @@ export function mapVehicleModeToTransportMode(
   vehicleMode: ReusableComponentsVehicleModeEnum,
 ): StopRegistryTransportModeType {
   return vehicleToTransportModeMap[vehicleMode];
+}
+
+const transportModeToVehicleModeMap = {
+  [JoreStopRegistryTransportModeType.Bus]:
+    ReusableComponentsVehicleModeEnum.Bus,
+  [JoreStopRegistryTransportModeType.Water]:
+    ReusableComponentsVehicleModeEnum.Ferry,
+  [JoreStopRegistryTransportModeType.Metro]:
+    ReusableComponentsVehicleModeEnum.Metro,
+  [JoreStopRegistryTransportModeType.Rail]:
+    ReusableComponentsVehicleModeEnum.Train,
+  [JoreStopRegistryTransportModeType.Tram]:
+    ReusableComponentsVehicleModeEnum.Tram,
+} as const satisfies Partial<
+  Readonly<
+    Record<JoreStopRegistryTransportModeType, ReusableComponentsVehicleModeEnum>
+  >
+>;
+
+export function mapTransportModeToVehicleMode(
+  transportMode: JoreStopRegistryTransportModeType,
+): ReusableComponentsVehicleModeEnum {
+  return transportModeToVehicleModeMap[transportMode];
 }

@@ -5,7 +5,7 @@ import { useGetStopResultsCountQuery } from '../../../generated/graphql';
 import { theme } from '../../../generated/theme';
 import {
   ResultSelection,
-  defaultResultSelection,
+  defaultAllSelectedResultSelection,
 } from '../../common/Search/ResultSelection';
 import {
   StopSearchFilters,
@@ -66,7 +66,7 @@ export const FloatingStopResultsFooter = () => {
     setFlatUrlState((p) => ({
       ...p,
       ...defaultFilters,
-      ...defaultResultSelection,
+      ...defaultAllSelectedResultSelection,
     }));
 
   return (
