@@ -1,6 +1,7 @@
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
+import { twMerge } from 'tailwind-merge';
 import { Visible } from '../../common/LayoutComponents';
 
 const testIds = {
@@ -8,23 +9,29 @@ const testIds = {
 };
 
 type AlertPopoverProps = {
+  readonly className?: string;
   readonly title: string;
   readonly description: string;
-  readonly alertIcon: string | undefined;
+  readonly alertIcon: string | undefined | null;
+  readonly testId: string;
 };
 
 export const AlertPopover: FC<AlertPopoverProps> = ({
+  className,
   title,
   description,
   alertIcon,
+  testId,
 }) => {
   const { t } = useTranslation();
 
   return (
     <Visible visible={!!alertIcon}>
       <Popover>
-        <PopoverButton>
-          <i className={`${alertIcon} my-auto flex text-3xl`} />
+        <PopoverButton data-testid={testId} title={title}>
+          <i
+            className={twMerge('my-auto flex text-3xl', className, alertIcon)}
+          />
         </PopoverButton>
         <PopoverPanel className="absolute z-20 ml-10 inline-flex flex-row items-start rounded-lg border border-black bg-white p-3 drop-shadow-md">
           <div className="mr-6">
