@@ -5,11 +5,11 @@ import { twMerge } from 'tailwind-merge';
 import { RouteDirectionEnum } from '../../../../generated/graphql';
 import { mapDirectionToSymbol } from '../../../../utils/i18n';
 import { mapToShortDate } from '../../../../utils/time';
+import { SelectAllCheckbox } from '../../../common/Search';
 import {
   BatchUpdateSelection,
   ResultSelection,
 } from '../../../common/Search/ResultSelection';
-import { SelectAllCheckbox } from '../Components';
 import { areAllStopsSelected } from '../Utils';
 import { FindStopByLineInfo } from './useFindLinesByStopSearch';
 import { useGetLineRouteStopCounts } from './useGetLineRouteStopCounts';

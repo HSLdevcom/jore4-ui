@@ -1,40 +1,13 @@
-import { TFunction } from 'i18next';
-import { Dispatch, FC, ReactNode, SetStateAction } from 'react';
-import { useTranslation } from 'react-i18next';
+import { ReactElement, ReactNode } from 'react';
 import { FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import { twMerge } from 'tailwind-merge';
 import { PagingInfo, SortOrder, defaultPagingInfo } from '../../../../types';
-import { Visible } from '../../../common/LayoutComponents';
-import { SortStopsBy, SortingInfo } from '../Types';
+import { Visible } from '../../LayoutComponents';
+import { SetSortingInfo } from './types';
 
 const testIds = {
-  button: (value: SortStopsBy) => `SortByButton::${value}`,
+  button: (value: string) => `SortByButton::${value}`,
 };
-
-function trSortStopsBy(t: TFunction, value: SortStopsBy): ReactNode {
-  switch (value) {
-    case SortStopsBy.ADDRESS:
-      return t(($) => $.stopRegistrySearch.sortBy.address);
-
-    case SortStopsBy.LABEL:
-      return t(($) => $.stopRegistrySearch.sortBy.label);
-
-    case SortStopsBy.NAME:
-      return t(($) => $.stopRegistrySearch.sortBy.name);
-
-    case SortStopsBy.SEQUENCE_NUMBER:
-      return t(($) => $.stopRegistrySearch.sortBy.sequenceNumber);
-
-    case SortStopsBy.BY_STOP_AREA:
-      return t(($) => $.stopRegistrySearch.sortBy.byStopArea);
-
-    case SortStopsBy.BY_TERMINAL:
-      return t(($) => $.stopRegistrySearch.sortBy.byTerminal);
-
-    default:
-      return null;
-  }
-}
 
 function reverseSortingOrder(sortOrder: SortOrder): SortOrder {
   if (sortOrder === SortOrder.ASCENDING) {
@@ -56,28 +29,28 @@ type GroupOnly = {
   readonly setPagingInfo: (pagingInfo: PagingInfo) => void;
 };
 
-type SortByButtonProps = {
+type SortByButtonProps<SortByT extends string> = {
   readonly className?: string;
+  readonly content: ReactNode;
+  readonly enumMapper: (sortBy: SortByT) => SortByT;
   readonly isActive: boolean;
-  readonly isDefault: boolean;
-  readonly setSortingInfo: Dispatch<SetStateAction<SortingInfo>>;
-  readonly sortBy: SortStopsBy;
+  readonly setSortingInfo: SetSortingInfo<SortByT>;
+  readonly sortBy: SortByT;
   readonly sortOrder: SortOrder;
 } & (ProperSortable | GroupOnly);
 
-export const SortByButton: FC<SortByButtonProps> = ({
+export const SortByButton = <SortByT extends string>({
   className,
+  content,
+  enumMapper,
   groupOnly,
   isActive,
-  isDefault,
   setPagingInfo,
   setSortingInfo,
   sortBy,
   sortOrder,
-}) => {
-  const { t } = useTranslation();
-
-  const setToOnClick = isDefault ? SortStopsBy.DEFAULT : sortBy;
+}: SortByButtonProps<SortByT>): ReactElement => {
+  const setToOnClick = enumMapper(sortBy);
 
   const onClick = () => {
     setSortingInfo((p) => {
@@ -85,10 +58,7 @@ export const SortByButton: FC<SortByButtonProps> = ({
         return { sortBy: setToOnClick, sortOrder: SortOrder.ASCENDING };
       }
 
-      if (
-        p.sortBy === sortBy ||
-        (isDefault && p.sortBy === SortStopsBy.DEFAULT)
-      ) {
+      if (setToOnClick === enumMapper(p.sortBy)) {
         return {
           sortBy: setToOnClick,
           sortOrder: reverseSortingOrder(p.sortOrder),
@@ -117,7 +87,7 @@ export const SortByButton: FC<SortByButtonProps> = ({
       data-is-active={isActive}
       data-sort-direction={groupOnly ? 'groupOnly' : sortOrder}
     >
-      <span>{trSortStopsBy(t, sortBy)}</span>
+      <span>{content}</span>
 
       <Visible visible={!groupOnly}>
         {sortOrder === SortOrder.ASCENDING ? (

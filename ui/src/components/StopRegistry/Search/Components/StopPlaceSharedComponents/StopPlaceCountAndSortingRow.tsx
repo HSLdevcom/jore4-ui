@@ -1,6 +1,7 @@
 import { Dispatch, FC, SetStateAction, useMemo } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { PagingInfo } from '../../../../../types';
+import { SelectAllCheckbox } from '../../../../common/Search';
 import {
   CountAndSortingRowProps,
   PgIdType,
@@ -14,8 +15,11 @@ import { useStopSearchRouterState } from '../../Utils';
 import { OpenStopResultsOnMapButton } from '../OpenStopResultsOnMapButton';
 import { ResultCountHeader } from '../ResultCountHeader';
 import { ResultsActionMenu } from '../ResultsActionMenu';
-import { SelectAllCheckbox } from '../SelectAllCheckbox';
-import { SortResultsBy } from '../SortResultsBy';
+import { SortStopResultsBy } from '../SortStopResultsBy';
+
+const testIds = {
+  selectAllButton: 'StopSearchResultsPage::selectAllButton',
+};
 
 type CountAndSortingRowImplProps = CountAndSortingRowProps & {
   readonly selectedGroups: ReadonlyArray<PgIdType>;
@@ -53,6 +57,7 @@ const StopPlaceCountAndSortingRowImpl: FC<CountAndSortingRowImplProps> = ({
         <SelectAllCheckbox
           allSelected={allSelected}
           onToggleSelectAll={onToggleSelectAll}
+          testId={testIds.selectAllButton}
         />
       )}
 
@@ -68,7 +73,7 @@ const StopPlaceCountAndSortingRowImpl: FC<CountAndSortingRowImplProps> = ({
 
       <div className="grow" />
 
-      <SortResultsBy
+      <SortStopResultsBy
         groupOnlyFields={[groupingField]}
         mapDefaultTo={groupingField}
         setPagingInfo={setPagingInfo}

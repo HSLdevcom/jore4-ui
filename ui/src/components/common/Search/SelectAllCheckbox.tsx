@@ -1,16 +1,12 @@
 import { FC } from 'react';
 import { twJoin } from 'tailwind-merge';
 
-const testIds = {
-  selectAllButton: 'StopSearchResultsPage::selectAllButton',
-};
-
 type SelectAllCheckboxProps = {
   readonly allSelected: boolean;
   readonly className?: string;
   readonly disabled?: boolean;
   readonly onToggleSelectAll: () => void;
-  readonly testId?: string;
+  readonly testId: string;
 };
 
 export const SelectAllCheckbox: FC<SelectAllCheckboxProps> = ({
@@ -18,7 +14,7 @@ export const SelectAllCheckbox: FC<SelectAllCheckboxProps> = ({
   className,
   disabled = false,
   onToggleSelectAll,
-  testId = testIds.selectAllButton,
+  testId,
 }) => {
   return (
     <input

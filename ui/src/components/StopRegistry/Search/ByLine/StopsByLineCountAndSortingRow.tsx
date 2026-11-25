@@ -1,15 +1,19 @@
 import { Dispatch, FC, SetStateAction } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { PagingInfo } from '../../../../types';
+import { SelectAllCheckbox } from '../../../common/Search';
 import { ResultSelection } from '../../../common/Search/ResultSelection';
 import {
   OpenStopResultsOnMapButton,
   ResultCountHeader,
   ResultsActionMenu,
-  SelectAllCheckbox,
-  SortResultsBy,
+  SortStopResultsBy,
 } from '../Components';
 import { SortStopsBy, SortingInfo, StopSearchFilters } from '../Types';
+
+const testIds = {
+  selectAllButton: 'StopSearchResultsPage::selectAllButton',
+};
 
 const supportedSortingFields: ReadonlyArray<SortStopsBy> = [
   SortStopsBy.LABEL,
@@ -57,6 +61,7 @@ export const StopsByLineCountAndSortingRow: FC<
         <SelectAllCheckbox
           allSelected={allSelected}
           onToggleSelectAll={onToggleSelectAll}
+          testId={testIds.selectAllButton}
         />
       )}
 
@@ -73,7 +78,7 @@ export const StopsByLineCountAndSortingRow: FC<
 
       <div className="grow" />
 
-      <SortResultsBy
+      <SortStopResultsBy
         groupOnlyFields={groupOnlyFields}
         mapDefaultTo={SortStopsBy.SEQUENCE_NUMBER}
         setPagingInfo={setPagingInfo}
