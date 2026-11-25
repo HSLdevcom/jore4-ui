@@ -46,6 +46,26 @@ const StopSearchResultRow: FC<StopSearchResultRowProps> = ({
   );
 };
 
+function isStopSelected(selection: ResultSelection, stop: StopSearchRow) {
+  if (selection.selectionState === 'ALL_SELECTED') {
+    return true;
+  }
+
+  if (selection.selectionState === 'NONE_SELECTED') {
+    return false;
+  }
+
+  if (selection.included.length) {
+    return selection.included.includes(stop.netexId);
+  }
+
+  if (selection.excluded.length) {
+    return !selection.excluded.includes(stop.netexId);
+  }
+
+  return false;
+}
+
 type StopSearchResultStopsTableProps = {
   readonly className?: string;
   readonly observationDate: Temporal.PlainDate;
@@ -61,26 +81,6 @@ type SelectableStopSearchResultStopsTableProps =
 export const SelectableStopSearchResultStopsTable: FC<
   SelectableStopSearchResultStopsTableProps
 > = ({ className, observationDate, onToggleSelection, selection, stops }) => {
-  const isSelected = (stop: StopSearchRow) => {
-    if (selection.selectionState === 'ALL_SELECTED') {
-      return true;
-    }
-
-    if (selection.selectionState === 'NONE_SELECTED') {
-      return false;
-    }
-
-    if (selection.included.length) {
-      return selection.included.includes(stop.netexId);
-    }
-
-    if (selection.excluded.length) {
-      return !selection.excluded.includes(stop.netexId);
-    }
-
-    return false;
-  };
-
   return (
     <div className={twMerge('@container w-full', className)}>
       <table
@@ -91,7 +91,7 @@ export const SelectableStopSearchResultStopsTable: FC<
           {stops.map((stop: StopSearchRow) => (
             <StopSearchResultRow
               key={stop.id}
-              isSelected={isSelected(stop)}
+              isSelected={isStopSelected(selection, stop)}
               observationDate={observationDate}
               onToggleSelection={onToggleSelection}
               selectable
