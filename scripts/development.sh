@@ -16,11 +16,11 @@ DOCKER_COMPOSE_BUNDLE_REF=${BUNDLE_REF:-main}
 # this project from others.
 export COMPOSE_PROJECT_NAME=jore4-ui
 
-DUMP_FILENAME_BASE="2026-11-03/2026-11-03-jore4-local-"
+DUMP_FILENAME_BASE="2026-12-17/2026-12-17-jore4-local-"
 DUMP_ROUTES_FILENAME="${DUMP_FILENAME_BASE}jore4e2e.pgdump"
 DUMP_TIMETABLES_FILENAME="${DUMP_FILENAME_BASE}timetablesdb.pgdump"
 DUMP_STOPS_FILENAME="${DUMP_FILENAME_BASE}stopdb.pgdump"
-INFRALINKS_URL="https://stjore4dev001.blob.core.windows.net/jore4-ui/infraLinks_digiroad_r_2026-01_mml_2026-10-26.sql"
+INFRALINKS_URL="https://stjore4dev001.blob.core.windows.net/jore4-ui/infraLinks_digiroad_r_2026-01_mml_2026-12-17.sql"
 
 POSTGIS_DUMP_RESTORE_LIST_FILE_DIR='./.dump_upgrade_helper_list_files'
 
@@ -28,7 +28,7 @@ DOCKER_TESTDB_IMAGE="jore4-testdb"
 DOCKER_IMAGES=("jore4-idp" "jore4-auth" "jore4-hasura" "jore4-mapmatchingdb" "jore4-mapmatching" "jore4-hastus" "jore4-tiamat" "jore4-timetablesapi")
 DOCKER_E2E_IMAGES=("jore4-hasura-e2e" "jore4-tiamat-e2e" "jore4-timetablesapi-e2e" "jore4-testdb-e2e")
 
-ROUTES_DB_CONNECTION_STRING=postgresql://dbadmin:adminpassword@localhost:5432/jore4e2e
+JORE4_MAIN_DB_CONNECTION_STRING=postgresql://dbadmin:adminpassword@localhost:5432/jore4main
 
 INCLUDE_E2E=true
 USE_VOLUMES=false
@@ -86,7 +86,7 @@ wait_for_database() {
   SUCCESS=false
   while ! $SUCCESS; do
     echo "$1: Checking if SQL query is true: $2"
-    if [[ $(docker exec "$1" psql $ROUTES_DB_CONNECTION_STRING -AXqtc "$2" 2> /dev/null) = "t" ]]; then
+    if [[ $(docker exec "$1" psql $JORE4_MAIN_DB_CONNECTION_STRING -AXqtc "$2" 2> /dev/null) = "t" ]]; then
         SUCCESS=true
     fi
     sleep 2
@@ -118,7 +118,7 @@ seed_infra_links() {
   wait_for_database_table "$1" infrastructure_network infrastructure_link
 
   echo "$1: infraLinks.sql..."
-  docker exec -i "$1" psql $ROUTES_DB_CONNECTION_STRING < "infraLinks.sql";
+  docker exec -i "$1" psql $JORE4_MAIN_DB_CONNECTION_STRING < "infraLinks.sql";
 
   echo "$1: Done seeding infrastructure links."
 }
