@@ -13,7 +13,7 @@ import {
   BatchUpdateSelection,
   ResultSelection,
 } from '../../../common/Search/ResultSelection';
-import { useShowRoutesOnMap } from '../../../common/Utils';
+import { useShowRoutesOnMapCompat } from '../../../common/Utils';
 import { StopSearchRow } from '../../Components';
 import { areAllStopsSelected } from '../Utils';
 import { FindStopByLineRouteInfo } from './useFindLinesByStopSearch';
@@ -86,7 +86,7 @@ export const RouteInfoRow: FC<RouteInfoRowProps> = ({
 }) => {
   const { t } = useTranslation();
 
-  const { showRouteOnMap } = useShowRoutesOnMap();
+  const { showRouteOnMap } = useShowRoutesOnMapCompat();
 
   return (
     <div className={twMerge('flex items-center gap-5', className)}>

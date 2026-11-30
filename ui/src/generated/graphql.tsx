@@ -85236,12 +85236,28 @@ export type GetLineRouteShapeForMapQueryVariables = Exact<{
 
 export type GetLineRouteShapeForMapQuery = {
   readonly __typename?: 'query_root',
-  readonly route_line_by_pk?: {
-    readonly __typename?: 'route_line',
-    readonly line_routes: ReadonlyArray<{
-      readonly __typename?: 'route_route',
-      readonly route_shape?: GeoJSON.LineString | null
-    }>
+  readonly routes: ReadonlyArray<{
+    readonly __typename?: 'route_route',
+    readonly route_id: UUID,
+    readonly route_shape?: GeoJSON.LineString | null
+  }>
+};
+
+export type GetRouteMapParamsQueryVariables = Exact<{
+  routeId: Scalars['uuid']['input'];
+}>;
+
+
+export type GetRouteMapParamsQuery = {
+  readonly __typename?: 'query_root',
+  readonly route?: {
+    readonly __typename?: 'route_route',
+    readonly route_id: UUID,
+    readonly label: string,
+    readonly route_shape?: GeoJSON.LineString | null,
+    readonly validity_start?: Temporal.PlainDate | null,
+    readonly validity_end?: Temporal.PlainDate | null,
+    readonly priority: number
   } | null
 };
 
@@ -90966,7 +90982,7 @@ export type GetRouteContinuationCandidatesQueryHookResult = ReturnType<typeof us
 export type GetRouteContinuationCandidatesLazyQueryHookResult = ReturnType<typeof useGetRouteContinuationCandidatesLazyQuery>;
 export type GetRouteContinuationCandidatesSuspenseQueryHookResult = ReturnType<typeof useGetRouteContinuationCandidatesSuspenseQuery>;
 export type GetRouteContinuationCandidatesQueryResult = Apollo.QueryResult<GetRouteContinuationCandidatesQuery, GetRouteContinuationCandidatesQueryVariables>;
-export const GetLineRouteShapeForMapDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetLineRouteShapeForMap"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"lineId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"uuid"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"route_line_by_pk"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"line_id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"lineId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"line_routes"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"1"}},{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"route_shape"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"_is_null"},"value":{"kind":"BooleanValue","value":false}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"route_shape"}}]}}]}}]}}]} as unknown as DocumentNode;
+export const GetLineRouteShapeForMapDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetLineRouteShapeForMap"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"lineId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"uuid"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","alias":{"kind":"Name","value":"routes"},"name":{"kind":"Name","value":"route_route"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"1"}},{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"on_line_id"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"_eq"},"value":{"kind":"Variable","name":{"kind":"Name","value":"lineId"}}}]}},{"kind":"ObjectField","name":{"kind":"Name","value":"route_shape"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"_is_null"},"value":{"kind":"BooleanValue","value":false}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"route_id"}},{"kind":"Field","name":{"kind":"Name","value":"route_shape"}}]}}]}}]} as unknown as DocumentNode;
 
 /**
  * __useGetLineRouteShapeForMapQuery__
@@ -91003,3 +91019,40 @@ export type GetLineRouteShapeForMapQueryHookResult = ReturnType<typeof useGetLin
 export type GetLineRouteShapeForMapLazyQueryHookResult = ReturnType<typeof useGetLineRouteShapeForMapLazyQuery>;
 export type GetLineRouteShapeForMapSuspenseQueryHookResult = ReturnType<typeof useGetLineRouteShapeForMapSuspenseQuery>;
 export type GetLineRouteShapeForMapQueryResult = Apollo.QueryResult<GetLineRouteShapeForMapQuery, GetLineRouteShapeForMapQueryVariables>;
+export const GetRouteMapParamsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetRouteMapParams"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"routeId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"uuid"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","alias":{"kind":"Name","value":"route"},"name":{"kind":"Name","value":"route_route_by_pk"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"route_id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"routeId"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"RouteMapParams"}}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"RouteMapParams"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_route"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"route_id"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"route_shape"}},{"kind":"Field","name":{"kind":"Name","value":"validity_start"}},{"kind":"Field","name":{"kind":"Name","value":"validity_end"}},{"kind":"Field","name":{"kind":"Name","value":"priority"}}]}}]} as unknown as DocumentNode;
+
+/**
+ * __useGetRouteMapParamsQuery__
+ *
+ * To run a query within a React component, call `useGetRouteMapParamsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetRouteMapParamsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetRouteMapParamsQuery({
+ *   variables: {
+ *      routeId: // value for 'routeId'
+ *   },
+ * });
+ */
+export function useGetRouteMapParamsQuery(baseOptions: Apollo.QueryHookOptions<GetRouteMapParamsQuery, GetRouteMapParamsQueryVariables> & ({ variables: GetRouteMapParamsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetRouteMapParamsQuery, GetRouteMapParamsQueryVariables>(GetRouteMapParamsDocument, options);
+      }
+export function useGetRouteMapParamsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetRouteMapParamsQuery, GetRouteMapParamsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetRouteMapParamsQuery, GetRouteMapParamsQueryVariables>(GetRouteMapParamsDocument, options);
+        }
+// @ts-ignore
+export function useGetRouteMapParamsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetRouteMapParamsQuery, GetRouteMapParamsQueryVariables>): Apollo.UseSuspenseQueryResult<GetRouteMapParamsQuery, GetRouteMapParamsQueryVariables>;
+export function useGetRouteMapParamsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetRouteMapParamsQuery, GetRouteMapParamsQueryVariables>): Apollo.UseSuspenseQueryResult<GetRouteMapParamsQuery | undefined, GetRouteMapParamsQueryVariables>;
+export function useGetRouteMapParamsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetRouteMapParamsQuery, GetRouteMapParamsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetRouteMapParamsQuery, GetRouteMapParamsQueryVariables>(GetRouteMapParamsDocument, options);
+        }
+export type GetRouteMapParamsQueryHookResult = ReturnType<typeof useGetRouteMapParamsQuery>;
+export type GetRouteMapParamsLazyQueryHookResult = ReturnType<typeof useGetRouteMapParamsLazyQuery>;
+export type GetRouteMapParamsSuspenseQueryHookResult = ReturnType<typeof useGetRouteMapParamsSuspenseQuery>;
+export type GetRouteMapParamsQueryResult = Apollo.QueryResult<GetRouteMapParamsQuery, GetRouteMapParamsQueryVariables>;
