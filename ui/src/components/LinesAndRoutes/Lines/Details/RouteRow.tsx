@@ -72,7 +72,7 @@ export const RouteRow: FC<PropsWithChildren<RouteRowProps>> = ({
   const { t } = useTranslation();
   const getLocalizedTextFromDbBlob = useGetLocalizedTextFromDbBlob();
 
-  const { showRouteOnMap } = useShowRoutesOnMap();
+  const { showRouteOnMap } = useShowRoutesOnMap(observationDate);
 
   const alertStatus = getAlertStatus(t, { ...route, hasContinuingVersion });
   const alertStyle = getAlertStyle(alertStatus.alertLevel);

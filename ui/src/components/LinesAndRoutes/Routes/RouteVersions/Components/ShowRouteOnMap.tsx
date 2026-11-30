@@ -1,7 +1,7 @@
 import { ForwardRefRenderFunction, forwardRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SimpleDropdownMenuItem } from '../../../../common/Dropdowns';
-import { useShowRoutesOnMap } from '../../../../common/Utils';
+import { useShowRoutesOnMapCompat } from '../../../../common/Utils';
 import { RouteVersion } from '../Types';
 
 const testIds = {
@@ -18,7 +18,7 @@ const ShowRouteOnMapImpl: ForwardRefRenderFunction<
   ShowRouteOnMapProps
 > = ({ className, routeVersion }, ref) => {
   const { t } = useTranslation();
-  const { showRouteOnMap } = useShowRoutesOnMap();
+  const { showRouteOnMap } = useShowRoutesOnMapCompat();
 
   const handleClick = () => {
     showRouteOnMap(routeVersion);

@@ -1,10 +1,15 @@
-import { gql } from '@apollo/client';
+import { gql, useApolloClient } from '@apollo/client';
 import type { LineString } from 'geojson';
 import merge from 'lodash/merge';
 import {
+  GetLineRouteShapeForMapDocument,
+  GetLineRouteShapeForMapQuery,
+  GetLineRouteShapeForMapQueryVariables,
+  GetRouteMapParamsDocument,
+  GetRouteMapParamsQuery,
+  GetRouteMapParamsQueryVariables,
   LineTableRowFragment,
   RouteMapParamsFragment,
-  useGetLineRouteShapeForMapLazyQuery,
 } from '../../../generated/graphql';
 import { useObservationDateQueryParam } from '../../../hooks';
 import {
@@ -21,6 +26,8 @@ import {
   defaultDisplayedRouteParams,
 } from '../../Map/Types';
 import { useNavigateToMap } from './useNavigateToMap';
+
+type RouteMapParams = Omit<RouteMapParamsFragment, '__typename'>;
 
 const GQL_ROUTE_MAP_PARAMS = gql`
   fragment RouteMapParams on route_route {
@@ -44,10 +51,20 @@ const GQL_LINE_MAP_PARAMS = gql`
 
 const GQL_GET_LINE_ROUTE_SHAPE_FOR_MAP = gql`
   query GetLineRouteShapeForMap($lineId: uuid!) {
-    route_line_by_pk(line_id: $lineId) {
-      line_routes(limit: 1, where: { route_shape: { _is_null: false } }) {
-        route_shape
-      }
+    routes: route_route(
+      limit: 1
+      where: { on_line_id: { _eq: $lineId }, route_shape: { _is_null: false } }
+    ) {
+      route_id
+      route_shape
+    }
+  }
+`;
+
+const GQL_GET_ROUTE_MAP_PARAMS = gql`
+  query GetRouteMapParams($routeId: uuid!) {
+    route: route_route_by_pk(route_id: $routeId) {
+      ...RouteMapParams
     }
   }
 `;
@@ -64,7 +81,7 @@ function getFirstCoordinatesFromLineString(routeShape: LineString) {
  * After react-map-gl v7 we should have a trivial way of centering the map
  */
 function getRouteShapeFirstCoordinates(
-  route: Pick<RouteMapParamsFragment, 'route_shape'> | undefined | null,
+  route: Pick<RouteMapParams, 'route_shape'> | undefined | null,
 ) {
   const routeShape = route?.route_shape;
 
@@ -84,13 +101,10 @@ type ShowRoutesOnMapParams = {
   readonly showSelectedDaySituation?: boolean;
 };
 
-export function useShowRoutesOnMap() {
+export function useShowRoutesOnMap(observationDate: Temporal.PlainDate) {
   const dispatch = useAppDispatch();
   const navigateToMap = useNavigateToMap();
-  const [getLineRouteShapeForMap] = useGetLineRouteShapeForMapLazyQuery();
-
-  const { observationDate: listViewObservationDate } =
-    useObservationDateQueryParam({ initialize: false });
+  const apollo = useApolloClient();
 
   const showRoutesOnMap = ({
     viewPort,
@@ -104,11 +118,11 @@ export function useShowRoutesOnMap() {
     // is outside validity, make observation validity start date, so map is not empty.
 
     const newObservationDate = isDateInRange(
-      listViewObservationDate,
+      observationDate,
       validityStart,
       validityEnd,
     )
-      ? listViewObservationDate
+      ? observationDate
       : validityStart;
 
     dispatch(resetMapState());
@@ -130,7 +144,7 @@ export function useShowRoutesOnMap() {
     });
   };
 
-  const showRoutesOnMapByLabel = (route: RouteMapParamsFragment) => {
+  const showRoutesOnMapByLabel = (route: RouteMapParams) => {
     const { latitude, longitude } = getRouteShapeFirstCoordinates(route);
 
     showRoutesOnMap({
@@ -148,11 +162,15 @@ export function useShowRoutesOnMap() {
   };
 
   const showRoutesOnMapByLineLabel = async (line: LineTableRowFragment) => {
-    const { data } = await getLineRouteShapeForMap({
+    const { data } = await apollo.query<
+      GetLineRouteShapeForMapQuery,
+      GetLineRouteShapeForMapQueryVariables
+    >({
+      query: GetLineRouteShapeForMapDocument,
       variables: { lineId: line.line_id },
     });
     const { latitude, longitude } = getRouteShapeFirstCoordinates(
-      data?.route_line_by_pk?.line_routes.at(0),
+      data?.routes.at(0),
     );
 
     // Draft routes are filtered out by the "show situation on the selected
@@ -174,7 +192,7 @@ export function useShowRoutesOnMap() {
     });
   };
 
-  const showRouteOnMapById = (route: RouteMapParamsFragment) => {
+  const showRouteOnMapById = (route: RouteMapParams) => {
     const { latitude, longitude } = getRouteShapeFirstCoordinates(route);
 
     showRoutesOnMap({
@@ -199,7 +217,7 @@ export function useShowRoutesOnMap() {
    * Shows the route on map by id if it is a draft route. Otherwise shows the route
    * by label (both directions).
    */
-  const showRouteOnMap = (route: RouteMapParamsFragment) => {
+  const showRouteOnMap = (route: RouteMapParams) => {
     if (route.priority === Priority.Draft) {
       showRouteOnMapById(route);
     } else {
@@ -207,8 +225,32 @@ export function useShowRoutesOnMap() {
     }
   };
 
+  const showRouteOnMapByID = async (routeId: UUID) => {
+    const {
+      data: { route },
+    } = await apollo.query<
+      GetRouteMapParamsQuery,
+      GetRouteMapParamsQueryVariables
+    >({
+      query: GetRouteMapParamsDocument,
+      variables: { routeId },
+    });
+
+    if (route) {
+      showRouteOnMap(route);
+    }
+  };
+
   return {
     showRoutesOnMapByLineLabel,
     showRouteOnMap,
+    showRouteOnMapByID,
   };
+}
+
+export function useShowRoutesOnMapCompat() {
+  const { observationDate } = useObservationDateQueryParam({
+    initialize: false,
+  });
+  return useShowRoutesOnMap(observationDate);
 }

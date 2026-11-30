@@ -8,7 +8,7 @@ import {
   useAppDispatch,
   useAppSelector,
 } from '../../../../redux';
-import { useShowRoutesOnMap } from '../../Utils';
+import { useShowRoutesOnMapCompat } from '../../Utils';
 import { RouteLineTableRow } from './RouteLineTableRow';
 import { RouteLineTableRowVariant } from './Types';
 import { routeHasTimetables } from './Utils';
@@ -55,7 +55,7 @@ export const LineTableRow: FC<LineTableRowProps> = ({
   isSelectable = false,
   rowVariant,
 }) => {
-  const { showRoutesOnMapByLineLabel } = useShowRoutesOnMap();
+  const { showRoutesOnMapByLineLabel } = useShowRoutesOnMapCompat();
   const dispatch = useAppDispatch();
   const { selectedRows } = useAppSelector(selectExport);
 
