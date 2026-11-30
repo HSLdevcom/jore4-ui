@@ -326,8 +326,11 @@ type UseFlatResultSelectionReturn = {
   // Handler for toggling the selection status of a single row.
   readonly onToggleSelection: (id: string) => void;
 
-  // Handled for toggling the select all/none meta checkbox.
+  // Handler for toggling the select all/none meta checkbox.
   readonly onToggleSelectAll: () => void;
+
+  // Handler for toggling the selection status of multiple rows.
+  readonly onBatchUpdateSelection: BatchUpdateSelection;
 };
 
 function updateHistoryStateWithNewSelection<
@@ -383,6 +386,33 @@ function useOnToggleSelectAll<HistoryState extends ResultSelectionHistoryState>(
   }, [setHistoryState]);
 }
 
+function useOnBatchUpdateSelection<
+  HistoryState extends ResultSelectionHistoryState,
+>(
+  setHistoryState: Dispatch<SetStateAction<HistoryState>>,
+): BatchUpdateSelection {
+  return useCallback(
+    (update) =>
+      setHistoryState((p) => {
+        const previousSelection = p.resultSelection;
+        const change = update(previousSelection);
+
+        if (!change) {
+          return p;
+        }
+
+        return updateHistoryStateWithNewSelection(
+          p,
+          p.knownStopIds.ids.length,
+          'include' in change
+            ? includeAllInSelection(previousSelection, change.include)
+            : excludeAllFromSelection(previousSelection, change.exclude),
+        );
+      }),
+    [setHistoryState],
+  );
+}
+
 export function useResultSelection<
   HistoryState extends ResultSelectionHistoryState,
 >(
@@ -420,7 +450,9 @@ export function useResultSelection<
   // Handler for toggling the select all/none meta checkbox.
   const onToggleSelectAll = useOnToggleSelectAll(setHistoryState);
 
-  return { onToggleSelection, onToggleSelectAll };
+  const onBatchUpdateSelection = useOnBatchUpdateSelection(setHistoryState);
+
+  return { onToggleSelection, onToggleSelectAll, onBatchUpdateSelection };
 }
 
 export function assertKnownIdsListingIsGrouped(
@@ -613,40 +645,12 @@ function useOnToggleSelectionForGropedSelection<
   );
 }
 
-function useOnBatchUpdateSelection<
-  HistoryState extends ResultSelectionHistoryState,
->(
-  setHistoryState: Dispatch<SetStateAction<HistoryState>>,
-): BatchUpdateSelection {
-  return useCallback(
-    (update) =>
-      setHistoryState((p) => {
-        const previousSelection = p.resultSelection;
-        const change = update(previousSelection);
-
-        if (!change) {
-          return p;
-        }
-
-        return updateHistoryStateWithNewSelection(
-          p,
-          p.knownStopIds.ids.length,
-          'include' in change
-            ? includeAllInSelection(previousSelection, change.include)
-            : excludeAllFromSelection(previousSelection, change.exclude),
-        );
-      }),
-    [setHistoryState],
-  );
-}
-
 type UseGroupedResultSelectionReturn<GroupIdT> =
   UseFlatResultSelectionReturn & {
     readonly onRegisterNewGroup: (
       groupId: GroupIdT,
       stopIds: ReadonlyArray<string>,
     ) => void;
-    readonly onBatchUpdateSelection: BatchUpdateSelection;
   };
 
 export function useGroupedResultSelection<
