@@ -472,7 +472,7 @@ exports[`<LineRouteList /> Renders the route with stops along its geometry 2`] =
         >
           <table
             aria-labelledby="direction-and-label-65x-null-outbound"
-            class="w-full border-collapse"
+            class="h-1 w-full border-collapse"
           >
             <tbody>
               <tr
@@ -487,11 +487,9 @@ exports[`<LineRouteList /> Renders the route with stops along its geometry 2`] =
                   <div
                     class="flex h-full"
                   >
-                    <div
-                      class="w-2"
-                    />
-                    <span
-                      class="mx-2 mt-2 self-start text-3xl text-light-grey icon-placeholder-dot"
+                    <i
+                      aria-hidden="true"
+                      class="icon-placeholder-dot text-3xl text-light-grey mx-2 mt-3 self-start"
                     />
                   </div>
                 </td>
@@ -719,11 +717,9 @@ exports[`<LineRouteList /> Renders the route with stops along its geometry 2`] =
                   <div
                     class="flex h-full"
                   >
-                    <div
-                      class="w-2"
-                    />
-                    <span
-                      class="mx-2 mt-2 self-start text-3xl text-light-grey icon-placeholder-dot"
+                    <i
+                      aria-hidden="true"
+                      class="icon-placeholder-dot text-3xl text-light-grey mx-2 mt-3 self-start"
                     />
                   </div>
                 </td>
@@ -1186,7 +1182,7 @@ exports[`<LineRouteList /> Renders the route with stops along its geometry 3`] =
         >
           <table
             aria-labelledby="direction-and-label-65x-null-outbound"
-            class="w-full border-collapse"
+            class="h-1 w-full border-collapse"
           >
             <tbody>
               <tr
@@ -1201,11 +1197,9 @@ exports[`<LineRouteList /> Renders the route with stops along its geometry 3`] =
                   <div
                     class="flex h-full"
                   >
-                    <div
-                      class="w-2"
-                    />
-                    <span
-                      class="mx-2 mt-2 self-start text-3xl text-light-grey icon-placeholder-dot"
+                    <i
+                      aria-hidden="true"
+                      class="icon-placeholder-dot text-3xl text-light-grey mx-2 mt-3 self-start"
                     />
                   </div>
                 </td>
@@ -1433,11 +1427,9 @@ exports[`<LineRouteList /> Renders the route with stops along its geometry 3`] =
                   <div
                     class="flex h-full"
                   >
-                    <div
-                      class="w-2"
-                    />
-                    <span
-                      class="mx-2 mt-2 self-start text-3xl text-light-grey icon-placeholder-dot"
+                    <i
+                      aria-hidden="true"
+                      class="icon-placeholder-dot text-3xl text-light-grey mx-2 mt-3 self-start"
                     />
                   </div>
                 </td>
@@ -1655,11 +1647,9 @@ exports[`<LineRouteList /> Renders the route with stops along its geometry 3`] =
                   <div
                     class="flex h-full"
                   >
-                    <div
-                      class="w-2"
-                    />
-                    <span
-                      class="mx-2 mt-2 self-start text-3xl text-light-grey icon-placeholder-dot"
+                    <i
+                      aria-hidden="true"
+                      class="icon-placeholder-dot text-3xl text-light-grey mx-2 mt-3 self-start"
                     />
                   </div>
                 </td>

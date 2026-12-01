@@ -123,7 +123,7 @@ export const RouteLineTableRow: FC<RouteLineTableRowProps> = ({
   const { t } = useTranslation();
 
   const alertStatus = getAlertStatus(t, { ...rowItem, hasContinuingVersion });
-  const alertStyle = getAlertStyle(alertStatus.alertLevel);
+  const alertStyle = getAlertStyle(alertStatus.alertLevel, rowItem.priority);
 
   const displayInformation = getDisplayInformation(
     rowVariant,
@@ -191,6 +191,7 @@ export const RouteLineTableRow: FC<RouteLineTableRowProps> = ({
           title={alertStatus.title}
           description={alertStatus.description}
           alertIcon={alertStyle.icon}
+          priority={alertStyle.priority}
         />
       </td>
       <td className={`w-full py-4 ${yBorderClassNames}`}>
