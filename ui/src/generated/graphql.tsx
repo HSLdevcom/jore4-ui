@@ -67239,6 +67239,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrame = {
   readonly label: Scalars['String']['output'];
   readonly name_i18n?: Maybe<Scalars['jsonb']['output']>;
   readonly priority: Scalars['Int']['output'];
+  readonly user_id?: Maybe<Scalars['String']['output']>;
   readonly validity_end: Scalars['date']['output'];
   readonly validity_range: Scalars['daterange']['output'];
   readonly validity_start: Scalars['date']['output'];
@@ -67334,6 +67335,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrameBoolExp = {
   readonly label?: InputMaybe<StringComparisonExp>;
   readonly name_i18n?: InputMaybe<JsonbComparisonExp>;
   readonly priority?: InputMaybe<IntComparisonExp>;
+  readonly user_id?: InputMaybe<StringComparisonExp>;
   readonly validity_end?: InputMaybe<DateComparisonExp>;
   readonly validity_range?: InputMaybe<DaterangeComparisonExp>;
   readonly validity_start?: InputMaybe<DateComparisonExp>;
@@ -67379,6 +67381,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrameInsertInput = {
   readonly label?: InputMaybe<Scalars['String']['input']>;
   readonly name_i18n?: InputMaybe<Scalars['jsonb']['input']>;
   readonly priority?: InputMaybe<Scalars['Int']['input']>;
+  readonly user_id?: InputMaybe<Scalars['String']['input']>;
   readonly validity_end?: InputMaybe<Scalars['date']['input']>;
   readonly validity_start?: InputMaybe<Scalars['date']['input']>;
   readonly vehicle_schedule_frame_id?: InputMaybe<Scalars['uuid']['input']>;
@@ -67392,6 +67395,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrameMaxFields = {
   readonly created_at?: Maybe<Scalars['timestamptz']['output']>;
   readonly label?: Maybe<Scalars['String']['output']>;
   readonly priority?: Maybe<Scalars['Int']['output']>;
+  readonly user_id?: Maybe<Scalars['String']['output']>;
   readonly validity_end?: Maybe<Scalars['date']['output']>;
   readonly validity_start?: Maybe<Scalars['date']['output']>;
   readonly vehicle_schedule_frame_id?: Maybe<Scalars['uuid']['output']>;
@@ -67404,6 +67408,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrameMinFields = {
   readonly created_at?: Maybe<Scalars['timestamptz']['output']>;
   readonly label?: Maybe<Scalars['String']['output']>;
   readonly priority?: Maybe<Scalars['Int']['output']>;
+  readonly user_id?: Maybe<Scalars['String']['output']>;
   readonly validity_end?: Maybe<Scalars['date']['output']>;
   readonly validity_start?: Maybe<Scalars['date']['output']>;
   readonly vehicle_schedule_frame_id?: Maybe<Scalars['uuid']['output']>;
@@ -67440,6 +67445,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrameOrderBy = {
   readonly label?: InputMaybe<OrderBy>;
   readonly name_i18n?: InputMaybe<OrderBy>;
   readonly priority?: InputMaybe<OrderBy>;
+  readonly user_id?: InputMaybe<OrderBy>;
   readonly validity_end?: InputMaybe<OrderBy>;
   readonly validity_range?: InputMaybe<OrderBy>;
   readonly validity_start?: InputMaybe<OrderBy>;
@@ -67473,6 +67479,8 @@ export enum TimetablesVehicleScheduleVehicleScheduleFrameSelectColumn {
   /** column name */
   Priority = 'priority',
   /** column name */
+  UserId = 'user_id',
+  /** column name */
   ValidityEnd = 'validity_end',
   /** column name */
   ValidityRange = 'validity_range',
@@ -67490,6 +67498,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrameSetInput = {
   readonly label?: InputMaybe<Scalars['String']['input']>;
   readonly name_i18n?: InputMaybe<Scalars['jsonb']['input']>;
   readonly priority?: InputMaybe<Scalars['Int']['input']>;
+  readonly user_id?: InputMaybe<Scalars['String']['input']>;
   readonly validity_end?: InputMaybe<Scalars['date']['input']>;
   readonly validity_start?: InputMaybe<Scalars['date']['input']>;
   readonly vehicle_schedule_frame_id?: InputMaybe<Scalars['uuid']['input']>;
@@ -67529,6 +67538,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrameStreamCursorValueInput 
   readonly label?: InputMaybe<Scalars['String']['input']>;
   readonly name_i18n?: InputMaybe<Scalars['jsonb']['input']>;
   readonly priority?: InputMaybe<Scalars['Int']['input']>;
+  readonly user_id?: InputMaybe<Scalars['String']['input']>;
   readonly validity_end?: InputMaybe<Scalars['date']['input']>;
   readonly validity_range?: InputMaybe<Scalars['daterange']['input']>;
   readonly validity_start?: InputMaybe<Scalars['date']['input']>;
@@ -67555,6 +67565,8 @@ export enum TimetablesVehicleScheduleVehicleScheduleFrameUpdateColumn {
   NameI18n = 'name_i18n',
   /** column name */
   Priority = 'priority',
+  /** column name */
+  UserId = 'user_id',
   /** column name */
   ValidityEnd = 'validity_end',
   /** column name */
