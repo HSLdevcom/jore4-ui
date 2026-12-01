@@ -67236,6 +67236,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrame = {
   label: Scalars['String']['output'];
   name_i18n?: Maybe<Scalars['jsonb']['output']>;
   priority: Scalars['Int']['output'];
+  user_id?: Maybe<Scalars['String']['output']>;
   validity_end: Scalars['date']['output'];
   validity_range: Scalars['daterange']['output'];
   validity_start: Scalars['date']['output'];
@@ -67331,6 +67332,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrameBoolExp = {
   label?: InputMaybe<StringComparisonExp>;
   name_i18n?: InputMaybe<JsonbComparisonExp>;
   priority?: InputMaybe<IntComparisonExp>;
+  user_id?: InputMaybe<StringComparisonExp>;
   validity_end?: InputMaybe<DateComparisonExp>;
   validity_range?: InputMaybe<DaterangeComparisonExp>;
   validity_start?: InputMaybe<DateComparisonExp>;
@@ -67376,6 +67378,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrameInsertInput = {
   label?: InputMaybe<Scalars['String']['input']>;
   name_i18n?: InputMaybe<Scalars['jsonb']['input']>;
   priority?: InputMaybe<Scalars['Int']['input']>;
+  user_id?: InputMaybe<Scalars['String']['input']>;
   validity_end?: InputMaybe<Scalars['date']['input']>;
   validity_start?: InputMaybe<Scalars['date']['input']>;
   vehicle_schedule_frame_id?: InputMaybe<Scalars['uuid']['input']>;
@@ -67389,6 +67392,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrameMaxFields = {
   created_at?: Maybe<Scalars['timestamptz']['output']>;
   label?: Maybe<Scalars['String']['output']>;
   priority?: Maybe<Scalars['Int']['output']>;
+  user_id?: Maybe<Scalars['String']['output']>;
   validity_end?: Maybe<Scalars['date']['output']>;
   validity_start?: Maybe<Scalars['date']['output']>;
   vehicle_schedule_frame_id?: Maybe<Scalars['uuid']['output']>;
@@ -67401,6 +67405,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrameMinFields = {
   created_at?: Maybe<Scalars['timestamptz']['output']>;
   label?: Maybe<Scalars['String']['output']>;
   priority?: Maybe<Scalars['Int']['output']>;
+  user_id?: Maybe<Scalars['String']['output']>;
   validity_end?: Maybe<Scalars['date']['output']>;
   validity_start?: Maybe<Scalars['date']['output']>;
   vehicle_schedule_frame_id?: Maybe<Scalars['uuid']['output']>;
@@ -67437,6 +67442,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrameOrderBy = {
   label?: InputMaybe<OrderBy>;
   name_i18n?: InputMaybe<OrderBy>;
   priority?: InputMaybe<OrderBy>;
+  user_id?: InputMaybe<OrderBy>;
   validity_end?: InputMaybe<OrderBy>;
   validity_range?: InputMaybe<OrderBy>;
   validity_start?: InputMaybe<OrderBy>;
@@ -67470,6 +67476,8 @@ export enum TimetablesVehicleScheduleVehicleScheduleFrameSelectColumn {
   /** column name */
   Priority = 'priority',
   /** column name */
+  UserId = 'user_id',
+  /** column name */
   ValidityEnd = 'validity_end',
   /** column name */
   ValidityRange = 'validity_range',
@@ -67487,6 +67495,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrameSetInput = {
   label?: InputMaybe<Scalars['String']['input']>;
   name_i18n?: InputMaybe<Scalars['jsonb']['input']>;
   priority?: InputMaybe<Scalars['Int']['input']>;
+  user_id?: InputMaybe<Scalars['String']['input']>;
   validity_end?: InputMaybe<Scalars['date']['input']>;
   validity_start?: InputMaybe<Scalars['date']['input']>;
   vehicle_schedule_frame_id?: InputMaybe<Scalars['uuid']['input']>;
@@ -67526,6 +67535,7 @@ export type TimetablesVehicleScheduleVehicleScheduleFrameStreamCursorValueInput 
   label?: InputMaybe<Scalars['String']['input']>;
   name_i18n?: InputMaybe<Scalars['jsonb']['input']>;
   priority?: InputMaybe<Scalars['Int']['input']>;
+  user_id?: InputMaybe<Scalars['String']['input']>;
   validity_end?: InputMaybe<Scalars['date']['input']>;
   validity_range?: InputMaybe<Scalars['daterange']['input']>;
   validity_start?: InputMaybe<Scalars['date']['input']>;
@@ -67552,6 +67562,8 @@ export enum TimetablesVehicleScheduleVehicleScheduleFrameUpdateColumn {
   NameI18n = 'name_i18n',
   /** column name */
   Priority = 'priority',
+  /** column name */
+  UserId = 'user_id',
   /** column name */
   ValidityEnd = 'validity_end',
   /** column name */
