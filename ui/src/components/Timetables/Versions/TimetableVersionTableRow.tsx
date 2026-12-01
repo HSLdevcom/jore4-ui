@@ -110,9 +110,10 @@ export const TimetableVersionTableRow: FC<TimetableVersionTableRowProps> = ({
     : t(($) => $.timetables.noService);
 
   const dayType = getLocalizedTextFromDbBlob(data.dayType.nameI18n);
-  const vehicleScheduleFrameName = getLocalizedTextFromDbBlob(
-    data.vehicleScheduleFrame.nameI18n,
-  );
+  const hasVehicleScheduleFrame = !!data.vehicleScheduleFrame.id;
+  const vehicleScheduleFrameName = hasVehicleScheduleFrame
+    ? getLocalizedTextFromDbBlob(data.vehicleScheduleFrame.nameI18n)
+    : t(($) => $.timetables.noService);
 
   return (
     <tr
@@ -125,7 +126,7 @@ export const TimetableVersionTableRow: FC<TimetableVersionTableRowProps> = ({
         data-testid={testIds.dayType}
       >
         {dayType}
-        <Visible visible={!!data.vehicleScheduleFrame.id}>
+        <Visible visible={hasVehicleScheduleFrame}>
           <IconButton
             onClick={openVersionPanel}
             tooltip={t(($) => $.accessibility.timetables.showTimetable)}
@@ -149,7 +150,7 @@ export const TimetableVersionTableRow: FC<TimetableVersionTableRowProps> = ({
       <td>!Muokkaaja</td>
       <td>!Muokattu</td>
       <td>
-        <Visible visible={!!data.vehicleScheduleFrame.id}>
+        <Visible visible={hasVehicleScheduleFrame}>
           <SimpleDropdownMenu
             testId={testIds.actions}
             tooltip={t(($) => $.accessibility.timetables.versionActions, {

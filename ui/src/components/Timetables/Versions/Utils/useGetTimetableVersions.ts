@@ -73,7 +73,7 @@ export type TimetableVersionRowData = {
   };
   readonly vehicleScheduleFrame: {
     readonly id: UUID | undefined;
-    readonly nameI18n: LocalizedString;
+    readonly nameI18n: LocalizedString | undefined;
     readonly priority: TimetablePriority;
     readonly validityStart?: Temporal.PlainDate | null;
     readonly validityEnd?: Temporal.PlainDate | null;
@@ -111,8 +111,7 @@ function mapVehicleScheduleFrameData(
       id: timetableVersionData.vehicle_schedule_frame
         ?.vehicle_schedule_frame_id,
       priority: timetableVersionData.priority,
-      nameI18n:
-        timetableVersionData.vehicle_schedule_frame?.name_i18n ?? '!Versio', // NOTE: this needs to be changed once we get versions.
+      nameI18n: timetableVersionData.vehicle_schedule_frame?.name_i18n,
       validityStart: timetableVersionData.validity_start,
       validityEnd: timetableVersionData.validity_end,
     },
