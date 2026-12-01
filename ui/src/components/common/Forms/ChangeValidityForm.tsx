@@ -61,9 +61,9 @@ export const ChangeValidityForm = <
         )}
         {modalLayout ? (
           <>
-            <Row className="mb-4 pt-6">
+            <FormRow className="mb-4 pt-6">
               <PriorityForm hiddenPriorities={hiddenPriorities} />
-            </Row>
+            </FormRow>
             <ValidityPeriodForm dateInputRowClassName={dateInputRowClassName} />
           </>
         ) : (
