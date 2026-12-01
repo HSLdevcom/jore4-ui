@@ -116,6 +116,10 @@ function genTranslationMapper<
 export const mapPriorityToUiName = genTranslationMapper<Priority>({
   [Priority.Standard]: (t) => t(($) => $.priority.standard),
   [Priority.Temporary]: (t) => t(($) => $.priority.temporary),
+  [Priority.TemporaryException1]: (t) =>
+    t(($) => $.priority.temporaryException1),
+  [Priority.TemporaryException2]: (t) =>
+    t(($) => $.priority.temporaryException2),
   [Priority.Draft]: (t) => t(($) => $.priority.draft),
 });
 
