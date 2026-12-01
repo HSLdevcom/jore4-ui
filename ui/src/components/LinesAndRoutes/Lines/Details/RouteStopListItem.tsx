@@ -37,7 +37,6 @@ import {
   StopLabelLink,
   ValidityPeriodTd,
 } from '../../../StopRegistry/Components/StopTableRow/components';
-import { AlertPopover } from '../../Common/AlertPopover';
 import { HastusCode } from './HastusCode';
 import { StopActionsDropdown } from './StopActionsDropdown';
 
@@ -145,7 +144,7 @@ export const RouteStopListItem: FC<RouteStopListItemProps> = ({
       stop.other_label_instances,
     ),
   });
-  const alertStyle = getAlertStyle(alertStatus.alertLevel);
+  const alertStyle = getAlertStyle(alertStatus.alertLevel, stop.priority);
   const hastusCode = stop.timing_place?.label;
 
   const journeyPatternId =
@@ -183,14 +182,6 @@ export const RouteStopListItem: FC<RouteStopListItemProps> = ({
     }
   };
 
-  const nameExtras = (
-    <AlertPopover
-      title={alertStatus.title}
-      description={alertStatus.description}
-      alertIcon={alertStyle.icon}
-    />
-  );
-
   const viaIcon = (
     <Visible visible={isViaPoint}>
       <i
@@ -211,7 +202,11 @@ export const RouteStopListItem: FC<RouteStopListItemProps> = ({
       )}
       data-testid={testIds.container}
     >
-      <PriorityTd className={cells.priority} stop={rowStop} />
+      <PriorityTd
+        className={cells.priority}
+        showSideBar={false}
+        stop={rowStop}
+      />
 
       <td className={cells.label}>
         <StopLabelLink
@@ -254,9 +249,7 @@ export const RouteStopListItem: FC<RouteStopListItemProps> = ({
         stop={rowStop}
         nameDetails={nameDetails}
         sideContent={viaIcon}
-      >
-        {nameExtras}
-      </NameTd>
+      />
 
       <IconsTd className={cells.iconsWide} stop={rowStop} />
 
@@ -265,9 +258,7 @@ export const RouteStopListItem: FC<RouteStopListItemProps> = ({
         stop={rowStop}
         nameDetails={nameDetails}
         sideContent={viaIcon}
-      >
-        {nameExtras}
-      </NameAndIconsTd>
+      />
 
       {stopBelongsToJourneyPattern ? (
         <ValidityPeriodTd className={cells.validity} stop={rowStop} />

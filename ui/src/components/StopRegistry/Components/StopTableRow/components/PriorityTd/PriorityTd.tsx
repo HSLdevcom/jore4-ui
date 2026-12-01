@@ -2,6 +2,7 @@ import { TFunction } from 'i18next';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { twMerge } from 'tailwind-merge';
+import { mapPriorityToUiName } from '../../../../../../utils/i18n';
 import { today } from '../../../../../../utils/time';
 import { StopRowTdProps, StopSearchRow } from '../../types';
 import { PriorityIcon } from './PriorityIcon';
@@ -53,7 +54,7 @@ function getAboutToEndTitle(
 
 function useTitle(
   type: PriorityVisualizationType,
-  { validityEnd }: StopSearchRow,
+  { priority, validityEnd }: StopSearchRow,
 ): string | undefined {
   const { t } = useTranslation();
 
@@ -67,8 +68,10 @@ function useTitle(
       return getAboutToEndTitle(t, validityEnd);
 
     case PriorityVisualizationType.TEMPORARY:
+    case PriorityVisualizationType.TEMPORARY_EXCEPTION_1:
+    case PriorityVisualizationType.TEMPORARY_EXCEPTION_2:
       return t(($) => $.priority.labelAndPriority, {
-        priority: t(($) => $.priority.temporary),
+        priority: mapPriorityToUiName(t, priority),
       });
 
     case PriorityVisualizationType.DRAFT:
@@ -81,7 +84,16 @@ function useTitle(
   }
 }
 
-export const PriorityTd: FC<StopRowTdProps> = ({ className, stop }) => {
+type PriorityTdProps = StopRowTdProps & {
+  // Disable when the row itself already renders the priority sidebar as a border
+  readonly showSideBar?: boolean;
+};
+
+export const PriorityTd: FC<PriorityTdProps> = ({
+  className,
+  showSideBar = true,
+  stop,
+}) => {
   const visualizationType = useStopPriorityVisualizationType(stop);
   const title = useTitle(visualizationType, stop);
 
@@ -92,8 +104,8 @@ export const PriorityTd: FC<StopRowTdProps> = ({ className, stop }) => {
       title={title}
     >
       <div className="flex h-full">
-        <SideBar type={visualizationType} />
-        <PriorityIcon type={visualizationType} />
+        {showSideBar && <SideBar type={visualizationType} />}
+        <PriorityIcon type={visualizationType} priority={stop.priority} />
       </div>
     </td>
   );

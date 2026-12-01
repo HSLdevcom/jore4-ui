@@ -85,7 +85,7 @@ export const LineRouteListItem: FC<LineRouteListItemProps> = ({
       {isExpanded && (
         <div className="@container overflow-x-auto" id={routeStopListElementId}>
           <table
-            className="w-full border-collapse"
+            className="h-1 w-full border-collapse"
             aria-labelledby={directionAndLabelElementId}
           >
             <tbody>

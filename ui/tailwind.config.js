@@ -37,6 +37,10 @@ module.exports = {
           'hsl-tram-green': colors.background.hslTramGreen,
           'hsl-light-green': colors.hslLightGreen,
           'hsl-button-selected': colors.background.hslButtonSelected,
+          'temporary-1': colors.background.temporaryException1,
+          'temporary-1-dark': colors.background.temporaryException1Dark,
+          'temporary-2': colors.background.temporaryException2,
+          'temporary-2-dark': colors.background.temporaryException2Dark,
         },
         border: {
           'hsl-blue': colors.border.hslBlue,
