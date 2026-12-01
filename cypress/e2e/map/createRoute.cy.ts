@@ -266,6 +266,68 @@ describe('Route creation', rootOpts, () => {
     },
   );
 
+  it(
+    'Should create a new route with temporary exception 2 priority',
+    { tags: [Tag.Network] },
+    () => {
+      MapPage.map.visit(mapLocation);
+      MapPage.map.waitForLoadToComplete();
+
+      MapFooter.createRoute();
+      cy.getByTestId('ChangeValidityForm::container').within(() => {
+        cy.contains('button', 'Muut väliaikaiset prioriteetit').click();
+      });
+
+      MapPage.routePropertiesForm.fillRouteProperties({
+        finnishName: 'Temporary exception route',
+        label: '901Y',
+        line: '901',
+        direction: RouteDirectionEnum.Outbound,
+        priority: Priority.TemporaryException2,
+        versionComment: 'E2E create temporary exception route reason',
+        validityStartISODate: '2025-01-01',
+        validityEndISODate: '2030-12-01',
+      });
+      cy.getByTestId('ChangeValidityForm::container').within(() => {
+        MapPage.routePropertiesForm.priorityForm.assertSelectedPriority(
+          Priority.TemporaryException2,
+        );
+      });
+
+      MapPage.editRouteModal.save();
+      MapPage.routePropertiesForm.getForm().should('not.exist');
+      RouteStopsOverlay.getHeader().shouldBeVisible();
+      MapPage.map.waitForLoadToComplete();
+
+      MapPage.map.clickAtCoordinates(
+        stopCoordinatesByLabel.E2E001[0],
+        stopCoordinatesByLabel.E2E001[1],
+      );
+      MapPage.map.clickAtCoordinates(
+        stopCoordinatesByLabel.E2E002[0],
+        stopCoordinatesByLabel.E2E002[1],
+      );
+      MapPage.map.clickAtCoordinates(
+        stopCoordinatesByLabel.E2E002[0],
+        stopCoordinatesByLabel.E2E002[1],
+      );
+
+      MapFooter.save();
+      StopsNeedingUpdateModal.getConfirmButton().click();
+      MapPage.map.getLoader().should('exist');
+      MapPage.map.getLoader().should('not.exist');
+      Toast.expectSuccessToast('Reitti tallennettu');
+
+      LineDetailsPage.visit(baseDbResources.lines[0].line_id);
+      RouteRow.getEditRouteButton('901Y', RouteDirectionEnum.Outbound).click();
+      cy.getByTestId('ChangeValidityForm::container').within(() => {
+        MapPage.routePropertiesForm.priorityForm.assertSelectedPriority(
+          Priority.TemporaryException2,
+        );
+      });
+    },
+  );
+
   it('Should create a new tram route', { tags: [Tag.Network] }, () => {
     const versionComment = 'E2E create tram route reason';
     const tramLine = baseDbResources.lines.find(
