@@ -198,17 +198,23 @@ Cypress.Commands.add('mockLogin', () => {
     }).as('userInfo');
 
     // intercept calls to hastus service
-    // and log in as admin (to avoid it going to auth backend)
+    // and log in as admin (to avoid it going to auth backend), while
+    // preserving the authenticated user's ID for ownership-aware imports.
     cy.intercept('/api/hastus/**', (req) => {
       // eslint-disable-next-line no-param-reassign
       req.headers['x-hasura-admin-secret'] = 'hasura';
+      // eslint-disable-next-line no-param-reassign
+      req.headers['x-hasura-user-id'] = userInfo.id;
     }).as('hastusAuth');
 
     // intercept calls to hasura
-    // and log in as admin (to avoid it going to auth backend)
+    // and log in as admin (to avoid it going to auth backend), while
+    // preserving the authenticated user's ID for ownership-aware actions.
     cy.intercept('/api/graphql/**', (req) => {
       // eslint-disable-next-line no-param-reassign
       req.headers['x-hasura-admin-secret'] = 'hasura';
+      // eslint-disable-next-line no-param-reassign
+      req.headers['x-hasura-user-id'] = userInfo.id;
     }).as('hasuraAuth');
   });
 });
