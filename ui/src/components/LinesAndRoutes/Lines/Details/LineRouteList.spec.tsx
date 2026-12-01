@@ -1,7 +1,8 @@
 import { MockedProvider, MockedResponse } from '@apollo/client/testing';
 import { fireEvent, screen, within } from '@testing-library/react';
-import { act } from 'react';
+import { Suspense, act } from 'react';
 import {
+  DoesStopHaveNextValidAlternativeDocument,
   GetRouteDetailsByIdDocument,
   GetRouteDetailsByIdQuery,
   HslRouteTransportTargetEnum,
@@ -9,13 +10,16 @@ import {
   InfrastructureNetworkExternalSourceEnum,
   ReusableComponentsVehicleModeEnum,
   RouteDirectionEnum,
+  RouteStopFieldsFragment,
   RouteTypeOfLineEnum,
   ServicePatternPointTypeEnum,
 } from '../../../../generated/graphql';
+import { Priority, temporaryPriorities } from '../../../../types/enums';
 import { RouteDirection } from '../../../../types/RouteDirection';
 import { render, sleep } from '../../../../utils/test-utils';
-import { parseDateTime } from '../../../../utils/time';
+import { parseDateTime, today } from '../../../../utils/time';
 import { LineRouteList } from './LineRouteList';
+import { RouteStopListItem } from './RouteStopListItem';
 
 // RouteRow pulls in TaskWithProgressBar via RouteReportDownloadMenu, whose CSS
 // module Jest cannot parse.
@@ -687,5 +691,96 @@ describe(`<${LineRouteList.name} />`, () => {
       'href',
       '/stop-registry/stops/H1234?observationDate=2017-02-14&priority=10',
     );
+  });
+
+  const renderRouteStopListItem = async (
+    stopOverrides: Partial<RouteStopFieldsFragment>,
+  ) => {
+    const route = mocks[0].result.data.route_route_by_pk;
+    if (!route) {
+      throw new Error('Route fixture is missing');
+    }
+    const stop =
+      route.infrastructure_links_along_route[0].infrastructure_link
+        .scheduled_stop_points_located_on_infrastructure_link[0];
+
+    const stopWithOverrides = { ...stop, ...stopOverrides };
+    const alternativeMock = {
+      request: {
+        query: DoesStopHaveNextValidAlternativeDocument,
+        variables: {
+          publicCode: stop.label,
+          validAfter: stopWithOverrides.validity_end ?? today(),
+          validPriorities: [Priority.Standard, ...temporaryPriorities],
+        },
+      },
+      result: {
+        data: { stops_database: { quays: { aggregate: { count: 0 } } } },
+      },
+    };
+
+    render(
+      <MockedProvider mocks={[alternativeMock]}>
+        <Suspense fallback={null}>
+          <table>
+            <tbody>
+              <RouteStopListItem
+                route={route}
+                stop={stopWithOverrides}
+                observationDate={today()}
+              />
+            </tbody>
+          </table>
+        </Suspense>
+      </MockedProvider>,
+    );
+
+    return screen.findByTestId('RouteStopListItem::container');
+  };
+
+  test.each([
+    [Priority.Temporary, 'icon-temporary-alt', 'border-city-bicycle-yellow'],
+    [
+      Priority.TemporaryException1,
+      'bg-background-temporary-1',
+      'border-background-temporary-1',
+    ],
+    [
+      Priority.TemporaryException2,
+      'bg-background-temporary-2',
+      'border-background-temporary-2',
+    ],
+  ])('shows priority %i in the first cell', async (priority, icon, border) => {
+    const row = await renderRouteStopListItem({ priority });
+    const cell = within(row).getByTestId('StopTableRow::priority');
+    expect(row.firstElementChild).toBe(cell);
+    expect(row).toHaveClass(border);
+    expect(cell.querySelector(`.${icon}`)).toBeInTheDocument();
+    expect(
+      within(row).queryByRole('button', { name: 'Väliaikainen reitti' }),
+    ).not.toBeInTheDocument();
+  });
+
+  test.each([
+    [Priority.Standard, 'icon-placeholder-dot'],
+    [Priority.Draft, 'icon-draft'],
+  ])('shows the priority symbol for priority %i', async (priority, icon) => {
+    const row = await renderRouteStopListItem({ priority });
+    const cell = within(row).getByTestId('StopTableRow::priority');
+    expect(cell.querySelector(`.${icon}`)).toBeInTheDocument();
+    expect(row).toHaveClass('border-hsl-dark-green');
+  });
+
+  test('shows an ending alert instead of the temporary priority', async () => {
+    const row = await renderRouteStopListItem({
+      priority: Priority.TemporaryException1,
+      validity_end: today(),
+      other_label_instances: [],
+    });
+
+    const cell = within(row).getByTestId('StopTableRow::priority');
+    expect(row.firstElementChild).toBe(cell);
+    expect(row).toHaveClass('border-hsl-red');
+    expect(cell.querySelector('.icon-alert')).toBeInTheDocument();
   });
 });

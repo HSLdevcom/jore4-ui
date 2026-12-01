@@ -1,11 +1,7 @@
 import { gql, skipToken } from '@apollo/client';
 import { useMemo } from 'react';
 import { useDoesStopHaveNextValidAlternativeSuspenseQuery } from '../../../../../../generated/graphql';
-import {
-  Priority,
-  isTemporaryPriority,
-  temporaryPriorities,
-} from '../../../../../../types/enums';
+import { Priority, temporaryPriorities } from '../../../../../../types/enums';
 import { today as getToday } from '../../../../../../utils/time';
 import { StopSearchRow } from '../../types';
 import { PriorityVisualizationType } from './PriorityVisualizationType';
@@ -67,11 +63,16 @@ export function useStopPriorityVisualizationType({
     return PriorityVisualizationType.ABOUT_TO_END;
   }
 
-  if (isTemporaryPriority(priority)) {
-    return PriorityVisualizationType.TEMPORARY;
-  }
-
   switch (priority) {
+    case Priority.Temporary:
+      return PriorityVisualizationType.TEMPORARY;
+
+    case Priority.TemporaryException1:
+      return PriorityVisualizationType.TEMPORARY_EXCEPTION_1;
+
+    case Priority.TemporaryException2:
+      return PriorityVisualizationType.TEMPORARY_EXCEPTION_2;
+
     case Priority.Standard:
       return PriorityVisualizationType.STANDARD;
 

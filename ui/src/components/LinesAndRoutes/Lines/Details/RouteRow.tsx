@@ -75,7 +75,7 @@ export const RouteRow: FC<PropsWithChildren<RouteRowProps>> = ({
   const { showRouteOnMap } = useShowRoutesOnMap(observationDate);
 
   const alertStatus = getAlertStatus(t, { ...route, hasContinuingVersion });
-  const alertStyle = getAlertStyle(alertStatus.alertLevel);
+  const alertStyle = getAlertStyle(alertStatus.alertLevel, route.priority);
 
   const onClickShowRouteOnMap = () => {
     showRouteOnMap(route);
@@ -104,6 +104,7 @@ export const RouteRow: FC<PropsWithChildren<RouteRowProps>> = ({
           title={alertStatus.title}
           description={alertStatus.description}
           alertIcon={alertStyle.icon}
+          priority={alertStyle.priority}
         />
       </div>
       <div

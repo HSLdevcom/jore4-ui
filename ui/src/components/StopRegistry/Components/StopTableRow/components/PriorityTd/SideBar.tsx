@@ -12,6 +12,12 @@ function getBackgroundColor(type: PriorityVisualizationType): string {
     case PriorityVisualizationType.TEMPORARY:
       return 'bg-city-bicycle-yellow';
 
+    case PriorityVisualizationType.TEMPORARY_EXCEPTION_1:
+      return 'bg-background-temporary-1';
+
+    case PriorityVisualizationType.TEMPORARY_EXCEPTION_2:
+      return 'bg-background-temporary-2';
+
     case PriorityVisualizationType.DRAFT:
       return 'bg-light-grey';
 
@@ -29,16 +35,17 @@ const DashedSideBar: FC<SubComponentProps> = ({ type }) => {
 };
 
 export const SideBar: FC<SubComponentProps> = ({ type }) => {
-  if (
-    type === PriorityVisualizationType.STANDARD ||
-    type === PriorityVisualizationType.UNKNOWN
-  ) {
-    return <div className="w-2" />;
-  }
+  switch (type) {
+    case PriorityVisualizationType.STANDARD:
+    case PriorityVisualizationType.UNKNOWN:
+      return <div className="w-2" />;
 
-  if (type === PriorityVisualizationType.TEMPORARY) {
-    return <SolidSideBar type={type} />;
-  }
+    case PriorityVisualizationType.TEMPORARY:
+    case PriorityVisualizationType.TEMPORARY_EXCEPTION_1:
+    case PriorityVisualizationType.TEMPORARY_EXCEPTION_2:
+      return <SolidSideBar type={type} />;
 
-  return <DashedSideBar type={type} />;
+    default:
+      return <DashedSideBar type={type} />;
+  }
 };
