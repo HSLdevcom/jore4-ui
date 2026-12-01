@@ -70,6 +70,8 @@ function usePriorityMap(): Partial<Readonly<Record<Priority, string>>> {
     () => ({
       [Priority.Draft]: t(($) => $.priority.draft),
       [Priority.Temporary]: t(($) => $.priority.temporary),
+      [Priority.TemporaryException1]: t(($) => $.priority.temporaryException1),
+      [Priority.TemporaryException2]: t(($) => $.priority.temporaryException2),
     }),
     [t],
   );
