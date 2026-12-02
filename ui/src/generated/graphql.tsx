@@ -15,6 +15,8 @@ export type Scalars = {
   Boolean: { input: boolean; output: boolean; }
   Int: { input: number; output: number; }
   Float: { input: number; output: number; }
+  _int4: { input: any; output: any; }
+  _text: { input: any; output: any; }
   _uuid: { input: any; output: any; }
   bigint: { input: any; output: any; }
   bytea: { input: any; output: any; }
@@ -5077,6 +5079,14 @@ export type QueryRoot = {
   readonly route_route_aggregate: RouteRouteAggregate;
   /** fetch data from the table: "route.route" using primary key columns */
   readonly route_route_by_pk?: Maybe<RouteRoute>;
+  /** fetch data from the table: "route.route_search" */
+  readonly route_route_search: ReadonlyArray<RouteRouteSearch>;
+  /** fetch aggregated fields from the table: "route.route_search" */
+  readonly route_route_search_aggregate: RouteRouteSearchAggregate;
+  /** execute function "route.search_for_routes" which returns "route.route_search" */
+  readonly route_search_for_routes: ReadonlyArray<RouteRouteSearch>;
+  /** execute function "route.search_for_routes" and query aggregates on result of table type "route.route_search" */
+  readonly route_search_for_routes_aggregate: RouteRouteSearchAggregate;
   /** fetch data from the table: "route.type_of_line" */
   readonly route_type_of_line: ReadonlyArray<RouteTypeOfLine>;
   /** fetch aggregated fields from the table: "route.type_of_line" */
@@ -5567,6 +5577,44 @@ export type QueryRootRouteRouteAggregateArgs = {
 
 export type QueryRootRouteRouteByPkArgs = {
   route_id: Scalars['uuid']['input'];
+};
+
+
+export type QueryRootRouteRouteSearchArgs = {
+  distinct_on?: InputMaybe<ReadonlyArray<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<ReadonlyArray<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
+};
+
+
+export type QueryRootRouteRouteSearchAggregateArgs = {
+  distinct_on?: InputMaybe<ReadonlyArray<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<ReadonlyArray<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
+};
+
+
+export type QueryRootRouteSearchForRoutesArgs = {
+  args: RouteSearchForRoutesArgs;
+  distinct_on?: InputMaybe<ReadonlyArray<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<ReadonlyArray<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
+};
+
+
+export type QueryRootRouteSearchForRoutesAggregateArgs = {
+  args: RouteSearchForRoutesArgs;
+  distinct_on?: InputMaybe<ReadonlyArray<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<ReadonlyArray<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
 };
 
 
@@ -8381,6 +8429,369 @@ export type RouteRoutePrependInput = {
   readonly origin_short_name_i18n?: InputMaybe<Scalars['jsonb']['input']>;
 };
 
+/** columns and relationships of "route.route_search" */
+export type RouteRouteSearch = {
+  readonly __typename?: 'route_route_search';
+  /** An array relationship */
+  readonly journey_patterns: ReadonlyArray<JourneyPatternJourneyPattern>;
+  /** An aggregate relationship */
+  readonly journey_patterns_aggregate: JourneyPatternJourneyPatternAggregate;
+  readonly line_id?: Maybe<Scalars['uuid']['output']>;
+  readonly line_label?: Maybe<Scalars['String']['output']>;
+  readonly line_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  readonly line_last_changed_by?: Maybe<Scalars['String']['output']>;
+  readonly line_name_fi?: Maybe<Scalars['String']['output']>;
+  readonly line_number?: Maybe<Scalars['Int']['output']>;
+  readonly line_primary_vehicle_mode?: Maybe<Scalars['String']['output']>;
+  readonly line_priority?: Maybe<Scalars['Int']['output']>;
+  readonly line_type_of_line?: Maybe<Scalars['String']['output']>;
+  readonly line_validity_end?: Maybe<Scalars['date']['output']>;
+  readonly line_validity_start?: Maybe<Scalars['date']['output']>;
+  readonly line_version_comment?: Maybe<Scalars['String']['output']>;
+  readonly route_direction?: Maybe<Scalars['String']['output']>;
+  readonly route_id?: Maybe<Scalars['uuid']['output']>;
+  readonly route_label?: Maybe<Scalars['String']['output']>;
+  readonly route_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  readonly route_last_changed_by?: Maybe<Scalars['String']['output']>;
+  readonly route_name_fi?: Maybe<Scalars['String']['output']>;
+  readonly route_priority?: Maybe<Scalars['Int']['output']>;
+  readonly route_unique_label?: Maybe<Scalars['String']['output']>;
+  readonly route_validity_end?: Maybe<Scalars['date']['output']>;
+  readonly route_validity_start?: Maybe<Scalars['date']['output']>;
+  readonly route_variant?: Maybe<Scalars['smallint']['output']>;
+  readonly route_version_comment?: Maybe<Scalars['String']['output']>;
+};
+
+
+/** columns and relationships of "route.route_search" */
+export type RouteRouteSearchJourneyPatternsArgs = {
+  distinct_on?: InputMaybe<ReadonlyArray<JourneyPatternJourneyPatternSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<ReadonlyArray<JourneyPatternJourneyPatternOrderBy>>;
+  where?: InputMaybe<JourneyPatternJourneyPatternBoolExp>;
+};
+
+
+/** columns and relationships of "route.route_search" */
+export type RouteRouteSearchJourneyPatternsAggregateArgs = {
+  distinct_on?: InputMaybe<ReadonlyArray<JourneyPatternJourneyPatternSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<ReadonlyArray<JourneyPatternJourneyPatternOrderBy>>;
+  where?: InputMaybe<JourneyPatternJourneyPatternBoolExp>;
+};
+
+/** aggregated selection of "route.route_search" */
+export type RouteRouteSearchAggregate = {
+  readonly __typename?: 'route_route_search_aggregate';
+  readonly aggregate?: Maybe<RouteRouteSearchAggregateFields>;
+  readonly nodes: ReadonlyArray<RouteRouteSearch>;
+};
+
+/** aggregate fields of "route.route_search" */
+export type RouteRouteSearchAggregateFields = {
+  readonly __typename?: 'route_route_search_aggregate_fields';
+  readonly avg?: Maybe<RouteRouteSearchAvgFields>;
+  readonly count: Scalars['Int']['output'];
+  readonly max?: Maybe<RouteRouteSearchMaxFields>;
+  readonly min?: Maybe<RouteRouteSearchMinFields>;
+  readonly stddev?: Maybe<RouteRouteSearchStddevFields>;
+  readonly stddev_pop?: Maybe<RouteRouteSearchStddevPopFields>;
+  readonly stddev_samp?: Maybe<RouteRouteSearchStddevSampFields>;
+  readonly sum?: Maybe<RouteRouteSearchSumFields>;
+  readonly var_pop?: Maybe<RouteRouteSearchVarPopFields>;
+  readonly var_samp?: Maybe<RouteRouteSearchVarSampFields>;
+  readonly variance?: Maybe<RouteRouteSearchVarianceFields>;
+};
+
+
+/** aggregate fields of "route.route_search" */
+export type RouteRouteSearchAggregateFieldsCountArgs = {
+  columns?: InputMaybe<ReadonlyArray<RouteRouteSearchSelectColumn>>;
+  distinct?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+/** aggregate avg on columns */
+export type RouteRouteSearchAvgFields = {
+  readonly __typename?: 'route_route_search_avg_fields';
+  readonly line_number?: Maybe<Scalars['Float']['output']>;
+  readonly line_priority?: Maybe<Scalars['Float']['output']>;
+  readonly route_priority?: Maybe<Scalars['Float']['output']>;
+  readonly route_variant?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Boolean expression to filter rows from the table "route.route_search". All fields are combined with a logical 'AND'. */
+export type RouteRouteSearchBoolExp = {
+  readonly _and?: InputMaybe<ReadonlyArray<RouteRouteSearchBoolExp>>;
+  readonly _not?: InputMaybe<RouteRouteSearchBoolExp>;
+  readonly _or?: InputMaybe<ReadonlyArray<RouteRouteSearchBoolExp>>;
+  readonly journey_patterns?: InputMaybe<JourneyPatternJourneyPatternBoolExp>;
+  readonly journey_patterns_aggregate?: InputMaybe<JourneyPatternJourneyPatternAggregateBoolExp>;
+  readonly line_id?: InputMaybe<UuidComparisonExp>;
+  readonly line_label?: InputMaybe<StringComparisonExp>;
+  readonly line_last_changed?: InputMaybe<TimestamptzComparisonExp>;
+  readonly line_last_changed_by?: InputMaybe<StringComparisonExp>;
+  readonly line_name_fi?: InputMaybe<StringComparisonExp>;
+  readonly line_number?: InputMaybe<IntComparisonExp>;
+  readonly line_primary_vehicle_mode?: InputMaybe<StringComparisonExp>;
+  readonly line_priority?: InputMaybe<IntComparisonExp>;
+  readonly line_type_of_line?: InputMaybe<StringComparisonExp>;
+  readonly line_validity_end?: InputMaybe<DateComparisonExp>;
+  readonly line_validity_start?: InputMaybe<DateComparisonExp>;
+  readonly line_version_comment?: InputMaybe<StringComparisonExp>;
+  readonly route_direction?: InputMaybe<StringComparisonExp>;
+  readonly route_id?: InputMaybe<UuidComparisonExp>;
+  readonly route_label?: InputMaybe<StringComparisonExp>;
+  readonly route_last_changed?: InputMaybe<TimestamptzComparisonExp>;
+  readonly route_last_changed_by?: InputMaybe<StringComparisonExp>;
+  readonly route_name_fi?: InputMaybe<StringComparisonExp>;
+  readonly route_priority?: InputMaybe<IntComparisonExp>;
+  readonly route_unique_label?: InputMaybe<StringComparisonExp>;
+  readonly route_validity_end?: InputMaybe<DateComparisonExp>;
+  readonly route_validity_start?: InputMaybe<DateComparisonExp>;
+  readonly route_variant?: InputMaybe<SmallintComparisonExp>;
+  readonly route_version_comment?: InputMaybe<StringComparisonExp>;
+};
+
+/** aggregate max on columns */
+export type RouteRouteSearchMaxFields = {
+  readonly __typename?: 'route_route_search_max_fields';
+  readonly line_id?: Maybe<Scalars['uuid']['output']>;
+  readonly line_label?: Maybe<Scalars['String']['output']>;
+  readonly line_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  readonly line_last_changed_by?: Maybe<Scalars['String']['output']>;
+  readonly line_name_fi?: Maybe<Scalars['String']['output']>;
+  readonly line_number?: Maybe<Scalars['Int']['output']>;
+  readonly line_primary_vehicle_mode?: Maybe<Scalars['String']['output']>;
+  readonly line_priority?: Maybe<Scalars['Int']['output']>;
+  readonly line_type_of_line?: Maybe<Scalars['String']['output']>;
+  readonly line_validity_end?: Maybe<Scalars['date']['output']>;
+  readonly line_validity_start?: Maybe<Scalars['date']['output']>;
+  readonly line_version_comment?: Maybe<Scalars['String']['output']>;
+  readonly route_direction?: Maybe<Scalars['String']['output']>;
+  readonly route_id?: Maybe<Scalars['uuid']['output']>;
+  readonly route_label?: Maybe<Scalars['String']['output']>;
+  readonly route_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  readonly route_last_changed_by?: Maybe<Scalars['String']['output']>;
+  readonly route_name_fi?: Maybe<Scalars['String']['output']>;
+  readonly route_priority?: Maybe<Scalars['Int']['output']>;
+  readonly route_unique_label?: Maybe<Scalars['String']['output']>;
+  readonly route_validity_end?: Maybe<Scalars['date']['output']>;
+  readonly route_validity_start?: Maybe<Scalars['date']['output']>;
+  readonly route_variant?: Maybe<Scalars['smallint']['output']>;
+  readonly route_version_comment?: Maybe<Scalars['String']['output']>;
+};
+
+/** aggregate min on columns */
+export type RouteRouteSearchMinFields = {
+  readonly __typename?: 'route_route_search_min_fields';
+  readonly line_id?: Maybe<Scalars['uuid']['output']>;
+  readonly line_label?: Maybe<Scalars['String']['output']>;
+  readonly line_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  readonly line_last_changed_by?: Maybe<Scalars['String']['output']>;
+  readonly line_name_fi?: Maybe<Scalars['String']['output']>;
+  readonly line_number?: Maybe<Scalars['Int']['output']>;
+  readonly line_primary_vehicle_mode?: Maybe<Scalars['String']['output']>;
+  readonly line_priority?: Maybe<Scalars['Int']['output']>;
+  readonly line_type_of_line?: Maybe<Scalars['String']['output']>;
+  readonly line_validity_end?: Maybe<Scalars['date']['output']>;
+  readonly line_validity_start?: Maybe<Scalars['date']['output']>;
+  readonly line_version_comment?: Maybe<Scalars['String']['output']>;
+  readonly route_direction?: Maybe<Scalars['String']['output']>;
+  readonly route_id?: Maybe<Scalars['uuid']['output']>;
+  readonly route_label?: Maybe<Scalars['String']['output']>;
+  readonly route_last_changed?: Maybe<Scalars['timestamptz']['output']>;
+  readonly route_last_changed_by?: Maybe<Scalars['String']['output']>;
+  readonly route_name_fi?: Maybe<Scalars['String']['output']>;
+  readonly route_priority?: Maybe<Scalars['Int']['output']>;
+  readonly route_unique_label?: Maybe<Scalars['String']['output']>;
+  readonly route_validity_end?: Maybe<Scalars['date']['output']>;
+  readonly route_validity_start?: Maybe<Scalars['date']['output']>;
+  readonly route_variant?: Maybe<Scalars['smallint']['output']>;
+  readonly route_version_comment?: Maybe<Scalars['String']['output']>;
+};
+
+/** Ordering options when selecting data from "route.route_search". */
+export type RouteRouteSearchOrderBy = {
+  readonly journey_patterns_aggregate?: InputMaybe<JourneyPatternJourneyPatternAggregateOrderBy>;
+  readonly line_id?: InputMaybe<OrderBy>;
+  readonly line_label?: InputMaybe<OrderBy>;
+  readonly line_last_changed?: InputMaybe<OrderBy>;
+  readonly line_last_changed_by?: InputMaybe<OrderBy>;
+  readonly line_name_fi?: InputMaybe<OrderBy>;
+  readonly line_number?: InputMaybe<OrderBy>;
+  readonly line_primary_vehicle_mode?: InputMaybe<OrderBy>;
+  readonly line_priority?: InputMaybe<OrderBy>;
+  readonly line_type_of_line?: InputMaybe<OrderBy>;
+  readonly line_validity_end?: InputMaybe<OrderBy>;
+  readonly line_validity_start?: InputMaybe<OrderBy>;
+  readonly line_version_comment?: InputMaybe<OrderBy>;
+  readonly route_direction?: InputMaybe<OrderBy>;
+  readonly route_id?: InputMaybe<OrderBy>;
+  readonly route_label?: InputMaybe<OrderBy>;
+  readonly route_last_changed?: InputMaybe<OrderBy>;
+  readonly route_last_changed_by?: InputMaybe<OrderBy>;
+  readonly route_name_fi?: InputMaybe<OrderBy>;
+  readonly route_priority?: InputMaybe<OrderBy>;
+  readonly route_unique_label?: InputMaybe<OrderBy>;
+  readonly route_validity_end?: InputMaybe<OrderBy>;
+  readonly route_validity_start?: InputMaybe<OrderBy>;
+  readonly route_variant?: InputMaybe<OrderBy>;
+  readonly route_version_comment?: InputMaybe<OrderBy>;
+};
+
+/** select columns of table "route.route_search" */
+export enum RouteRouteSearchSelectColumn {
+  /** column name */
+  LineId = 'line_id',
+  /** column name */
+  LineLabel = 'line_label',
+  /** column name */
+  LineLastChanged = 'line_last_changed',
+  /** column name */
+  LineLastChangedBy = 'line_last_changed_by',
+  /** column name */
+  LineNameFi = 'line_name_fi',
+  /** column name */
+  LineNumber = 'line_number',
+  /** column name */
+  LinePrimaryVehicleMode = 'line_primary_vehicle_mode',
+  /** column name */
+  LinePriority = 'line_priority',
+  /** column name */
+  LineTypeOfLine = 'line_type_of_line',
+  /** column name */
+  LineValidityEnd = 'line_validity_end',
+  /** column name */
+  LineValidityStart = 'line_validity_start',
+  /** column name */
+  LineVersionComment = 'line_version_comment',
+  /** column name */
+  RouteDirection = 'route_direction',
+  /** column name */
+  RouteId = 'route_id',
+  /** column name */
+  RouteLabel = 'route_label',
+  /** column name */
+  RouteLastChanged = 'route_last_changed',
+  /** column name */
+  RouteLastChangedBy = 'route_last_changed_by',
+  /** column name */
+  RouteNameFi = 'route_name_fi',
+  /** column name */
+  RoutePriority = 'route_priority',
+  /** column name */
+  RouteUniqueLabel = 'route_unique_label',
+  /** column name */
+  RouteValidityEnd = 'route_validity_end',
+  /** column name */
+  RouteValidityStart = 'route_validity_start',
+  /** column name */
+  RouteVariant = 'route_variant',
+  /** column name */
+  RouteVersionComment = 'route_version_comment'
+}
+
+/** aggregate stddev on columns */
+export type RouteRouteSearchStddevFields = {
+  readonly __typename?: 'route_route_search_stddev_fields';
+  readonly line_number?: Maybe<Scalars['Float']['output']>;
+  readonly line_priority?: Maybe<Scalars['Float']['output']>;
+  readonly route_priority?: Maybe<Scalars['Float']['output']>;
+  readonly route_variant?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_pop on columns */
+export type RouteRouteSearchStddevPopFields = {
+  readonly __typename?: 'route_route_search_stddev_pop_fields';
+  readonly line_number?: Maybe<Scalars['Float']['output']>;
+  readonly line_priority?: Maybe<Scalars['Float']['output']>;
+  readonly route_priority?: Maybe<Scalars['Float']['output']>;
+  readonly route_variant?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate stddev_samp on columns */
+export type RouteRouteSearchStddevSampFields = {
+  readonly __typename?: 'route_route_search_stddev_samp_fields';
+  readonly line_number?: Maybe<Scalars['Float']['output']>;
+  readonly line_priority?: Maybe<Scalars['Float']['output']>;
+  readonly route_priority?: Maybe<Scalars['Float']['output']>;
+  readonly route_variant?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Streaming cursor of the table "route_route_search" */
+export type RouteRouteSearchStreamCursorInput = {
+  /** Stream column input with initial value */
+  readonly initial_value: RouteRouteSearchStreamCursorValueInput;
+  /** cursor ordering */
+  readonly ordering?: InputMaybe<CursorOrdering>;
+};
+
+/** Initial value of the column from where the streaming should start */
+export type RouteRouteSearchStreamCursorValueInput = {
+  readonly line_id?: InputMaybe<Scalars['uuid']['input']>;
+  readonly line_label?: InputMaybe<Scalars['String']['input']>;
+  readonly line_last_changed?: InputMaybe<Scalars['timestamptz']['input']>;
+  readonly line_last_changed_by?: InputMaybe<Scalars['String']['input']>;
+  readonly line_name_fi?: InputMaybe<Scalars['String']['input']>;
+  readonly line_number?: InputMaybe<Scalars['Int']['input']>;
+  readonly line_primary_vehicle_mode?: InputMaybe<Scalars['String']['input']>;
+  readonly line_priority?: InputMaybe<Scalars['Int']['input']>;
+  readonly line_type_of_line?: InputMaybe<Scalars['String']['input']>;
+  readonly line_validity_end?: InputMaybe<Scalars['date']['input']>;
+  readonly line_validity_start?: InputMaybe<Scalars['date']['input']>;
+  readonly line_version_comment?: InputMaybe<Scalars['String']['input']>;
+  readonly route_direction?: InputMaybe<Scalars['String']['input']>;
+  readonly route_id?: InputMaybe<Scalars['uuid']['input']>;
+  readonly route_label?: InputMaybe<Scalars['String']['input']>;
+  readonly route_last_changed?: InputMaybe<Scalars['timestamptz']['input']>;
+  readonly route_last_changed_by?: InputMaybe<Scalars['String']['input']>;
+  readonly route_name_fi?: InputMaybe<Scalars['String']['input']>;
+  readonly route_priority?: InputMaybe<Scalars['Int']['input']>;
+  readonly route_unique_label?: InputMaybe<Scalars['String']['input']>;
+  readonly route_validity_end?: InputMaybe<Scalars['date']['input']>;
+  readonly route_validity_start?: InputMaybe<Scalars['date']['input']>;
+  readonly route_variant?: InputMaybe<Scalars['smallint']['input']>;
+  readonly route_version_comment?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** aggregate sum on columns */
+export type RouteRouteSearchSumFields = {
+  readonly __typename?: 'route_route_search_sum_fields';
+  readonly line_number?: Maybe<Scalars['Int']['output']>;
+  readonly line_priority?: Maybe<Scalars['Int']['output']>;
+  readonly route_priority?: Maybe<Scalars['Int']['output']>;
+  readonly route_variant?: Maybe<Scalars['smallint']['output']>;
+};
+
+/** aggregate var_pop on columns */
+export type RouteRouteSearchVarPopFields = {
+  readonly __typename?: 'route_route_search_var_pop_fields';
+  readonly line_number?: Maybe<Scalars['Float']['output']>;
+  readonly line_priority?: Maybe<Scalars['Float']['output']>;
+  readonly route_priority?: Maybe<Scalars['Float']['output']>;
+  readonly route_variant?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate var_samp on columns */
+export type RouteRouteSearchVarSampFields = {
+  readonly __typename?: 'route_route_search_var_samp_fields';
+  readonly line_number?: Maybe<Scalars['Float']['output']>;
+  readonly line_priority?: Maybe<Scalars['Float']['output']>;
+  readonly route_priority?: Maybe<Scalars['Float']['output']>;
+  readonly route_variant?: Maybe<Scalars['Float']['output']>;
+};
+
+/** aggregate variance on columns */
+export type RouteRouteSearchVarianceFields = {
+  readonly __typename?: 'route_route_search_variance_fields';
+  readonly line_number?: Maybe<Scalars['Float']['output']>;
+  readonly line_priority?: Maybe<Scalars['Float']['output']>;
+  readonly route_priority?: Maybe<Scalars['Float']['output']>;
+  readonly route_variant?: Maybe<Scalars['Float']['output']>;
+};
+
 /** select columns of table "route.route" */
 export enum RouteRouteSelectColumn {
   /** column name */
@@ -8698,6 +9109,15 @@ export type RouteRouteVarianceOrderBy = {
   readonly accounting_distance_in_metres?: InputMaybe<OrderBy>;
   readonly priority?: InputMaybe<OrderBy>;
   readonly variant?: InputMaybe<OrderBy>;
+};
+
+export type RouteSearchForRoutesArgs = {
+  readonly observationDate?: InputMaybe<Scalars['date']['input']>;
+  readonly onLineIds?: InputMaybe<Scalars['_uuid']['input']>;
+  readonly priorities?: InputMaybe<Scalars['_int4']['input']>;
+  readonly query?: InputMaybe<Scalars['String']['input']>;
+  readonly transportationModes?: InputMaybe<Scalars['_text']['input']>;
+  readonly typesOfLines?: InputMaybe<Scalars['_text']['input']>;
 };
 
 /** columns and relationships of "route.type_of_line" */
@@ -60972,8 +61392,18 @@ export type SubscriptionRoot = {
   readonly route_route_aggregate: RouteRouteAggregate;
   /** fetch data from the table: "route.route" using primary key columns */
   readonly route_route_by_pk?: Maybe<RouteRoute>;
+  /** fetch data from the table: "route.route_search" */
+  readonly route_route_search: ReadonlyArray<RouteRouteSearch>;
+  /** fetch aggregated fields from the table: "route.route_search" */
+  readonly route_route_search_aggregate: RouteRouteSearchAggregate;
+  /** fetch data from the table in a streaming manner: "route.route_search" */
+  readonly route_route_search_stream: ReadonlyArray<RouteRouteSearch>;
   /** fetch data from the table in a streaming manner: "route.route" */
   readonly route_route_stream: ReadonlyArray<RouteRoute>;
+  /** execute function "route.search_for_routes" which returns "route.route_search" */
+  readonly route_search_for_routes: ReadonlyArray<RouteRouteSearch>;
+  /** execute function "route.search_for_routes" and query aggregates on result of table type "route.route_search" */
+  readonly route_search_for_routes_aggregate: RouteRouteSearchAggregate;
   /** fetch data from the table: "route.type_of_line" */
   readonly route_type_of_line: ReadonlyArray<RouteTypeOfLine>;
   /** fetch aggregated fields from the table: "route.type_of_line" */
@@ -61581,10 +62011,55 @@ export type SubscriptionRootRouteRouteByPkArgs = {
 };
 
 
+export type SubscriptionRootRouteRouteSearchArgs = {
+  distinct_on?: InputMaybe<ReadonlyArray<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<ReadonlyArray<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
+};
+
+
+export type SubscriptionRootRouteRouteSearchAggregateArgs = {
+  distinct_on?: InputMaybe<ReadonlyArray<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<ReadonlyArray<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
+};
+
+
+export type SubscriptionRootRouteRouteSearchStreamArgs = {
+  batch_size: Scalars['Int']['input'];
+  cursor: ReadonlyArray<InputMaybe<RouteRouteSearchStreamCursorInput>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
+};
+
+
 export type SubscriptionRootRouteRouteStreamArgs = {
   batch_size: Scalars['Int']['input'];
   cursor: ReadonlyArray<InputMaybe<RouteRouteStreamCursorInput>>;
   where?: InputMaybe<RouteRouteBoolExp>;
+};
+
+
+export type SubscriptionRootRouteSearchForRoutesArgs = {
+  args: RouteSearchForRoutesArgs;
+  distinct_on?: InputMaybe<ReadonlyArray<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<ReadonlyArray<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
+};
+
+
+export type SubscriptionRootRouteSearchForRoutesAggregateArgs = {
+  args: RouteSearchForRoutesArgs;
+  distinct_on?: InputMaybe<ReadonlyArray<RouteRouteSearchSelectColumn>>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  order_by?: InputMaybe<ReadonlyArray<RouteRouteSearchOrderBy>>;
+  where?: InputMaybe<RouteRouteSearchBoolExp>;
 };
 
 
@@ -71754,6 +72229,171 @@ export type RouteVersionInfoFragment = {
     readonly changed: Temporal.ZonedDateTime,
     readonly changed_by?: string | null
   }>
+};
+
+export type ResolveLineRouteIdsForSearchQueryVariables = Exact<{
+  args: RouteSearchForRoutesArgs;
+}>;
+
+
+export type ResolveLineRouteIdsForSearchQuery = {
+  readonly __typename?: 'query_root',
+  readonly idPairs: ReadonlyArray<{
+    readonly __typename?: 'route_route_search',
+    readonly routeId?: UUID | null,
+    readonly lineId?: UUID | null
+  }>
+};
+
+export type ResolveAllSearchResultRouteIdsQueryVariables = Exact<{
+  args: RouteSearchForRoutesArgs;
+}>;
+
+
+export type ResolveAllSearchResultRouteIdsQuery = {
+  readonly __typename?: 'query_root',
+  readonly routes: ReadonlyArray<{
+    readonly __typename?: 'route_route_search',
+    readonly route_id?: UUID | null
+  }>
+};
+
+export type ResolveRouteDetailsForExportQueryVariables = Exact<{
+  routes: ReadonlyArray<Scalars['uuid']['input']> | Scalars['uuid']['input'];
+}>;
+
+
+export type ResolveRouteDetailsForExportQuery = {
+  readonly __typename?: 'query_root',
+  readonly routes: ReadonlyArray<{
+    readonly __typename?: 'route_route',
+    readonly route_id: UUID,
+    readonly unique_label: string,
+    readonly direction: RouteDirectionEnum,
+    readonly journeyPatterns: ReadonlyArray<{
+      readonly __typename?: 'journey_pattern_journey_pattern',
+      readonly journey_pattern_id: UUID,
+      readonly stopPoints: ReadonlyArray<{
+        readonly __typename?: 'journey_pattern_scheduled_stop_point_in_journey_pattern',
+        readonly journey_pattern_id: UUID,
+        readonly scheduled_stop_point_sequence: number,
+        readonly is_used_as_timing_point: boolean
+      }>
+    }>
+  }>
+};
+
+export type RouteDetailsForExportFragment = {
+  readonly __typename?: 'route_route',
+  readonly route_id: UUID,
+  readonly unique_label: string,
+  readonly direction: RouteDirectionEnum,
+  readonly journeyPatterns: ReadonlyArray<{
+    readonly __typename?: 'journey_pattern_journey_pattern',
+    readonly journey_pattern_id: UUID,
+    readonly stopPoints: ReadonlyArray<{
+      readonly __typename?: 'journey_pattern_scheduled_stop_point_in_journey_pattern',
+      readonly journey_pattern_id: UUID,
+      readonly scheduled_stop_point_sequence: number,
+      readonly is_used_as_timing_point: boolean
+    }>
+  }>
+};
+
+export type SearchRoutesQueryVariables = Exact<{
+  args: RouteSearchForRoutesArgs;
+  orderBy: ReadonlyArray<RouteRouteSearchOrderBy> | RouteRouteSearchOrderBy;
+  offset: Scalars['Int']['input'];
+  limit: Scalars['Int']['input'];
+}>;
+
+
+export type SearchRoutesQuery = {
+  readonly __typename?: 'query_root',
+  readonly routes: ReadonlyArray<{
+    readonly __typename?: 'route_route_search',
+    readonly route_id?: UUID | null,
+    readonly route_label?: string | null,
+    readonly route_variant?: number | null,
+    readonly route_direction?: string | null,
+    readonly route_name_fi?: string | null,
+    readonly route_validity_start?: Temporal.PlainDate | null,
+    readonly route_validity_end?: Temporal.PlainDate | null,
+    readonly route_priority?: number | null,
+    readonly route_last_changed?: Temporal.ZonedDateTime | null,
+    readonly route_last_changed_by?: string | null,
+    readonly route_version_comment?: string | null,
+    readonly line_id?: UUID | null,
+    readonly line_label?: string | null,
+    readonly line_name_fi?: string | null,
+    readonly line_primary_vehicle_mode?: string | null,
+    readonly line_type_of_line?: string | null,
+    readonly line_validity_start?: Temporal.PlainDate | null,
+    readonly line_validity_end?: Temporal.PlainDate | null,
+    readonly line_priority?: number | null,
+    readonly line_last_changed?: Temporal.ZonedDateTime | null,
+    readonly line_last_changed_by?: string | null,
+    readonly line_version_comment?: string | null,
+    readonly journey_patterns: ReadonlyArray<{
+      readonly __typename?: 'journey_pattern_journey_pattern',
+      readonly journey_pattern_id: UUID,
+      readonly timetables: {
+        readonly __typename?: 'timetables_journey_pattern_journey_pattern_ref_aggregate',
+        readonly aggregate?: {
+          readonly __typename?: 'timetables_journey_pattern_journey_pattern_ref_aggregate_fields',
+          readonly count: number
+        } | null
+      }
+    }>
+  }>,
+  readonly resultCount: {
+    readonly __typename?: 'route_route_search_aggregate',
+    readonly aggregate?: {
+      readonly __typename?: 'route_route_search_aggregate_fields',
+      readonly count: number
+    } | null
+  }
+};
+
+export type RouteSearchRouteFragment = {
+  readonly __typename?: 'route_route_search',
+  readonly route_id?: UUID | null,
+  readonly route_label?: string | null,
+  readonly route_variant?: number | null,
+  readonly route_direction?: string | null,
+  readonly route_name_fi?: string | null,
+  readonly route_validity_start?: Temporal.PlainDate | null,
+  readonly route_validity_end?: Temporal.PlainDate | null,
+  readonly route_priority?: number | null,
+  readonly route_last_changed?: Temporal.ZonedDateTime | null,
+  readonly route_last_changed_by?: string | null,
+  readonly route_version_comment?: string | null,
+  readonly journey_patterns: ReadonlyArray<{
+    readonly __typename?: 'journey_pattern_journey_pattern',
+    readonly journey_pattern_id: UUID,
+    readonly timetables: {
+      readonly __typename?: 'timetables_journey_pattern_journey_pattern_ref_aggregate',
+      readonly aggregate?: {
+        readonly __typename?: 'timetables_journey_pattern_journey_pattern_ref_aggregate_fields',
+        readonly count: number
+      } | null
+    }
+  }>
+};
+
+export type RouteSearchLineFragment = {
+  readonly __typename?: 'route_route_search',
+  readonly line_id?: UUID | null,
+  readonly line_label?: string | null,
+  readonly line_name_fi?: string | null,
+  readonly line_primary_vehicle_mode?: string | null,
+  readonly line_type_of_line?: string | null,
+  readonly line_validity_start?: Temporal.PlainDate | null,
+  readonly line_validity_end?: Temporal.PlainDate | null,
+  readonly line_priority?: number | null,
+  readonly line_last_changed?: Temporal.ZonedDateTime | null,
+  readonly line_last_changed_by?: string | null,
+  readonly line_version_comment?: string | null
 };
 
 export type GetInfraLinksMvtQueryVariables = Exact<{
@@ -85329,6 +85969,9 @@ export const ScheduledStopPointWithTimingSettingsFragmentDoc = {"kind":"Document
 export const LineForComboboxFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"LineForCombobox"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_line"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"line_id"}},{"kind":"Field","name":{"kind":"Name","value":"name_i18n"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"validity_start"}},{"kind":"Field","name":{"kind":"Name","value":"validity_end"}}]}}]} as unknown as DocumentNode;
 export const RouteWithInfrastructureLinksFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"RouteWithInfrastructureLinks"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_route"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"RouteAllFields"}},{"kind":"Field","name":{"kind":"Name","value":"route_line"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"LineAllFields"}}]}},{"kind":"Field","name":{"kind":"Name","value":"infrastructure_links_along_route"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"route_id"}},{"kind":"Field","name":{"kind":"Name","value":"infrastructure_link_sequence"}},{"kind":"Field","name":{"kind":"Name","value":"infrastructure_link_id"}},{"kind":"Field","name":{"kind":"Name","value":"infrastructure_link"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"infrastructure_link_id"}},{"kind":"Field","name":{"kind":"Name","value":"shape"}},{"kind":"Field","name":{"kind":"Name","value":"estimated_length_in_metres"}},{"kind":"Field","name":{"kind":"Name","value":"direction"}},{"kind":"Field","name":{"kind":"Name","value":"external_link_id"}},{"kind":"Field","name":{"kind":"Name","value":"external_link_source"}}]}},{"kind":"Field","name":{"kind":"Name","value":"is_traversal_forwards"}}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"LineAllFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_line"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"line_id"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"version_comment"}},{"kind":"Field","name":{"kind":"Name","value":"name_i18n"}},{"kind":"Field","name":{"kind":"Name","value":"short_name_i18n"}},{"kind":"Field","name":{"kind":"Name","value":"validity_start"}},{"kind":"Field","name":{"kind":"Name","value":"validity_end"}},{"kind":"Field","name":{"kind":"Name","value":"priority"}},{"kind":"Field","name":{"kind":"Name","value":"primary_vehicle_mode"}},{"kind":"Field","name":{"kind":"Name","value":"type_of_line"}},{"kind":"Field","name":{"kind":"Name","value":"transport_target"}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"RouteValidity"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_route"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"validity_start"}},{"kind":"Field","name":{"kind":"Name","value":"validity_end"}},{"kind":"Field","name":{"kind":"Name","value":"priority"}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"RouteUniqueFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_route"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"RouteValidity"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"direction"}},{"kind":"Field","name":{"kind":"Name","value":"variant"}},{"kind":"Field","name":{"kind":"Name","value":"route_id"}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"RouteDefaultFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_route"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"RouteUniqueFields"}},{"kind":"Field","name":{"kind":"Name","value":"name_i18n"}},{"kind":"Field","name":{"kind":"Name","value":"description_i18n"}},{"kind":"Field","name":{"kind":"Name","value":"version_comment"}},{"kind":"Field","name":{"kind":"Name","value":"origin_name_i18n"}},{"kind":"Field","name":{"kind":"Name","value":"origin_short_name_i18n"}},{"kind":"Field","name":{"kind":"Name","value":"destination_name_i18n"}},{"kind":"Field","name":{"kind":"Name","value":"destination_short_name_i18n"}},{"kind":"Field","name":{"kind":"Name","value":"on_line_id"}},{"kind":"Field","name":{"kind":"Name","value":"is_dead_run"}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"RouteAllFields"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_route"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"RouteDefaultFields"}},{"kind":"Field","name":{"kind":"Name","value":"accounting_distance_in_metres"}},{"kind":"Field","name":{"kind":"Name","value":"route_shape"}}]}}]} as unknown as DocumentNode;
 export const RouteVersionInfoFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"RouteVersionInfo"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_route"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"route_id"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"direction"}},{"kind":"Field","name":{"kind":"Name","value":"variant"}},{"kind":"Field","name":{"kind":"Name","value":"validity_start"}},{"kind":"Field","name":{"kind":"Name","value":"validity_end"}},{"kind":"Field","name":{"kind":"Name","value":"priority"}},{"kind":"Field","name":{"kind":"Name","value":"version_comment"}},{"kind":"Field","name":{"kind":"Name","value":"name_i18n"}},{"kind":"Field","name":{"kind":"Name","value":"origin_name_i18n"}},{"kind":"Field","name":{"kind":"Name","value":"destination_name_i18n"}},{"kind":"Field","name":{"kind":"Name","value":"unique_label"}},{"kind":"Field","name":{"kind":"Name","value":"on_line_id"}},{"kind":"Field","name":{"kind":"Name","value":"route_shape"}},{"kind":"Field","name":{"kind":"Name","value":"route_line"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"line_id"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}},{"kind":"Field","name":{"kind":"Name","value":"change_history"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"order_by"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"changed"},"value":{"kind":"EnumValue","value":"desc"}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"route_id"}},{"kind":"Field","name":{"kind":"Name","value":"changed"}},{"kind":"Field","name":{"kind":"Name","value":"changed_by"}}]}}]}}]} as unknown as DocumentNode;
+export const RouteDetailsForExportFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"RouteDetailsForExport"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_route"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"route_id"}},{"kind":"Field","name":{"kind":"Name","value":"unique_label"}},{"kind":"Field","name":{"kind":"Name","value":"direction"}},{"kind":"Field","alias":{"kind":"Name","value":"journeyPatterns"},"name":{"kind":"Name","value":"route_journey_patterns"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"journey_pattern_id"}},{"kind":"Field","alias":{"kind":"Name","value":"stopPoints"},"name":{"kind":"Name","value":"scheduled_stop_point_in_journey_patterns"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"order_by"},"value":{"kind":"ListValue","values":[{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"scheduled_stop_point_sequence"},"value":{"kind":"EnumValue","value":"asc"}}]}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"journey_pattern_id"}},{"kind":"Field","name":{"kind":"Name","value":"scheduled_stop_point_sequence"}},{"kind":"Field","name":{"kind":"Name","value":"is_used_as_timing_point"}}]}}]}}]}}]} as unknown as DocumentNode;
+export const RouteSearchRouteFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"RouteSearchRoute"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_route_search"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"route_id"}},{"kind":"Field","name":{"kind":"Name","value":"route_label"}},{"kind":"Field","name":{"kind":"Name","value":"route_variant"}},{"kind":"Field","name":{"kind":"Name","value":"route_direction"}},{"kind":"Field","name":{"kind":"Name","value":"route_name_fi"}},{"kind":"Field","name":{"kind":"Name","value":"route_validity_start"}},{"kind":"Field","name":{"kind":"Name","value":"route_validity_end"}},{"kind":"Field","name":{"kind":"Name","value":"route_priority"}},{"kind":"Field","name":{"kind":"Name","value":"route_last_changed"}},{"kind":"Field","name":{"kind":"Name","value":"route_last_changed_by"}},{"kind":"Field","name":{"kind":"Name","value":"route_version_comment"}},{"kind":"Field","name":{"kind":"Name","value":"journey_patterns"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"journey_pattern_id"}},{"kind":"Field","alias":{"kind":"Name","value":"timetables"},"name":{"kind":"Name","value":"journey_pattern_refs_aggregate"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"vehicle_journeys"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"journey_pattern_ref_id"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"_is_null"},"value":{"kind":"BooleanValue","value":false}}]}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"aggregate"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"count"}}]}}]}}]}}]}}]} as unknown as DocumentNode;
+export const RouteSearchLineFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"RouteSearchLine"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_route_search"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"line_id"}},{"kind":"Field","name":{"kind":"Name","value":"line_label"}},{"kind":"Field","name":{"kind":"Name","value":"line_name_fi"}},{"kind":"Field","name":{"kind":"Name","value":"line_primary_vehicle_mode"}},{"kind":"Field","name":{"kind":"Name","value":"line_type_of_line"}},{"kind":"Field","name":{"kind":"Name","value":"line_validity_start"}},{"kind":"Field","name":{"kind":"Name","value":"line_validity_end"}},{"kind":"Field","name":{"kind":"Name","value":"line_priority"}},{"kind":"Field","name":{"kind":"Name","value":"line_last_changed"}},{"kind":"Field","name":{"kind":"Name","value":"line_last_changed_by"}},{"kind":"Field","name":{"kind":"Name","value":"line_version_comment"}}]}}]} as unknown as DocumentNode;
 export const MapMinimalDepotStopDetailsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"MapMinimalDepotStopDetails"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"service_pattern_scheduled_stop_point"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"scheduled_stop_point_id"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"measured_location"}},{"kind":"Field","name":{"kind":"Name","value":"validity_start"}},{"kind":"Field","name":{"kind":"Name","value":"validity_end"}},{"kind":"Field","name":{"kind":"Name","value":"timing_place_id"}}]}}]} as unknown as DocumentNode;
 export const MapMinimalStopAreaDetailsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"MapMinimalStopAreaDetails"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"stops_database_stop_place_newest_version"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"netex_id"}},{"kind":"Field","name":{"kind":"Name","value":"private_code_value"}},{"kind":"Field","name":{"kind":"Name","value":"centroid"}},{"kind":"Field","name":{"kind":"Name","value":"name_value"}},{"kind":"Field","name":{"kind":"Name","value":"transport_mode"}}]}}]} as unknown as DocumentNode;
 export const MapStopMinimalDetailsFragmentDoc = {"kind":"Document","definitions":[{"kind":"FragmentDefinition","name":{"kind":"Name","value":"MapStopMinimalDetails"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"stops_database_quay_newest_version"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"netex_id"}},{"kind":"Field","name":{"kind":"Name","value":"stop_place_netex_id"}},{"kind":"Field","alias":{"kind":"Name","value":"label"},"name":{"kind":"Name","value":"public_code"}},{"kind":"Field","name":{"kind":"Name","value":"validity_start"}},{"kind":"Field","name":{"kind":"Name","value":"validity_end"}},{"kind":"Field","name":{"kind":"Name","value":"priority"}},{"kind":"Field","name":{"kind":"Name","value":"stop_state"}},{"kind":"Field","name":{"kind":"Name","value":"centroid"}},{"kind":"Field","name":{"kind":"Name","value":"functional_area"}},{"kind":"Field","name":{"kind":"Name","value":"transport_modes"}},{"kind":"Field","name":{"kind":"Name","value":"active_transport_modes"}},{"kind":"Field","name":{"kind":"Name","value":"trunk_line_stop"}},{"kind":"Field","name":{"kind":"Name","value":"speed_tram_stop"}}]}}]} as unknown as DocumentNode;
@@ -86699,6 +87342,157 @@ export type GetRouteVersionsQueryHookResult = ReturnType<typeof useGetRouteVersi
 export type GetRouteVersionsLazyQueryHookResult = ReturnType<typeof useGetRouteVersionsLazyQuery>;
 export type GetRouteVersionsSuspenseQueryHookResult = ReturnType<typeof useGetRouteVersionsSuspenseQuery>;
 export type GetRouteVersionsQueryResult = Apollo.QueryResult<GetRouteVersionsQuery, GetRouteVersionsQueryVariables>;
+export const ResolveLineRouteIdsForSearchDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ResolveLineRouteIdsForSearch"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"args"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"route_search_for_routes_args"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","alias":{"kind":"Name","value":"idPairs"},"name":{"kind":"Name","value":"route_search_for_routes"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"args"},"value":{"kind":"Variable","name":{"kind":"Name","value":"args"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","alias":{"kind":"Name","value":"routeId"},"name":{"kind":"Name","value":"route_id"}},{"kind":"Field","alias":{"kind":"Name","value":"lineId"},"name":{"kind":"Name","value":"line_id"}}]}}]}}]} as unknown as DocumentNode;
+
+/**
+ * __useResolveLineRouteIdsForSearchQuery__
+ *
+ * To run a query within a React component, call `useResolveLineRouteIdsForSearchQuery` and pass it any options that fit your needs.
+ * When your component renders, `useResolveLineRouteIdsForSearchQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useResolveLineRouteIdsForSearchQuery({
+ *   variables: {
+ *      args: // value for 'args'
+ *   },
+ * });
+ */
+export function useResolveLineRouteIdsForSearchQuery(baseOptions: Apollo.QueryHookOptions<ResolveLineRouteIdsForSearchQuery, ResolveLineRouteIdsForSearchQueryVariables> & ({ variables: ResolveLineRouteIdsForSearchQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<ResolveLineRouteIdsForSearchQuery, ResolveLineRouteIdsForSearchQueryVariables>(ResolveLineRouteIdsForSearchDocument, options);
+      }
+export function useResolveLineRouteIdsForSearchLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<ResolveLineRouteIdsForSearchQuery, ResolveLineRouteIdsForSearchQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<ResolveLineRouteIdsForSearchQuery, ResolveLineRouteIdsForSearchQueryVariables>(ResolveLineRouteIdsForSearchDocument, options);
+        }
+// @ts-ignore
+export function useResolveLineRouteIdsForSearchSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<ResolveLineRouteIdsForSearchQuery, ResolveLineRouteIdsForSearchQueryVariables>): Apollo.UseSuspenseQueryResult<ResolveLineRouteIdsForSearchQuery, ResolveLineRouteIdsForSearchQueryVariables>;
+export function useResolveLineRouteIdsForSearchSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ResolveLineRouteIdsForSearchQuery, ResolveLineRouteIdsForSearchQueryVariables>): Apollo.UseSuspenseQueryResult<ResolveLineRouteIdsForSearchQuery | undefined, ResolveLineRouteIdsForSearchQueryVariables>;
+export function useResolveLineRouteIdsForSearchSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ResolveLineRouteIdsForSearchQuery, ResolveLineRouteIdsForSearchQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<ResolveLineRouteIdsForSearchQuery, ResolveLineRouteIdsForSearchQueryVariables>(ResolveLineRouteIdsForSearchDocument, options);
+        }
+export type ResolveLineRouteIdsForSearchQueryHookResult = ReturnType<typeof useResolveLineRouteIdsForSearchQuery>;
+export type ResolveLineRouteIdsForSearchLazyQueryHookResult = ReturnType<typeof useResolveLineRouteIdsForSearchLazyQuery>;
+export type ResolveLineRouteIdsForSearchSuspenseQueryHookResult = ReturnType<typeof useResolveLineRouteIdsForSearchSuspenseQuery>;
+export type ResolveLineRouteIdsForSearchQueryResult = Apollo.QueryResult<ResolveLineRouteIdsForSearchQuery, ResolveLineRouteIdsForSearchQueryVariables>;
+export const ResolveAllSearchResultRouteIdsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ResolveAllSearchResultRouteIds"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"args"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"route_search_for_routes_args"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","alias":{"kind":"Name","value":"routes"},"name":{"kind":"Name","value":"route_search_for_routes"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"args"},"value":{"kind":"Variable","name":{"kind":"Name","value":"args"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"route_id"}}]}}]}}]} as unknown as DocumentNode;
+
+/**
+ * __useResolveAllSearchResultRouteIdsQuery__
+ *
+ * To run a query within a React component, call `useResolveAllSearchResultRouteIdsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useResolveAllSearchResultRouteIdsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useResolveAllSearchResultRouteIdsQuery({
+ *   variables: {
+ *      args: // value for 'args'
+ *   },
+ * });
+ */
+export function useResolveAllSearchResultRouteIdsQuery(baseOptions: Apollo.QueryHookOptions<ResolveAllSearchResultRouteIdsQuery, ResolveAllSearchResultRouteIdsQueryVariables> & ({ variables: ResolveAllSearchResultRouteIdsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<ResolveAllSearchResultRouteIdsQuery, ResolveAllSearchResultRouteIdsQueryVariables>(ResolveAllSearchResultRouteIdsDocument, options);
+      }
+export function useResolveAllSearchResultRouteIdsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<ResolveAllSearchResultRouteIdsQuery, ResolveAllSearchResultRouteIdsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<ResolveAllSearchResultRouteIdsQuery, ResolveAllSearchResultRouteIdsQueryVariables>(ResolveAllSearchResultRouteIdsDocument, options);
+        }
+// @ts-ignore
+export function useResolveAllSearchResultRouteIdsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<ResolveAllSearchResultRouteIdsQuery, ResolveAllSearchResultRouteIdsQueryVariables>): Apollo.UseSuspenseQueryResult<ResolveAllSearchResultRouteIdsQuery, ResolveAllSearchResultRouteIdsQueryVariables>;
+export function useResolveAllSearchResultRouteIdsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ResolveAllSearchResultRouteIdsQuery, ResolveAllSearchResultRouteIdsQueryVariables>): Apollo.UseSuspenseQueryResult<ResolveAllSearchResultRouteIdsQuery | undefined, ResolveAllSearchResultRouteIdsQueryVariables>;
+export function useResolveAllSearchResultRouteIdsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ResolveAllSearchResultRouteIdsQuery, ResolveAllSearchResultRouteIdsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<ResolveAllSearchResultRouteIdsQuery, ResolveAllSearchResultRouteIdsQueryVariables>(ResolveAllSearchResultRouteIdsDocument, options);
+        }
+export type ResolveAllSearchResultRouteIdsQueryHookResult = ReturnType<typeof useResolveAllSearchResultRouteIdsQuery>;
+export type ResolveAllSearchResultRouteIdsLazyQueryHookResult = ReturnType<typeof useResolveAllSearchResultRouteIdsLazyQuery>;
+export type ResolveAllSearchResultRouteIdsSuspenseQueryHookResult = ReturnType<typeof useResolveAllSearchResultRouteIdsSuspenseQuery>;
+export type ResolveAllSearchResultRouteIdsQueryResult = Apollo.QueryResult<ResolveAllSearchResultRouteIdsQuery, ResolveAllSearchResultRouteIdsQueryVariables>;
+export const ResolveRouteDetailsForExportDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ResolveRouteDetailsForExport"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"routes"}},"type":{"kind":"NonNullType","type":{"kind":"ListType","type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"uuid"}}}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","alias":{"kind":"Name","value":"routes"},"name":{"kind":"Name","value":"route_route"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"route_id"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"_in"},"value":{"kind":"Variable","name":{"kind":"Name","value":"routes"}}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"RouteDetailsForExport"}}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"RouteDetailsForExport"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_route"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"route_id"}},{"kind":"Field","name":{"kind":"Name","value":"unique_label"}},{"kind":"Field","name":{"kind":"Name","value":"direction"}},{"kind":"Field","alias":{"kind":"Name","value":"journeyPatterns"},"name":{"kind":"Name","value":"route_journey_patterns"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"journey_pattern_id"}},{"kind":"Field","alias":{"kind":"Name","value":"stopPoints"},"name":{"kind":"Name","value":"scheduled_stop_point_in_journey_patterns"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"order_by"},"value":{"kind":"ListValue","values":[{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"scheduled_stop_point_sequence"},"value":{"kind":"EnumValue","value":"asc"}}]}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"journey_pattern_id"}},{"kind":"Field","name":{"kind":"Name","value":"scheduled_stop_point_sequence"}},{"kind":"Field","name":{"kind":"Name","value":"is_used_as_timing_point"}}]}}]}}]}}]} as unknown as DocumentNode;
+
+/**
+ * __useResolveRouteDetailsForExportQuery__
+ *
+ * To run a query within a React component, call `useResolveRouteDetailsForExportQuery` and pass it any options that fit your needs.
+ * When your component renders, `useResolveRouteDetailsForExportQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useResolveRouteDetailsForExportQuery({
+ *   variables: {
+ *      routes: // value for 'routes'
+ *   },
+ * });
+ */
+export function useResolveRouteDetailsForExportQuery(baseOptions: Apollo.QueryHookOptions<ResolveRouteDetailsForExportQuery, ResolveRouteDetailsForExportQueryVariables> & ({ variables: ResolveRouteDetailsForExportQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<ResolveRouteDetailsForExportQuery, ResolveRouteDetailsForExportQueryVariables>(ResolveRouteDetailsForExportDocument, options);
+      }
+export function useResolveRouteDetailsForExportLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<ResolveRouteDetailsForExportQuery, ResolveRouteDetailsForExportQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<ResolveRouteDetailsForExportQuery, ResolveRouteDetailsForExportQueryVariables>(ResolveRouteDetailsForExportDocument, options);
+        }
+// @ts-ignore
+export function useResolveRouteDetailsForExportSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<ResolveRouteDetailsForExportQuery, ResolveRouteDetailsForExportQueryVariables>): Apollo.UseSuspenseQueryResult<ResolveRouteDetailsForExportQuery, ResolveRouteDetailsForExportQueryVariables>;
+export function useResolveRouteDetailsForExportSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ResolveRouteDetailsForExportQuery, ResolveRouteDetailsForExportQueryVariables>): Apollo.UseSuspenseQueryResult<ResolveRouteDetailsForExportQuery | undefined, ResolveRouteDetailsForExportQueryVariables>;
+export function useResolveRouteDetailsForExportSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ResolveRouteDetailsForExportQuery, ResolveRouteDetailsForExportQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<ResolveRouteDetailsForExportQuery, ResolveRouteDetailsForExportQueryVariables>(ResolveRouteDetailsForExportDocument, options);
+        }
+export type ResolveRouteDetailsForExportQueryHookResult = ReturnType<typeof useResolveRouteDetailsForExportQuery>;
+export type ResolveRouteDetailsForExportLazyQueryHookResult = ReturnType<typeof useResolveRouteDetailsForExportLazyQuery>;
+export type ResolveRouteDetailsForExportSuspenseQueryHookResult = ReturnType<typeof useResolveRouteDetailsForExportSuspenseQuery>;
+export type ResolveRouteDetailsForExportQueryResult = Apollo.QueryResult<ResolveRouteDetailsForExportQuery, ResolveRouteDetailsForExportQueryVariables>;
+export const SearchRoutesDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"SearchRoutes"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"args"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"route_search_for_routes_args"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"orderBy"}},"type":{"kind":"NonNullType","type":{"kind":"ListType","type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"route_route_search_order_by"}}}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"offset"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"limit"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"Int"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","alias":{"kind":"Name","value":"routes"},"name":{"kind":"Name","value":"route_search_for_routes"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"args"},"value":{"kind":"Variable","name":{"kind":"Name","value":"args"}}},{"kind":"Argument","name":{"kind":"Name","value":"order_by"},"value":{"kind":"Variable","name":{"kind":"Name","value":"orderBy"}}},{"kind":"Argument","name":{"kind":"Name","value":"offset"},"value":{"kind":"Variable","name":{"kind":"Name","value":"offset"}}},{"kind":"Argument","name":{"kind":"Name","value":"limit"},"value":{"kind":"Variable","name":{"kind":"Name","value":"limit"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"FragmentSpread","name":{"kind":"Name","value":"RouteSearchRoute"}},{"kind":"FragmentSpread","name":{"kind":"Name","value":"RouteSearchLine"}}]}},{"kind":"Field","alias":{"kind":"Name","value":"resultCount"},"name":{"kind":"Name","value":"route_search_for_routes_aggregate"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"args"},"value":{"kind":"Variable","name":{"kind":"Name","value":"args"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"aggregate"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"count"}}]}}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"RouteSearchRoute"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_route_search"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"route_id"}},{"kind":"Field","name":{"kind":"Name","value":"route_label"}},{"kind":"Field","name":{"kind":"Name","value":"route_variant"}},{"kind":"Field","name":{"kind":"Name","value":"route_direction"}},{"kind":"Field","name":{"kind":"Name","value":"route_name_fi"}},{"kind":"Field","name":{"kind":"Name","value":"route_validity_start"}},{"kind":"Field","name":{"kind":"Name","value":"route_validity_end"}},{"kind":"Field","name":{"kind":"Name","value":"route_priority"}},{"kind":"Field","name":{"kind":"Name","value":"route_last_changed"}},{"kind":"Field","name":{"kind":"Name","value":"route_last_changed_by"}},{"kind":"Field","name":{"kind":"Name","value":"route_version_comment"}},{"kind":"Field","name":{"kind":"Name","value":"journey_patterns"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"journey_pattern_id"}},{"kind":"Field","alias":{"kind":"Name","value":"timetables"},"name":{"kind":"Name","value":"journey_pattern_refs_aggregate"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"where"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"vehicle_journeys"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"journey_pattern_ref_id"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"_is_null"},"value":{"kind":"BooleanValue","value":false}}]}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"aggregate"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"count"}}]}}]}}]}}]}},{"kind":"FragmentDefinition","name":{"kind":"Name","value":"RouteSearchLine"},"typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"route_route_search"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"line_id"}},{"kind":"Field","name":{"kind":"Name","value":"line_label"}},{"kind":"Field","name":{"kind":"Name","value":"line_name_fi"}},{"kind":"Field","name":{"kind":"Name","value":"line_primary_vehicle_mode"}},{"kind":"Field","name":{"kind":"Name","value":"line_type_of_line"}},{"kind":"Field","name":{"kind":"Name","value":"line_validity_start"}},{"kind":"Field","name":{"kind":"Name","value":"line_validity_end"}},{"kind":"Field","name":{"kind":"Name","value":"line_priority"}},{"kind":"Field","name":{"kind":"Name","value":"line_last_changed"}},{"kind":"Field","name":{"kind":"Name","value":"line_last_changed_by"}},{"kind":"Field","name":{"kind":"Name","value":"line_version_comment"}}]}}]} as unknown as DocumentNode;
+
+/**
+ * __useSearchRoutesQuery__
+ *
+ * To run a query within a React component, call `useSearchRoutesQuery` and pass it any options that fit your needs.
+ * When your component renders, `useSearchRoutesQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useSearchRoutesQuery({
+ *   variables: {
+ *      args: // value for 'args'
+ *      orderBy: // value for 'orderBy'
+ *      offset: // value for 'offset'
+ *      limit: // value for 'limit'
+ *   },
+ * });
+ */
+export function useSearchRoutesQuery(baseOptions: Apollo.QueryHookOptions<SearchRoutesQuery, SearchRoutesQueryVariables> & ({ variables: SearchRoutesQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<SearchRoutesQuery, SearchRoutesQueryVariables>(SearchRoutesDocument, options);
+      }
+export function useSearchRoutesLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<SearchRoutesQuery, SearchRoutesQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<SearchRoutesQuery, SearchRoutesQueryVariables>(SearchRoutesDocument, options);
+        }
+// @ts-ignore
+export function useSearchRoutesSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<SearchRoutesQuery, SearchRoutesQueryVariables>): Apollo.UseSuspenseQueryResult<SearchRoutesQuery, SearchRoutesQueryVariables>;
+export function useSearchRoutesSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<SearchRoutesQuery, SearchRoutesQueryVariables>): Apollo.UseSuspenseQueryResult<SearchRoutesQuery | undefined, SearchRoutesQueryVariables>;
+export function useSearchRoutesSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<SearchRoutesQuery, SearchRoutesQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<SearchRoutesQuery, SearchRoutesQueryVariables>(SearchRoutesDocument, options);
+        }
+export type SearchRoutesQueryHookResult = ReturnType<typeof useSearchRoutesQuery>;
+export type SearchRoutesLazyQueryHookResult = ReturnType<typeof useSearchRoutesLazyQuery>;
+export type SearchRoutesSuspenseQueryHookResult = ReturnType<typeof useSearchRoutesSuspenseQuery>;
+export type SearchRoutesQueryResult = Apollo.QueryResult<SearchRoutesQuery, SearchRoutesQueryVariables>;
 export const GetInfraLinksMvtDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetInfraLinksMVT"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"args"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"getLinkMVT_arguments"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"getLinkMVT"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"args"},"value":{"kind":"Variable","name":{"kind":"Name","value":"args"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"data"}}]}}]}}]} as unknown as DocumentNode;
 
 /**

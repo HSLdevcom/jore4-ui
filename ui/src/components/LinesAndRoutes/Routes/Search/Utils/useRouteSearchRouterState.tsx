@@ -1,0 +1,97 @@
+import identity from 'lodash/identity';
+import { FC, PropsWithChildren, createContext, useContext } from 'react';
+import { parseDate } from '../../../../../utils/time';
+import {
+  SearchPageUrlFlatState,
+  makeDefaultValues,
+  makeDeserializers,
+  makeSerializers,
+  useSearchPageRouterState,
+} from '../../../../common/Search/SearchPageRouterState';
+import {
+  UrlStateDeserializers,
+  UrlStateSerializers,
+  parsePriorities,
+  parseZodEnumArrayWithAllOption,
+  serializeArray,
+} from '../../../../common/Utils/typedRouterState';
+import {
+  RouteSearchFilters,
+  SortRoutesBy,
+  defaultFilters,
+  defaultSortingInfo,
+  routeSearchFiltersSchema,
+} from '../Types';
+
+type RouteSearchUrlFlatState = SearchPageUrlFlatState<
+  RouteSearchFilters,
+  SortRoutesBy
+>;
+
+const filterSerializers: UrlStateSerializers<RouteSearchFilters> = {
+  query: identity,
+  observationDate: (date) => date.toString(),
+  priorities: serializeArray,
+  transportationModes: serializeArray,
+  typesOfLines: serializeArray,
+};
+
+const serializers: UrlStateSerializers<RouteSearchUrlFlatState> =
+  makeSerializers(filterSerializers);
+
+const parseTransportationModes = parseZodEnumArrayWithAllOption(
+  routeSearchFiltersSchema.shape.transportationModes,
+);
+
+const parseTypesOfLines = parseZodEnumArrayWithAllOption(
+  routeSearchFiltersSchema.shape.typesOfLines,
+);
+
+const filterDeserializers: UrlStateDeserializers<RouteSearchFilters> = {
+  query: identity,
+  observationDate: parseDate,
+  priorities: parsePriorities,
+  transportationModes: parseTransportationModes,
+  typesOfLines: parseTypesOfLines,
+};
+
+const deserializers: UrlStateDeserializers<RouteSearchUrlFlatState> =
+  makeDeserializers(filterDeserializers, Object.values(SortRoutesBy));
+
+const defaultValues: RouteSearchUrlFlatState = makeDefaultValues(
+  defaultFilters,
+  defaultSortingInfo.sortBy,
+);
+
+function useRouteSearchRouterStateImpl() {
+  return useSearchPageRouterState<RouteSearchFilters, SortRoutesBy>(
+    serializers,
+    deserializers,
+    defaultValues,
+  );
+}
+
+const routeSearchRouterStateContext = createContext<ReturnType<
+  typeof useRouteSearchRouterStateImpl
+> | null>(null);
+
+export const RouteSearchRouterStateContextProvider: FC<PropsWithChildren> = ({
+  children,
+}) => {
+  return (
+    <routeSearchRouterStateContext.Provider
+      value={useRouteSearchRouterStateImpl()}
+    >
+      {children}
+    </routeSearchRouterStateContext.Provider>
+  );
+};
+
+export function useRouteSearchRouterState() {
+  const context = useContext(routeSearchRouterStateContext);
+  if (!context) {
+    throw new Error('RouteSearchRouterStateContext not found!');
+  }
+
+  return context;
+}
