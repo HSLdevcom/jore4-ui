@@ -1,14 +1,19 @@
-import { gql } from '@apollo/client';
+import { gql, useMutation, useQuery } from '@apollo/client';
 import { AxiosError } from 'axios';
 import { useTranslation } from 'react-i18next';
 import { sendFileToHastusImporter } from '../../../../../api/hastus';
 import {
-  useCombineTimetablesMutation,
-  useDeleteStagingTimetablesMutation,
-  useGetStagingVehicleScheduleFramesQuery,
-  useReplaceTimetablesMutation,
+  CombineTimetablesMutation,
+  DeleteStagingTimetablesMutation,
+  GetStagingVehicleScheduleFramesQuery,
+  ReplaceTimetablesMutation,
 } from '../../../../../generated/graphql';
-import { Operation, useLoader } from '../../../../../redux';
+import {
+  Operation,
+  selectUser,
+  useAppSelector,
+  useLoader,
+} from '../../../../../redux';
 import { TimetablePriority } from '../../../../../types/enums';
 import { showSuccessToast } from '../../../../../utils';
 
@@ -66,10 +71,10 @@ const GQL_VEHICLE_SCHEDULE_FRAME_WITH_ROUTE_INFO = gql`
 `;
 
 const GQL_GET_STAGING_VEHICLE_SCHEDULE_FRAMES = gql`
-  query GetStagingVehicleScheduleFrames {
+  query GetStagingVehicleScheduleFrames($userId: String!) {
     timetables {
       timetables_vehicle_schedule_vehicle_schedule_frame(
-        where: { priority: { _eq: 40 } }
+        where: { priority: { _eq: 40 }, user_id: { _eq: $userId } }
       ) {
         ...VehicleScheduleFrameWithRouteInfo
       }
@@ -129,13 +134,17 @@ const GQL_REPLACE_TIMETABLES = gql`
 `;
 
 const GQL_DELETE_STAGING_TIMETABLES = gql`
-  mutation DeleteStagingTimetables($stagingVehicleScheduleFrameIds: [uuid!]) {
+  mutation DeleteStagingTimetables(
+    $stagingVehicleScheduleFrameIds: [uuid!]
+    $userId: String!
+  ) {
     timetables {
       timetables_delete_vehicle_schedule_vehicle_schedule_frame(
         where: {
           _and: {
             priority: { _eq: 40 }
             vehicle_schedule_frame_id: { _in: $stagingVehicleScheduleFrameIds }
+            user_id: { _eq: $userId }
           }
         }
       ) {
@@ -165,10 +174,30 @@ function shouldBeSpecialDay(vsf: {
 
 export function useTimetablesImport() {
   const { t } = useTranslation();
+  const { userInfo } = useAppSelector(selectUser);
+  const userId = userInfo?.id;
 
-  const [combineTimetables] = useCombineTimetablesMutation();
-  const [replaceTimetables] = useReplaceTimetablesMutation();
-  const [deleteStagingTimetables] = useDeleteStagingTimetablesMutation();
+  const [combineTimetables] = useMutation<
+    CombineTimetablesMutation,
+    {
+      stagingVehicleScheduleFrameIds: ReadonlyArray<UUID>;
+      targetPriority: number;
+    }
+  >(GQL_COMBINE_TIMETABLES);
+  const [replaceTimetables] = useMutation<
+    ReplaceTimetablesMutation,
+    {
+      stagingVehicleScheduleFrameIds: ReadonlyArray<UUID>;
+      targetPriority: number;
+    }
+  >(GQL_REPLACE_TIMETABLES);
+  const [deleteStagingTimetables] = useMutation<
+    DeleteStagingTimetablesMutation,
+    {
+      stagingVehicleScheduleFrameIds: ReadonlyArray<UUID>;
+      userId: string;
+    }
+  >(GQL_DELETE_STAGING_TIMETABLES);
 
   const { setIsLoading: setIsUploadLoading } = useLoader(
     Operation.UploadFilesToHastusImport,
@@ -179,8 +208,13 @@ export function useTimetablesImport() {
     Operation.ConfirmTimetablesImport,
   );
 
-  const importedVehicleScheduleFramesResult =
-    useGetStagingVehicleScheduleFramesQuery();
+  const importedVehicleScheduleFramesResult = useQuery<
+    GetStagingVehicleScheduleFramesQuery,
+    { userId: string }
+  >(GQL_GET_STAGING_VEHICLE_SCHEDULE_FRAMES, {
+    variables: userId ? { userId } : undefined,
+    skip: !userId,
+  });
 
   const confirmTimetablesImportByCombining = async (
     stagingVehicleScheduleFrameIdsToCombine: ReadonlyArray<UUID>,
@@ -218,10 +252,17 @@ export function useTimetablesImport() {
   const abortTimetablesImport = async (
     stagingFrameIdsToDelete: ReadonlyArray<UUID>,
   ) => {
+    if (!userId) {
+      throw new Error('Cannot abort timetables without an authenticated user');
+    }
+
     // Note: this also deletes all the children of the staging frames, because of cascade delete.
     setIsAbortLoading(true);
     await deleteStagingTimetables({
-      variables: { stagingVehicleScheduleFrameIds: stagingFrameIdsToDelete },
+      variables: {
+        stagingVehicleScheduleFrameIds: stagingFrameIdsToDelete,
+        userId,
+      },
     });
     // All staging frames have been deleted -> refetch them to update view.
     await importedVehicleScheduleFramesResult.refetch();
