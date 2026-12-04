@@ -11,7 +11,10 @@ import {
   useAppSelector,
 } from '../../../redux';
 import { Path, routeDetails } from '../../../router/routeDetails';
-import { makeBackNavigationIsSafeState } from '../../../utils';
+import {
+  getTransportModeIcon,
+  makeBackNavigationIsSafeState,
+} from '../../../utils';
 import { SimpleButton } from '../../common/Buttons';
 import { ObservationDateControl, Switch, SwitchLabel } from '../../common/Jore';
 import {
@@ -82,7 +85,12 @@ export const VehicleScheduleDetailsPage: FC = () => {
       <div className="border-b border-light-grey bg-background">
         <Container>
           <Row>
-            <i className="icon-bus-alt mr-3 text-6xl text-tweaked-brand" />
+            <i
+              className={`${getTransportModeIcon(
+                line?.primary_vehicle_mode,
+                line?.type_of_line,
+              )} mr-3 text-6xl`}
+            />
             {line && (
               <LineTitle
                 line={line}
