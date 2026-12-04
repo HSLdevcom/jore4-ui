@@ -56,7 +56,9 @@ export const ExistingRouteGeometryLayers: FC<
         defaultColor={mapVehicleModeToRouteColor(
           renderInfo.route_line.primary_vehicle_mode,
           renderInfo.route_line.type_of_line,
+          renderInfo.is_dead_run,
         )}
+        isDeadRun={renderInfo.is_dead_run}
         isHighlighted={
           (isEditingExistingRoute && editedRouteId === routeId) ||
           (!isEditingExistingRoute &&

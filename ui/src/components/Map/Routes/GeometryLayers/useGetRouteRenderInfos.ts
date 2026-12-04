@@ -6,6 +6,7 @@ const GQL_GET_ROUTE_RENDER_INFO_BY_IDS = gql`
     route_route(where: { route_id: { _in: $routeIds } }) {
       route_id
       route_shape
+      is_dead_run
       route_line {
         line_id
         primary_vehicle_mode
