@@ -358,7 +358,9 @@ function buildAuthLink() {
 
 export function createGraphqlClient() {
   // jest and most testing frameworks set NODE_ENV to 'test' automatically
-  const isTesting = process.env.NODE_ENV === 'test';
+  const isTesting =
+    process.env.NODE_ENV === 'test' ||
+    (typeof window === 'object' && window !== null && 'Cypress' in window);
 
   const scalarMappingLink = buildScalarMappingLink();
   const authLink = buildAuthLink();
