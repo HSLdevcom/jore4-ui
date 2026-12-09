@@ -267,12 +267,16 @@ export function useTimetablesImport() {
    * Returns an object which has corresponding 'successfulFiles' and 'failedFiles'
    */
   const sendToHastusImporter = async (fileList: ReadonlyArray<File>) => {
+    if (!userId) {
+      throw new Error('Cannot import timetables without an authenticated user');
+    }
+
     const failedFiles: HastusImportFailure[] = [];
     const successfulFiles: File[] = [];
     setIsUploadLoading(true);
     await Promise.all(
       fileList.map(async (file: File) => {
-        await sendFileToHastusImporter(file)
+        await sendFileToHastusImporter(file, userId)
           .then(() => {
             successfulFiles.push(file);
             showSuccessToast(

@@ -7,6 +7,7 @@ const GQL_GET_STAGING_VEHICLE_SCHEDULE_FRAME_IDS = gql`
   query GetStagingVehicleScheduleFrameIds($userId: String!) {
     timetables {
       timetables_vehicle_schedule_vehicle_schedule_frame(
+        # TODO: Fix after we have user roles in Hasura and filter valid rows there.
         where: { priority: { _eq: 40 }, user_id: { _eq: $userId } }
       ) {
         vehicle_schedule_frame_id
