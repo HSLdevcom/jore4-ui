@@ -70,10 +70,11 @@ export function getImportErrorBody(errorResponse: AxiosError) {
   return errorResponse?.response?.data;
 }
 
-export function sendFileToHastusImporter(file: File) {
+export function sendFileToHastusImporter(file: File, userId: string) {
   return apiClient.post('import', file, {
     headers: {
       ...roleHeaderMap(userHasuraRole),
+      'x-hasura-user-id': userId,
       'Content-Type': 'text/csv;charset=iso-8859-1',
     },
   });
