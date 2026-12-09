@@ -1907,6 +1907,7 @@ __metadata:
     cypress: "npm:^16.3.0"
     cypress-ctrf-json-reporter: "npm:^0.2.0"
     cypress-split: "npm:^1.25.4"
+    cypress-terminal-report: "npm:^7.5.0"
     find-test-names: "npm:^1.29.19"
     lodash: "catalog:"
     qs: "catalog:"
@@ -7562,7 +7563,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chalk@npm:^4.1.0, chalk@npm:^4.1.2":
+"chalk@npm:^4.0.0, chalk@npm:^4.1.0, chalk@npm:^4.1.2":
   version: 4.1.2
   resolution: "chalk@npm:4.1.2"
   dependencies:
@@ -8114,6 +8115,20 @@ __metadata:
     cypress-split-merge: bin/merge.js
     cypress-split-preview: bin/preview.js
   checksum: 10c0/efc0d8e0bab41c089777ea9aba25ffb9c86f30cd3a7be5622078df3149f2d62aee34c34f77c5eb24c52ef6b0365ed4b7b82b1446f2c4426961047c373f08bd8c
+  languageName: node
+  linkType: hard
+
+"cypress-terminal-report@npm:^7.5.0":
+  version: 7.5.0
+  resolution: "cypress-terminal-report@npm:7.5.0"
+  dependencies:
+    chalk: "npm:^4.0.0"
+    compare-versions: "npm:^6.1.1"
+    flatted: "npm:^3.4.4"
+    superstruct: "npm:0.14.2"
+  peerDependencies:
+    cypress: ">=10.0.0"
+  checksum: 10c0/b48f45fe04603e0b8c38cd3413fbeb8646b2f0476af6299039e0dc01527845fe810c9b26970311c16901aee962152f89d48ff850692f2d39d436b6ad94795d01
   languageName: node
   linkType: hard
 
@@ -9820,6 +9835,13 @@ __metadata:
   version: 3.4.4
   resolution: "flatted@npm:3.4.4"
   checksum: 10c0/a3a52a88ea5a4c333e5a1f097dcd87a037fa31c236a77cf46222c2aa4036ef895ab9bc76138a66d9dc22bdb3652128f9598cd26e7439561bf19f67276e2bc37e
+  languageName: node
+  linkType: hard
+
+"flatted@npm:^3.4.4":
+  version: 3.6.1
+  resolution: "flatted@npm:3.6.1"
+  checksum: 10c0/435744e659eea2003a0b932ea6f31af2819d205acc5479ec4225413b877b3fcd959bd89af36f588a62fe0707209bb1bcbdb9f934b81d44a5754f328ede47af06
   languageName: node
   linkType: hard
 
@@ -15035,6 +15057,13 @@ __metadata:
   bin:
     stylus-lookup: bin/cli.js
   checksum: 10c0/d024cefd5f505ed9e5bf879d8833c4a00d926862e2f7b3ba9933c56c8f28f670904528732bd34d33a4579f96b5e69c51b1bb8726791239b31081132cecf21af7
+  languageName: node
+  linkType: hard
+
+"superstruct@npm:0.14.2":
+  version: 0.14.2
+  resolution: "superstruct@npm:0.14.2"
+  checksum: 10c0/e5518f6701524fb8cbae504a84dc9c304bf3fe01616230a5eb4e14af9bfc4e3518b94bfe457e57a5d1b99a2b54f82881b4a39e0b266caa6053f84aa294613b94
   languageName: node
   linkType: hard
 

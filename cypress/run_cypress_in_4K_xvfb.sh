@@ -14,9 +14,9 @@ export DISPLAY=:91
 runArgs=(ws:e2e)
 
 if [[ $TEST_VIDEO = "true" ]]; then
-  runArgs+=(cy:run:video)
+  runArgs+=(ci:cy:run:video)
 else
-  runArgs+=(cy:run)
+  runArgs+=(ci:cy:run)
 fi
 
 if [[ -n $TEST_TAGS ]]; then

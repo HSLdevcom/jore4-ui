@@ -19,7 +19,9 @@ import './commands';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import { register as registerCypressGrep } from '@cypress/grep';
+import installLogsCollector from 'cypress-terminal-report/src/installLogsCollector';
 import { registerBaseStyles } from './PrintLog';
 
 registerCypressGrep();
+installLogsCollector();
 registerBaseStyles();

@@ -6,6 +6,10 @@
 // this will produce higher resolution images and videos
 // https://on.cypress.io/browser-launch-api
 
+function isChrome(browser: Cypress.Browser) {
+  return browser.name === 'chrome' || browser.name === 'chrome-for-testing';
+}
+
 const disableGPULaunchOption = '--disable-gpu';
 
 /**
@@ -49,14 +53,22 @@ function setHeadlessBrowserScreenSizeLaunchOptions(
 ): Cypress.BeforeBrowserLaunchOptions {
   console.log('Setting the browser window size to %d x %d', width, height);
 
-  if (browser.name === 'chrome') {
+  if (isChrome(browser)) {
     return {
       ...launchOptions,
-      args: launchOptions.args.concat(
-        `--window-size=${width},${height}`,
-        // force screen to be non-retina and just use our given resolution
-        '--force-device-scale-factor=1',
-      ),
+      args: launchOptions.args
+        .filter(
+          (arg) =>
+            !(
+              arg.startsWith('--window-size') ||
+              arg.startsWith('--force-device-scale-factor')
+            ),
+        )
+        .concat(
+          `--window-size=${width},${height}`,
+          // force screen to be non-retina and just use our given resolution
+          '--force-device-scale-factor=1',
+        ),
     };
   }
 
@@ -130,7 +142,7 @@ function applyReducedMotionOptions(
   browser: Cypress.Browser,
   launchOptions: Cypress.BeforeBrowserLaunchOptions,
 ): Cypress.BeforeBrowserLaunchOptions {
-  if (browser.name === 'chrome') {
+  if (isChrome(browser)) {
     return {
       ...launchOptions,
       args: launchOptions.args.concat('--force-prefers-reduced-motion'),
@@ -157,6 +169,11 @@ export function onLaunchBrowser(
   const withGPUAcceleration = dontDisableGPU(launchOptions);
   const withScreenSize = applyScreenSizeOptions(browser, withGPUAcceleration);
   const withReducedMotion = applyReducedMotionOptions(browser, withScreenSize);
+
+  console.log('Launching browser with options:', {
+    browser,
+    launchOptions: withReducedMotion,
+  });
 
   return withReducedMotion;
 }

@@ -10,7 +10,9 @@
     "ts:build": "yarn tsc --build",
     "qa": "yarn --immutable && yarn ts:check && yarn prettier:check",
     "cy:run": "CYPRESS_BASE_URL=${CYPRESS_BASE_URL:-http://localhost:3300} cypress run --browser chrome",
-    "cy:run:video": "CYPRESS_BASE_URL=${CYPRESS_BASE_URL:-http://localhost:3300} cypress run --browser chrome --config-file ./cypress.config.video.ts"
+    "cy:run:video": "CYPRESS_BASE_URL=${CYPRESS_BASE_URL:-http://localhost:3300} cypress run --browser chrome --config-file ./cypress.config.video.ts",
+    "ci:cy:run": "CYPRESS_BASE_URL=${CYPRESS_BASE_URL:-http://localhost:3300} cypress run --browser chrome-for-testing",
+    "ci:cy:run:video": "CYPRESS_BASE_URL=${CYPRESS_BASE_URL:-http://localhost:3300} cypress run --browser chrome-for-testing --config-file ./cypress.config.video.ts"
   },
   "dependencies": {
     "@4tw/cypress-drag-drop": "^2.3.1",
@@ -20,6 +22,7 @@
     "cypress": "^16.3.0",
     "cypress-ctrf-json-reporter": "^0.2.0",
     "cypress-split": "^1.25.4",
+    "cypress-terminal-report": "^7.5.0",
     "lodash": "catalog:",
     "qs": "catalog:"
   },
