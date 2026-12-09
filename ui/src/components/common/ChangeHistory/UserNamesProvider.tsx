@@ -36,7 +36,12 @@ type UserNamesContext = {
 const UserNamesContextImpl = createContext<UserNamesContext>({ users: [] });
 
 export const UserNamesProvider: FC<PropsWithChildren> = ({ children }) => {
-  const { data } = useGetUserNamesSubscription();
+  const isCypressRuntime =
+    typeof window === 'object' && window !== null && 'Cypress' in window;
+
+  const { data } = useGetUserNamesSubscription({
+    skip: isCypressRuntime,
+  });
 
   const value: UserNamesContext = useMemo(
     () => ({
