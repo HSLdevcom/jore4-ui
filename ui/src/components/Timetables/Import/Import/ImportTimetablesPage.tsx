@@ -128,6 +128,7 @@ export const ImportTimetablesPage: FC = () => {
       <FormRow mdColumns={2}>
         <SimpleButton
           testId={testIds.uploadButton}
+          className="w-fit"
           onClick={handleUpload}
           disabled={!fileList?.length || isLoading}
         >
@@ -136,6 +137,7 @@ export const ImportTimetablesPage: FC = () => {
         <div className="flex justify-end gap-4">
           <SimpleButton
             testId={testIds.abortButton}
+            inverted
             onClick={openAbortImportModal}
             disabled={!importedTimetablesExist || isLoading}
           >
@@ -143,6 +145,7 @@ export const ImportTimetablesPage: FC = () => {
           </SimpleButton>
           <SimpleButton
             testId={testIds.saveButton}
+            inverted
             onClick={openConfirmImportModal}
             disabled={!importedTimetablesExist || isLoading}
           >

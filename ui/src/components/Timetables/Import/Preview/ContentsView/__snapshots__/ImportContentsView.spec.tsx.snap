@@ -240,7 +240,7 @@ exports[`<ImportContentsView /> should render an expanded block correctly 1`] = 
 exports[`<ImportContentsView /> should render correctly 1`] = `
 <DocumentFragment>
   <div
-    class="space-y-3"
+    class="w-7xl space-y-3"
   >
     <h2>
       Tiedoston sisältö
