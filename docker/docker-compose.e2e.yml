@@ -11,10 +11,10 @@ services:
     extends:
       file: docker-compose.base.yml
       service: jore4-tiamat-base
-    #image: "crjore4prod001.azurecr.io/jore4-tiamat:main-2025-11-19-75e2b9396dad8c114433d4fc0025b5116a04709a"
+    image: "crjore4prod001.azurecr.io/jore4-tiamat:use-main-database-2026-12-07-96e73be19dcb0f2639f2dcad0c767c3661c34128"
     container_name: "tiamat-e2e"
     environment:
-      - TIAMAT_DB_URL=jdbc:postgresql://jore4-testdb-e2e:5432/stopdb?stringtype=unspecified
+      - TIAMAT_DB_URL=jdbc:postgresql://jore4-testdb-e2e:5432/jore4main?currentSchema=stopregistry&stringtype=unspecified
       - TIAMAT_HAZELCAST_CLUSTER=tiamatE2E
     ports:
       - "127.0.0.1:3110:1888"
@@ -26,7 +26,7 @@ services:
     extends:
       file: docker-compose.base.yml
       service: jore4-timetablesapi-base
-    # image: 'hsldevcom/jore4-timetables-api:main--20240905-da293a99ddeff4776bc7c20d675832b0a407fe9f'
+    image: 'crjore4prod001.azurecr.io/jore4-timetables-api:use-main-database-my-2026-12-09-b873659f206172cb2de02eaa30b31d6ca5125b29'
     container_name: "timetablesapi-e2e"
     environment:
       - SKIP_SET_VARIABLE_SECRET_OVERRIDE=true
@@ -43,7 +43,7 @@ services:
     extends:
       file: docker-compose.base.yml
       service: jore4-hasura-base
-    #image: "crjore4prod001.azurecr.io/jore4-hsl-hasura:main-2025-11-03-a11bef7ade55dbe7c61a11e02bee65908e44febe"
+    image: "crjore4prod001.azurecr.io/jore4-hsl-hasura:main-metadata-2026-12-09-3a68524307b236026e4378c7defc0485d7481c79"
     container_name: "hasura-e2e"
     ports:
       - "127.0.0.1:3211:8080"
