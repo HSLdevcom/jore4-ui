@@ -67,7 +67,10 @@ export default defineConfig({
       cypressSplit(compositeOn, config);
 
       on('task', withNormalizedTimeValues(tasks));
-      on('before:browser:launch', onLaunchBrowser);
+      on('before:browser:launch', (browser, options) =>
+        onLaunchBrowser(browser, options, config),
+      );
+
       if (process.env.JORE4_CYPRESS_GENERATE_CTRF_REPORT === 'true') {
         // eslint-disable-next-line no-new
         new GenerateCtrfReport({

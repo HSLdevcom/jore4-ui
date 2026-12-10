@@ -36,11 +36,10 @@ jobs:
       - name: Get latest stable known good Stable Chrome For Testing version
         id: chrome_version
         run: |
-          #echo "CHROME_VERSION=$( \
-          #  curl -s https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json \
-          #  | jq -r '.channels.Stable.version' \
-          #)" >> $GITHUB_OUTPUT
-          echo "CHROME_VERSION=158.0.8127.107" >> $GITHUB_OUTPUT
+          echo "CHROME_VERSION=$( \
+            curl -s https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json \
+            | jq -r '.channels.Stable.version' \
+          )" >> $GITHUB_OUTPUT
 
   publish_cypress_docker_image_to_acr:
     name: Publish Cypress Docker image to ACR

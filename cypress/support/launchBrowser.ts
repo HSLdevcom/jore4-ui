@@ -37,6 +37,39 @@ function dontDisableGPU(
 }
 
 /**
+ * By default, Software OpenGL is disabled in Chrome, but in CI we don't have
+ * access to a real GPU which could perform the OpenGL operations needed by
+ * WebGL / The map library. Depending on the actual CI env we might have some
+ * other virtual GPU already doing the software rendering, but whether Chrome
+ * like that or not can change.
+ *
+ * @param browser
+ * @param launchOptions
+ * @param config
+ */
+function enableSoftwareRenderingOnCI(
+  browser: Cypress.Browser,
+  launchOptions: Cypress.BeforeBrowserLaunchOptions,
+  config: Cypress.PluginConfigOptions,
+): Cypress.BeforeBrowserLaunchOptions {
+  if (isChrome(browser) && config.expose.ci === true) {
+    console.log(
+      'Running in CI with Chrome: enabling software OpenGL rendering to ensure we have access to WebGL APIs.',
+    );
+    return {
+      ...launchOptions,
+      args: launchOptions.args.concat([
+        '--enable-unsafe-swiftshader',
+        '--use-gl=angle',
+        '--use-angle=swiftshader-webgl',
+      ]),
+    };
+  }
+
+  return launchOptions;
+}
+
+/**
  * The browser width and height we want to get our screenshots and videos
  * will be of that resolution. + Normal launch options
  *
@@ -165,9 +198,15 @@ function applyReducedMotionOptions(
 export function onLaunchBrowser(
   browser: Cypress.Browser,
   launchOptions: Cypress.BeforeBrowserLaunchOptions,
+  config: Cypress.PluginConfigOptions,
 ): Cypress.BeforeBrowserLaunchOptions {
   const withGPUAcceleration = dontDisableGPU(launchOptions);
-  const withScreenSize = applyScreenSizeOptions(browser, withGPUAcceleration);
+  const withAnyOpenGL = enableSoftwareRenderingOnCI(
+    browser,
+    withGPUAcceleration,
+    config,
+  );
+  const withScreenSize = applyScreenSizeOptions(browser, withAnyOpenGL);
   const withReducedMotion = applyReducedMotionOptions(browser, withScreenSize);
 
   console.log('Launching browser with options:', {
