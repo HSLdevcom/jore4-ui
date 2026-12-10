@@ -12,7 +12,7 @@ export const ImportContentsView: FC<ImportContentsViewProps> = ({
 }) => {
   const { t } = useTranslation();
   return (
-    <div className="space-y-3">
+    <div className="w-7xl space-y-3">
       <h2>{t(($) => $.timetablesPreview.fileContent)}</h2>
       {vehicleScheduleFrames.map((frame) => (
         <VehicleScheduleFrameBlocksView
