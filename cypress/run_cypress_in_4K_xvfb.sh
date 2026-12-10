@@ -11,7 +11,10 @@ export CYPRESS_VIEWPORT_HEIGHT=1800
 
 export DISPLAY=:91
 
+function joinByComma { local IFS=","; echo "$*"; }
+
 runArgs=(ws:e2e)
+exposed=('ci=true')
 
 if [[ $TEST_VIDEO = "true" ]]; then
   runArgs+=(ci:cy:run:video)
@@ -20,8 +23,10 @@ else
 fi
 
 if [[ -n $TEST_TAGS ]]; then
-  runArgs+=(--expose "grepTags=${TEST_TAGS}")
+  exposed+=("grepTags=${TEST_TAGS}")
 fi
+
+runArgs+=(--expose "$(joinByComma $exposed)")
 
 # Start a "virtual" X11 framebuffer server with a 4K resolution.
 Xvfb -screen 0 ${CYPRESS_SCREEN_WIDTH}x${CYPRESS_SCREEN_HEIGHT}x24 $DISPLAY &
