@@ -136,15 +136,15 @@ export function useRouteInfo(routeId: UUID | undefined): RouteInfo {
   const routeEditingInProgress = useAppSelector(selectHasChangesInProgress);
 
   // Get route data
-  const routesResult = useGetRouteWithInfrastructureLinksWithStopsQuery({
+  const routesResult = useGetRouteWithInfrastructureLinksWithStopsQuery(
     /**
      * Fetching route data when it is e.g. selected on the map.
      * No need to fetch the data when it is being edited as it already exists in the redux store
      */
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    variables: { route_id: routeId! },
-    skip: !routeId && !routeEditingInProgress,
-  });
+    routeId && !routeEditingInProgress
+      ? { variables: { route_id: routeId } }
+      : { skip: true },
+  );
   const fetchedRoute = routesResult.data?.route_route_by_pk ?? undefined;
 
   if (routeEditingInProgress) {
