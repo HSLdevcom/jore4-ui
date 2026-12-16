@@ -94,7 +94,7 @@ export const MultiSelectListbox: FC<MultiSelectListboxProps> = ({
       id={id ?? 'multiSelectListbox'}
       as="div"
       className={multiselectListboxStyles.root(className)}
-      value={value}
+      value={value ?? []}
       onChange={onItemSelect}
       onBlur={onBlur}
       multiple

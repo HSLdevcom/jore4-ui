@@ -128,7 +128,7 @@ export const MultiselectDropdownFilter = <OptionT,>({
       multiple
       onChange={onChange}
       onBlur={onBlur}
-      value={value as Array<OptionT>}
+      value={(value ?? []) as Array<OptionT>}
     >
       <JoreListboxButton id={id} testId={`${testId}::button`}>
         <span>
