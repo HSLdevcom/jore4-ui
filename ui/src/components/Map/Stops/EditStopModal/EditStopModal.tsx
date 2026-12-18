@@ -1,7 +1,7 @@
 import { FC, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mapVehicleModeToStopTypeName } from '../../../../utils/i18n';
-import { StopFormState } from '../../../StopRegistry/Stops/Common/StopForm';
+import { StopFormInputState } from '../../../StopRegistry/Stops/Common/StopForm';
 import { CustomOverlay } from '../../CustomOverlay';
 import { MapModal } from '../../MapModal';
 import { CreateChanges, EditChanges } from '../Types';
@@ -12,7 +12,7 @@ const testIds = {
 };
 
 type EditStopModalProps = {
-  readonly defaultValues: Partial<StopFormState>;
+  readonly defaultValues: Partial<StopFormInputState>;
   readonly editing: boolean;
   readonly onCancel: () => void;
   readonly onClose: () => void;

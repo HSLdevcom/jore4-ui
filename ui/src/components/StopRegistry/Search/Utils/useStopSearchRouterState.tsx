@@ -26,20 +26,22 @@ import {
   SearchBy,
   SearchFor,
   SortStopsBy,
-  StopSearchFilters,
+  StopSearchFiltersOutput,
   defaultFilters,
   defaultSortingInfo,
   stopSearchFiltersSchema,
 } from '../Types';
 
 type StopSearchUrlFlatState = SearchPageUrlFlatState<
-  StopSearchFilters,
+  StopSearchFiltersOutput,
   SortStopsBy
 >;
 
 const SIZE_SEPARATOR = '|';
 
-function serializeInfoSpots(value: StopSearchFilters['infoSpots']): string {
+function serializeInfoSpots(
+  value: StopSearchFiltersOutput['infoSpots'],
+): string {
   return value
     .map((size) => {
       if (typeof size === 'string') {
@@ -61,7 +63,7 @@ function serializeInfoSpots(value: StopSearchFilters['infoSpots']): string {
     .join(SEPARATOR);
 }
 
-export const filterSerializers: UrlStateSerializers<StopSearchFilters> = {
+export const filterSerializers: UrlStateSerializers<StopSearchFiltersOutput> = {
   query: identity,
   elyNumber: identity,
   searchBy: identity,
@@ -136,7 +138,7 @@ const parseStopOwner = parseZodEnumArrayWithAllOption(
   stopSearchFiltersSchema.shape.stopOwner,
 );
 
-function parseInfoSpots(value: string): StopSearchFilters['infoSpots'] {
+function parseInfoSpots(value: string): StopSearchFiltersOutput['infoSpots'] {
   return splitString(value).map((size) => {
     if (size === AllOptionEnum.All || size === NullOptionEnum.Null) {
       return size;
@@ -164,25 +166,26 @@ function parseInfoSpots(value: string): StopSearchFilters['infoSpots'] {
   });
 }
 
-export const filterDeserializers: UrlStateDeserializers<StopSearchFilters> = {
-  query: identity,
-  elyNumber: identity,
-  searchBy: toEnum(Object.values(SearchBy)),
-  searchFor: toEnum(Object.values(SearchFor)),
-  observationDate: (value) => Temporal.PlainDate.from(value),
-  municipalities: parseMunicipalities,
-  priorities: parsePriorities,
-  transportationMode: parseTransportationMode,
-  stopState: parseStopState,
-  shelter: parseShelter,
-  electricity: parseElectricity,
-  infoSpots: parseInfoSpots,
-  stopOwner: parseStopOwner,
+export const filterDeserializers: UrlStateDeserializers<StopSearchFiltersOutput> =
+  {
+    query: identity,
+    elyNumber: identity,
+    searchBy: toEnum(Object.values(SearchBy)),
+    searchFor: toEnum(Object.values(SearchFor)),
+    observationDate: (value) => Temporal.PlainDate.from(value),
+    municipalities: parseMunicipalities,
+    priorities: parsePriorities,
+    transportationMode: parseTransportationMode,
+    stopState: parseStopState,
+    shelter: parseShelter,
+    electricity: parseElectricity,
+    infoSpots: parseInfoSpots,
+    stopOwner: parseStopOwner,
 
-  // Extra filters:
-  stopPlaces: splitString,
-  quayIds: splitString,
-};
+    // Extra filters:
+    stopPlaces: splitString,
+    quayIds: splitString,
+  };
 
 const deserializers: UrlStateDeserializers<StopSearchUrlFlatState> =
   makeDeserializers(filterDeserializers, Object.values(SortStopsBy));
@@ -193,7 +196,7 @@ const defaultValues: StopSearchUrlFlatState = makeDefaultValues(
 );
 
 function useStopSearchRouterStateImpl() {
-  return useSearchPageRouterState<StopSearchFilters, SortStopsBy>(
+  return useSearchPageRouterState<StopSearchFiltersOutput, SortStopsBy>(
     serializers,
     deserializers,
     defaultValues,

@@ -5,14 +5,15 @@ import { useDirtyFormBlockNavigation } from '../../../common/Forms/NavigationBlo
 import { Column, Row } from '../../../common/LayoutComponents';
 import { TimetableImportStrategyForm } from '../Common/TimetableImportStrategyForm';
 import {
-  FormState,
+  FormInputState,
+  FormOutputState,
   timetablesImportFormSchema,
 } from '../Common/TimetablesImportFormSchema';
 import { TimetablesImportPriorityForm } from '../Common/TimetablesImportPriorityForm';
 
 type ConfirmPreviewedTimetablesImportFormProps = {
-  readonly defaultValues?: Partial<FormState>;
-  readonly onSubmit: (state: FormState) => void;
+  readonly defaultValues?: Partial<FormInputState>;
+  readonly onSubmit: (state: FormOutputState) => void;
   readonly fetchStagingAndTargetFramesForCombine: (priority: number) => void;
   readonly fetchRouteDeviations: (priority: number) => void;
   readonly clearStagingAndTargetFramesForCombine: () => void;
@@ -33,7 +34,7 @@ export const ConfirmPreviewedTimetablesImportFormComponent: ForwardRefRenderFunc
   },
   externalRef,
 ) => {
-  const methods = useForm<FormState>({
+  const methods = useForm<FormInputState>({
     defaultValues,
     resolver: zodResolver(timetablesImportFormSchema),
   });

@@ -6,7 +6,7 @@ import {
   useGenerateEquipmentReport,
   useGenerateInfoSpotReport,
 } from '../../Stops/Common/Report';
-import { StopSearchFilters } from '../Types';
+import { StopSearchFiltersOutput } from '../Types';
 import { DownloadReportMenuItem } from './DownloadReportMenuItem';
 
 const testIds = {
@@ -16,7 +16,7 @@ const testIds = {
 
 type ResultsActionMenuItemProps = {
   readonly className?: string;
-  readonly filters: StopSearchFilters;
+  readonly filters: StopSearchFiltersOutput;
   readonly resultCount: number;
   readonly resultSelection: ResultSelection;
 };

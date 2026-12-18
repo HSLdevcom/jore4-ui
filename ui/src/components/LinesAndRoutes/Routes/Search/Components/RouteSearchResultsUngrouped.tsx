@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { ResultSelection } from '../../../../common/Search/ResultSelection';
 import { useRouteContinuations } from '../../../../common/Utils';
-import { RouteSearchFilters, RouteSearchResult } from '../Types';
+import { RouteSearchFiltersOutput, RouteSearchResult } from '../Types';
 import { isRouteSelected } from '../Utils';
 import { RouteSearchRouteRow } from './RouteSearchRouteRow';
 
@@ -9,7 +9,7 @@ const testIds = { results: 'RouteSearch::Results::Ungrouped' };
 
 type RouteSearchResultsUngroupedProps = {
   readonly className?: string;
-  readonly filters: RouteSearchFilters;
+  readonly filters: RouteSearchFiltersOutput;
   readonly onToggleSelection: (id: string) => void;
   readonly resultSelection: ResultSelection;
   readonly results: ReadonlyArray<RouteSearchResult>;

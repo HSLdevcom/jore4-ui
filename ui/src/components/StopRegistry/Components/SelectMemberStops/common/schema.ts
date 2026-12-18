@@ -15,4 +15,5 @@ export const selectedStopSchema = z
   .merge(validityPeriodFormSchema)
   .superRefine(refineValidityPeriodSchema);
 
-export type SelectedStop = z.infer<typeof selectedStopSchema>;
+export type SelectedStopInput = z.input<typeof selectedStopSchema>;
+export type SelectedStopOutput = z.output<typeof selectedStopSchema>;

@@ -29,7 +29,8 @@ const schema = z.object({
   description: localizedStringOptional,
 });
 
-type FormState = z.infer<typeof schema>;
+type FormInputState = z.input<typeof schema>;
+type FormOutputState = z.output<typeof schema>;
 
 type CreateTimingPlaceFormProps = {
   readonly className?: string;
@@ -51,7 +52,7 @@ export const CreateTimingPlaceForm: FC<CreateTimingPlaceFormProps> = ({
 
   const defaultValues = { label: '', description: { fi_FI: '', sv_FI: '' } };
 
-  const methods = useForm<FormState>({
+  const methods = useForm<FormInputState>({
     defaultValues,
     resolver: zodResolver(schema),
   });
@@ -61,14 +62,14 @@ export const CreateTimingPlaceForm: FC<CreateTimingPlaceFormProps> = ({
   });
   const { handleSubmit } = methods;
 
-  const onCreate = async (state: FormState) =>
+  const onCreate = async (state: FormOutputState) =>
     prepareCreate({
       input: {
         ...state,
       },
     });
 
-  const onFormSubmit = async (state: FormState) => {
+  const onFormSubmit = async (state: FormOutputState) => {
     setIsLoading(true);
 
     try {
@@ -109,7 +110,7 @@ export const CreateTimingPlaceForm: FC<CreateTimingPlaceFormProps> = ({
         className={twMerge('space-y-4', className)}
       >
         <FormRow>
-          <InputField<FormState>
+          <InputField<FormInputState>
             type="text"
             translationPrefix="timingPlaces"
             fieldPath="label"
@@ -118,7 +119,7 @@ export const CreateTimingPlaceForm: FC<CreateTimingPlaceFormProps> = ({
           />
         </FormRow>
         <FormRow>
-          <InputField<FormState>
+          <InputField<FormInputState>
             type="text"
             translationPrefix="timingPlaces"
             fieldPath="description.fi_FI"

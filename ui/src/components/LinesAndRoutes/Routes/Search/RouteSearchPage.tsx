@@ -12,7 +12,7 @@ import {
 } from './Components';
 import { LineSearchResults } from './Components/LineSearchResults';
 import {
-  RouteSearchFilters,
+  RouteSearchFiltersOutput,
   RouteSearchTarget,
   SearchFor,
   defaultFilters,
@@ -61,7 +61,7 @@ const RouteSearchPageImp: FC<RouteSearchPageProps> = ({ searchTarget }) => {
 
   const hasActiveFilters = hasMeaningfulFilters(filters);
 
-  const onSubmitFilters = (nextFilters: RouteSearchFilters) => {
+  const onSubmitFilters = (nextFilters: RouteSearchFiltersOutput) => {
     setSearchState({
       ...defaultFilters,
       ...nextFilters,

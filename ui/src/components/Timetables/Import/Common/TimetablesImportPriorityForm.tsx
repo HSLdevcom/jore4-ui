@@ -14,7 +14,10 @@ export const timetablesImportPriorityFormSchema = z.object({
   priority: z.nativeEnum(TimetablePriority),
 });
 
-export type TimetablesImportPriorityFormState = z.infer<
+export type TimetablesImportPriorityFormInputState = z.input<
+  typeof timetablesImportPriorityFormSchema
+>;
+export type TimetablesImportPriorityFormOutputState = z.output<
   typeof timetablesImportPriorityFormSchema
 >;
 
@@ -63,7 +66,7 @@ export const TimetablesImportPriorityForm: FC<
     setValue,
     watch,
     formState: { errors },
-  } = useFormContext<TimetablesImportPriorityFormState>();
+  } = useFormContext<TimetablesImportPriorityFormInputState>();
 
   const selectedPriority = watch('priority');
   const setPriority = (value: TimetablePriority) => {

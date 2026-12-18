@@ -8,7 +8,8 @@ import { Priority } from '../../../../../types/enums';
 import { SimpleButton } from '../../../../common/Buttons';
 import {
   ChangeValidityForm,
-  ChangeValidityFormState,
+  ChangeValidityFormInputState,
+  ChangeValidityFormOutputState,
   changeValidityFormSchema,
   hasSavableDirtyFields,
   refineValidityPeriodSchema,
@@ -19,12 +20,18 @@ import { FormContainer, Row } from '../../../../common/LayoutComponents';
 import { lineTypesByVehicleMode } from '../../../Common';
 import {
   LinePropertiesForm,
-  FormState as LinePropertiesFormState,
+  FormInputState as LinePropertiesFormInputState,
+  FormOutputState as LinePropertiesFormOutputState,
   schema as linePropertiesFormSchema,
 } from './LinePropertiesForm';
 
-export type FormState = LinePropertiesFormState &
-  ChangeValidityFormState & {
+export type FormInputState = LinePropertiesFormInputState &
+  ChangeValidityFormInputState & {
+    readonly versionComment?: string;
+  };
+
+export type FormOutputState = LinePropertiesFormOutputState &
+  ChangeValidityFormOutputState & {
     readonly versionComment?: string;
   };
 
@@ -52,9 +59,9 @@ const formSchema = linePropertiesFormSchema
   });
 
 type LineFormProps = {
-  readonly defaultValues: Partial<FormState>;
+  readonly defaultValues: Partial<FormInputState>;
   readonly editing?: boolean;
-  readonly onSubmit: (state: FormState) => void;
+  readonly onSubmit: (state: FormOutputState) => void;
   readonly validityPeriodTitle?: string;
 };
 
@@ -68,7 +75,7 @@ export const LineForm: FC<LineFormProps> = ({
   const formRef = useRef<ExplicitAny>(null);
   const { t } = useTranslation();
 
-  const methods = useForm<FormState>({
+  const methods = useForm<FormInputState>({
     defaultValues,
     resolver: zodResolver(formSchema),
   });

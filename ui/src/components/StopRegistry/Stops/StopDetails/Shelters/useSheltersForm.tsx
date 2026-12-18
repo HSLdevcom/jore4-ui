@@ -1,14 +1,16 @@
 import { useCallback } from 'react';
 import { UseFormReturn, useFieldArray } from 'react-hook-form';
 import { ShelterEquipmentDetailsFragment } from '../../../../../generated/graphql';
-import { SheltersFormState, mapShelterDataToFormState } from './schema';
+import { SheltersFormOutputState, mapShelterDataToFormState } from './schema';
 
 type UtilProps = {
-  readonly methods: UseFormReturn<SheltersFormState>;
+  readonly methods: UseFormReturn<SheltersFormOutputState>;
   readonly onShelterCountChanged: (newShelterCount: number) => void;
 };
 
-function getNextShelterNumber(shelters: SheltersFormState['shelters']): number {
+function getNextShelterNumber(
+  shelters: SheltersFormOutputState['shelters'],
+): number {
   const usedNumbers = shelters
     .map((shelter) => shelter.shelterNumber)
     .filter((num): num is number => num !== null && !Number.isNaN(num));

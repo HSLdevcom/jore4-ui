@@ -8,7 +8,7 @@ import { mapPointToGeoJSON } from '../../../../utils';
 import { parseDate } from '../../../../utils/time';
 import { mapDateInputToValidityEnd } from '../../../common/Forms';
 import { useGetStopLinkAndDirection } from '../utils';
-import { DepotStopFormState } from './DepotStopFormSchema';
+import { DepotStopFormOutputState } from './DepotStopFormSchema';
 
 export function useCreateDepotStop() {
   const getStopLinkAndDirection = useGetStopLinkAndDirection();
@@ -17,7 +17,7 @@ export function useCreateDepotStop() {
     refetchQueries: ['GetMapDepotStops'],
   });
 
-  return async (state: DepotStopFormState) => {
+  return async (state: DepotStopFormOutputState) => {
     const measuredLocation = mapPointToGeoJSON(state);
 
     const { closestLink, direction } = await getStopLinkAndDirection({

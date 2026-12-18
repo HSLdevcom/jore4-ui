@@ -13,7 +13,11 @@ import {
   HorizontalSeparator,
   Visible,
 } from '../../../../common/LayoutComponents';
-import { SheltersFormState, sheltersFormSchema } from './schema';
+import {
+  SheltersFormInputState,
+  SheltersFormOutputState,
+  sheltersFormSchema,
+} from './schema';
 import { ShelterFormFields } from './ShelterFormFields';
 import { useSheltersFormUtils } from './useSheltersForm';
 
@@ -24,9 +28,9 @@ const testIds = {
 
 type SheltersFormProps = {
   readonly className?: string;
-  readonly defaultValues: SheltersFormState;
+  readonly defaultValues: SheltersFormInputState;
   readonly formRef: RefObject<HTMLFormElement>;
-  readonly onSubmit: (state: SheltersFormState) => void;
+  readonly onSubmit: (state: SheltersFormOutputState) => void;
   readonly onShelterCountChanged: (newShelterCount: number) => void;
   readonly onCancel: () => void;
   readonly testIdPrefix: string;
@@ -55,10 +59,11 @@ const SheltersFormComponent: ForwardRefRenderFunction<
 ) => {
   const formElementRef = useRef<HTMLFormElement>(null);
 
-  const methods: UseFormReturn<SheltersFormState> = useForm<SheltersFormState>({
-    defaultValues,
-    resolver: zodResolver(sheltersFormSchema),
-  });
+  const methods: UseFormReturn<SheltersFormOutputState> =
+    useForm<SheltersFormOutputState>({
+      defaultValues,
+      resolver: zodResolver(sheltersFormSchema),
+    });
   useDirtyFormBlockNavigation(methods.formState, 'SheltersForm');
 
   const {

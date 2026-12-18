@@ -6,7 +6,7 @@ import { accordionClassNames } from '../../../common';
 import { ExpandButton } from '../../../common/Buttons';
 import { InputField } from '../../../common/Inputs';
 import { FormRow } from '../../../common/LayoutComponents';
-import { TerminalFormState } from '../../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
+import { TerminalFormInputState } from '../../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
 
 const ID = 'TerminalNameSection';
 const HeaderId = 'TerminalNameSection::Header';
@@ -30,7 +30,7 @@ export const TerminalNames: FC = () => {
 
   const {
     formState: { errors },
-  } = useFormContext<TerminalFormState>();
+  } = useFormContext<TerminalFormInputState>();
 
   // Check if there are any errors in the fields that are hidden when collapsed
   const hasHiddenErrors =
@@ -75,33 +75,33 @@ export const TerminalNames: FC = () => {
         {...accordionClassNames}
       >
         <FormRow mdColumns={3} className="sm:gap-x-4 md:gap-x-4 lg:gap-x-4">
-          <InputField<TerminalFormState>
+          <InputField<TerminalFormInputState>
             type="text"
             translationPrefix="terminalDetails.basicDetails"
             fieldPath="nameSwe"
             testId={testIds.nameSwe}
           />
 
-          <InputField<TerminalFormState>
+          <InputField<TerminalFormInputState>
             type="text"
             translationPrefix="terminalDetails.basicDetails"
             fieldPath="nameLongFin"
             testId={testIds.nameLongFin}
           />
-          <InputField<TerminalFormState>
+          <InputField<TerminalFormInputState>
             type="text"
             translationPrefix="terminalDetails.basicDetails"
             fieldPath="nameLongSwe"
             testId={testIds.nameLongSwe}
           />
 
-          <InputField<TerminalFormState>
+          <InputField<TerminalFormInputState>
             type="text"
             translationPrefix="terminalDetails.basicDetails"
             fieldPath="abbreviationFin"
             testId={testIds.abbreviationFin}
           />
-          <InputField<TerminalFormState>
+          <InputField<TerminalFormInputState>
             type="text"
             translationPrefix="terminalDetails.basicDetails"
             fieldPath="abbreviationSwe"
@@ -109,19 +109,19 @@ export const TerminalNames: FC = () => {
           />
           <div className="hidden md:block" />
 
-          <InputField<TerminalFormState>
+          <InputField<TerminalFormInputState>
             type="text"
             translationPrefix="terminalDetails.basicDetails"
             fieldPath="nameEng"
             testId={testIds.nameEng}
           />
-          <InputField<TerminalFormState>
+          <InputField<TerminalFormInputState>
             type="text"
             translationPrefix="terminalDetails.basicDetails"
             fieldPath="nameLongEng"
             testId={testIds.nameLongEng}
           />
-          <InputField<TerminalFormState>
+          <InputField<TerminalFormInputState>
             type="text"
             translationPrefix="terminalDetails.basicDetails"
             fieldPath="abbreviationEng"

@@ -14,4 +14,5 @@ export const stopVersionSchema = z
   .merge(priorityFormSchema)
   .superRefine(refineValidityPeriodSchema);
 
-export type StopVersionFormState = z.infer<typeof stopVersionSchema>;
+export type StopVersionFormInputState = z.input<typeof stopVersionSchema>;
+export type StopVersionFormOutputState = z.output<typeof stopVersionSchema>;

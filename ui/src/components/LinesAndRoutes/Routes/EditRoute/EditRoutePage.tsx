@@ -15,7 +15,7 @@ import {
 } from '../../../common/LayoutComponents';
 import { ConfirmationDialog } from '../../../common/Modals';
 import {
-  RouteFormState,
+  RouteFormOutputState,
   getRouteMeasuredLength,
   mapRouteToFormState,
   useDeleteRoute,
@@ -36,9 +36,8 @@ export const EditRoutePage: FC = () => {
   const [draftStops, setDraftStops] = useState<
     ReadonlyArray<ServicePatternScheduledStopPoint>
   >([]);
-  const [routeFormData, setRouteFormData] = useState<RouteFormState | null>(
-    null,
-  );
+  const [routeFormData, setRouteFormData] =
+    useState<RouteFormOutputState | null>(null);
 
   const {
     prepareEditRouteMetadata,
@@ -65,7 +64,7 @@ export const EditRoutePage: FC = () => {
     setHasFinishedEditing(true);
   };
 
-  const onSubmit = async (form: RouteFormState) => {
+  const onSubmit = async (form: RouteFormOutputState) => {
     try {
       const changes = await prepareEditRouteMetadata({ routeId: id, form });
       if (changes.conflicts?.length) {
@@ -81,7 +80,7 @@ export const EditRoutePage: FC = () => {
     }
   };
 
-  const onPrepareSubmit = async (form: RouteFormState) => {
+  const onPrepareSubmit = async (form: RouteFormOutputState) => {
     try {
       const draftStopsOnRoute = await findDraftStopsOnRoute({
         routeId: id,
@@ -99,7 +98,7 @@ export const EditRoutePage: FC = () => {
     }
   };
 
-  const onRemoveStopsFromRoute = async (form: RouteFormState) => {
+  const onRemoveStopsFromRoute = async (form: RouteFormOutputState) => {
     try {
       if (route) {
         const changes = await prepareDeleteStopFromRoute({

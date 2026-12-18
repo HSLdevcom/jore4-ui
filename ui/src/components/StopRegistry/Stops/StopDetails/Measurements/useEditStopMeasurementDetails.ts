@@ -13,10 +13,10 @@ import { showDangerToast } from '../../../../../utils';
 import { getVisualSignsAvailable } from '../../../Utils/getVisualSignsAvailable';
 import { getQuayIdsFromStopExcept } from '../../Queries';
 import { calculateStopAccessibilityLevel } from './calculateStopAccessibilityLevel';
-import { MeasurementsFormState } from './schema';
+import { MeasurementsFormOutputState } from './schema';
 
 type EditTiamatParams = {
-  readonly state: MeasurementsFormState;
+  readonly state: MeasurementsFormOutputState;
   readonly stop: StopWithDetails;
 };
 

@@ -16,7 +16,7 @@ import {
   ModalHeader,
   NewModalFooter,
 } from '../../../../common/Modals';
-import { StopModalStopAreaFormSchema } from '../../Common/StopForm';
+import { StopModalStopAreaFormOutputState } from '../../Common/StopForm';
 import { StopAreaSearchCombobox } from './StopAreaSearchCombobox';
 import { useCreateMirrorQuay } from './useCreateMirrorQuay';
 
@@ -50,7 +50,7 @@ export const MakeHybridStopModal: FC<MakeHybridStopModalProps> = ({
   const [selectedMode, setSelectedMode] =
     useState<StopRegistryTransportModeType | null>(null);
   const [selectedStopArea, setSelectedStopArea] =
-    useState<StopModalStopAreaFormSchema | null>(null);
+    useState<StopModalStopAreaFormOutputState | null>(null);
 
   const { createMirrorQuay, loading: saving } = useCreateMirrorQuay();
 

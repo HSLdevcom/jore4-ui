@@ -24,9 +24,9 @@ import {
 } from '../../../../common/LayoutComponents';
 import { AlternativeNamesEdit } from '../../../Components/AlternativeNames';
 import {
-  StopAreaFormState as FormState,
+  StopAreaFormInputState as FormInputState,
   MemberStopsValidityError,
-  StopAreaFormState,
+  StopAreaFormOutputState,
   stopAreaFormSchema,
   useMemberStopsValidityConflict,
   useUpsertStopArea,
@@ -49,7 +49,7 @@ const testIds = {
 
 export function mapStopAreaDataToFormState(
   area: EnrichedStopPlace,
-): Partial<FormState> {
+): Partial<FormInputState> {
   const { latitude, longitude } = mapLngLatToPoint(
     area.geometry?.coordinates ?? [],
   );
@@ -92,7 +92,7 @@ const StopAreaDetailsEditImpl: ForwardRefRenderFunction<
 
   const { upsertStopArea, defaultErrorHandler } = useUpsertStopArea();
   const { setIsLoading } = useLoader(Operation.ModifyStopArea);
-  const onSubmit = async (state: StopAreaFormState) => {
+  const onSubmit = async (state: StopAreaFormOutputState) => {
     setIsLoading(true);
     try {
       const updatedStopArea = await upsertStopArea({ stop: area, state });
@@ -122,7 +122,7 @@ const StopAreaDetailsEditImpl: ForwardRefRenderFunction<
   };
 
   const defaultValues = useMemo(() => mapStopAreaDataToFormState(area), [area]);
-  const methods = useForm<FormState>({
+  const methods = useForm<FormInputState>({
     defaultValues,
     resolver: zodResolver(stopAreaFormSchema),
     mode: 'onChange',
@@ -149,7 +149,7 @@ const StopAreaDetailsEditImpl: ForwardRefRenderFunction<
         <FormColumn>
           <FormRow lgColumns={4} mdColumns={2}>
             <Column>
-              <InputField<FormState>
+              <InputField<FormInputState>
                 type="text"
                 translationPrefix="stopAreaDetails.basicDetails"
                 fieldPath="privateCode"
@@ -158,7 +158,7 @@ const StopAreaDetailsEditImpl: ForwardRefRenderFunction<
               />
             </Column>
             <Column>
-              <InputField<FormState>
+              <InputField<FormInputState>
                 type="text"
                 translationPrefix="stopAreaDetails.basicDetails"
                 fieldPath="name"
@@ -167,7 +167,7 @@ const StopAreaDetailsEditImpl: ForwardRefRenderFunction<
               />
             </Column>
             <Column>
-              <InputField<FormState>
+              <InputField<FormInputState>
                 type="text"
                 translationPrefix="stopAreaDetails.basicDetails"
                 fieldPath="nameSwe"
@@ -178,7 +178,7 @@ const StopAreaDetailsEditImpl: ForwardRefRenderFunction<
           <AlternativeNamesEdit />
           <FormRow lgColumns={4} mdColumns={2}>
             <Column>
-              <InputField<FormState>
+              <InputField<FormInputState>
                 type="number"
                 translationPrefix="map"
                 fieldPath="latitude"
@@ -188,7 +188,7 @@ const StopAreaDetailsEditImpl: ForwardRefRenderFunction<
               />
             </Column>
             <Column>
-              <InputField<FormState>
+              <InputField<FormInputState>
                 type="number"
                 translationPrefix="map"
                 fieldPath="longitude"

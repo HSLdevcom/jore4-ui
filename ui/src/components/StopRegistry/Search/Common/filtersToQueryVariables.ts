@@ -9,7 +9,11 @@ import {
 } from '../../../../utils';
 import { ResultSelection } from '../../../common/Search/ResultSelection';
 import { buildSearchStopByLabelOrNameFilter } from '../../Utils/buildSearchStopByLabelOrNameFilter';
-import { InfoSpotSize, SearchBy, StopSearchFilters } from '../Types';
+import {
+  InfoSpotSizeOutput,
+  SearchBy,
+  StopSearchFiltersOutput,
+} from '../Types';
 
 function toTiamatDBEnumCase(str: string) {
   return str.toUpperCase();
@@ -22,7 +26,7 @@ function buildAddressLikeFilter(
 }
 
 function buildSearchStopsQueryFilter(
-  filters: StopSearchFilters,
+  filters: StopSearchFiltersOutput,
 ): StopsDatabaseQuayNewestVersionBoolExp {
   if (filters.searchBy === SearchBy.LabelOrName) {
     return buildSearchStopByLabelOrNameFilter(filters.query);
@@ -46,7 +50,7 @@ function buildElyNumberFilter(
 
 function buildSearchStopsMunicipalityFilter({
   municipalities,
-}: StopSearchFilters): StopsDatabaseQuayNewestVersionBoolExp {
+}: StopSearchFiltersOutput): StopsDatabaseQuayNewestVersionBoolExp {
   if (municipalities.includes(AllOptionEnum.All)) {
     return {};
   }
@@ -62,7 +66,7 @@ function buildSearchStopsMunicipalityFilter({
 
 function buildSearchStopsObservationDateFilter({
   observationDate,
-}: StopSearchFilters): StopsDatabaseQuayNewestVersionBoolExp {
+}: StopSearchFiltersOutput): StopsDatabaseQuayNewestVersionBoolExp {
   return {
     validity_start: { _lte: observationDate },
     _or: [
@@ -74,7 +78,7 @@ function buildSearchStopsObservationDateFilter({
 
 function buildSearchStopsPriorityFilter({
   priorities,
-}: StopSearchFilters): StopsDatabaseQuayNewestVersionBoolExp {
+}: StopSearchFiltersOutput): StopsDatabaseQuayNewestVersionBoolExp {
   const allSelected =
     knownPriorityValues.length === priorities.length &&
     knownPriorityValues.every((prio) => priorities.includes(prio));
@@ -88,7 +92,7 @@ function buildSearchStopsPriorityFilter({
 
 function buildTransportationModeFilter({
   transportationMode,
-}: StopSearchFilters): StopsDatabaseQuayNewestVersionBoolExp {
+}: StopSearchFiltersOutput): StopsDatabaseQuayNewestVersionBoolExp {
   if (transportationMode.includes(AllOptionEnum.All)) {
     return {};
   }
@@ -102,7 +106,7 @@ function buildTransportationModeFilter({
 
 function buildStopStateFilter({
   stopState,
-}: StopSearchFilters): StopsDatabaseQuayNewestVersionBoolExp {
+}: StopSearchFiltersOutput): StopsDatabaseQuayNewestVersionBoolExp {
   if (stopState.includes(AllOptionEnum.All)) {
     return {};
   }
@@ -112,7 +116,7 @@ function buildStopStateFilter({
 
 function buildShelterFilter({
   shelter,
-}: StopSearchFilters): StopsDatabaseQuayNewestVersionBoolExp {
+}: StopSearchFiltersOutput): StopsDatabaseQuayNewestVersionBoolExp {
   if (shelter.includes(AllOptionEnum.All)) {
     return {};
   }
@@ -137,7 +141,7 @@ function buildShelterFilter({
 
 function buildElectricityFilter({
   electricity,
-}: StopSearchFilters): StopsDatabaseQuayNewestVersionBoolExp {
+}: StopSearchFiltersOutput): StopsDatabaseQuayNewestVersionBoolExp {
   if (electricity.includes(AllOptionEnum.All)) {
     return {};
   }
@@ -177,14 +181,14 @@ function buildElectricityFilter({
 }
 
 function isSizeObject(
-  value: StopSearchFilters['infoSpots'][number],
-): value is InfoSpotSize {
+  value: StopSearchFiltersOutput['infoSpots'][number],
+): value is InfoSpotSizeOutput {
   return typeof value === 'object';
 }
 
 function buildInfoSpotsFilter({
   infoSpots,
-}: StopSearchFilters): StopsDatabaseQuayNewestVersionBoolExp {
+}: StopSearchFiltersOutput): StopsDatabaseQuayNewestVersionBoolExp {
   if (infoSpots.includes(AllOptionEnum.All)) {
     return {};
   }
@@ -208,7 +212,7 @@ function buildInfoSpotsFilter({
 
 function buildStopOwnerFilter({
   stopOwner,
-}: StopSearchFilters): StopsDatabaseQuayNewestVersionBoolExp {
+}: StopSearchFiltersOutput): StopsDatabaseQuayNewestVersionBoolExp {
   if (stopOwner.includes(AllOptionEnum.All)) {
     return {};
   }
@@ -218,7 +222,7 @@ function buildStopOwnerFilter({
 
 function buildStopPlacesFilter({
   stopPlaces,
-}: StopSearchFilters): StopsDatabaseQuayNewestVersionBoolExp {
+}: StopSearchFiltersOutput): StopsDatabaseQuayNewestVersionBoolExp {
   if (stopPlaces.length === 0) {
     return {};
   }
@@ -233,7 +237,7 @@ function buildStopPlacesFilter({
 
 function buildQuayIdsFilter({
   quayIds,
-}: StopSearchFilters): StopsDatabaseQuayNewestVersionBoolExp {
+}: StopSearchFiltersOutput): StopsDatabaseQuayNewestVersionBoolExp {
   if (quayIds.length === 0) {
     return {};
   }
@@ -244,7 +248,7 @@ function buildQuayIdsFilter({
 }
 
 export function buildSearchStopsGqlQueryVariables(
-  filters: StopSearchFilters,
+  filters: StopSearchFiltersOutput,
   ...extraConditions: ReadonlyArray<StopsDatabaseQuayNewestVersionBoolExp>
 ): StopsDatabaseQuayNewestVersionBoolExp {
   const queryFilter = buildSearchStopsQueryFilter(filters);
@@ -287,7 +291,7 @@ export function buildSearchStopsGqlQueryVariables(
 }
 
 export function filtersAndResultSelectionToQueryVariables(
-  filters: StopSearchFilters,
+  filters: StopSearchFiltersOutput,
   { selectionState, excluded, included }: ResultSelection,
   ...extraConditions: ReadonlyArray<StopsDatabaseQuayNewestVersionBoolExp>
 ): StopsDatabaseQuayNewestVersionBoolExp {

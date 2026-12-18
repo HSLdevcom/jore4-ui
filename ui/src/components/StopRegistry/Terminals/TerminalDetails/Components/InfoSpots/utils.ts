@@ -17,7 +17,7 @@ import {
   mapInfoSpotDataToFormState,
   mapPurposeToString,
 } from '../../../../Components/InfoSpots';
-import { SortConfig, SortField, TerminalInfoSpotFormState } from './Types';
+import { SortConfig, SortField, TerminalInfoSpotFormInputState } from './Types';
 
 export const CSS_CLASSES = {
   evenRow: 'bg-background',
@@ -234,7 +234,7 @@ export function getTerminalInfoSpotLocation(
 export function mapTerminalInfoSpotDataToFormState(
   infoSpot: StopPlaceInfoSpots,
   terminal: EnrichedParentStopPlace,
-): TerminalInfoSpotFormState {
+): TerminalInfoSpotFormInputState {
   const location = getTerminalInfoSpotLocation(infoSpot, terminal);
 
   return {

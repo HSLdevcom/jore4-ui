@@ -21,7 +21,7 @@ import { Modal, ModalBody, ModalHeader } from '../../../common/Modals';
 import { useEditViaInfo } from './useEditViaInfo';
 import { useRemoveViaInfo } from './useRemoveViaInfo';
 import {
-  FormState,
+  FormOutputState,
   ViaForm,
   mapStopJourneyPatternToFormState,
 } from './ViaForm';
@@ -81,7 +81,7 @@ export const ViaModal: FC<ViaModalProps> = ({ className }) => {
     );
 
   const onSubmit = async (
-    form: FormState,
+    form: FormOutputState,
     stopJourneyPattern: JourneyPatternScheduledStopPointInJourneyPattern,
   ) => {
     try {

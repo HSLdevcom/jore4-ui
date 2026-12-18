@@ -60,11 +60,14 @@ export const stopSearchFiltersSchema = z.object({
   quayIds: z.array(z.string()),
 });
 
-export type InfoSpotSize = z.infer<typeof infoSpotSize>;
-export type PgIdType = z.infer<typeof pgIdType>;
-export type StopSearchFilters = z.infer<typeof stopSearchFiltersSchema>;
+export type InfoSpotSizeInput = z.input<typeof infoSpotSize>;
+export type InfoSpotSizeOutput = z.output<typeof infoSpotSize>;
+export type PgIdTypeInput = z.input<typeof pgIdType>;
+export type PgIdTypeOutput = z.output<typeof pgIdType>;
+export type StopSearchFiltersInput = z.input<typeof stopSearchFiltersSchema>;
+export type StopSearchFiltersOutput = z.output<typeof stopSearchFiltersSchema>;
 
-export const defaultFilters: StopSearchFilters = {
+export const defaultFilters: StopSearchFiltersOutput = {
   query: '',
   searchBy: SearchBy.LabelOrName,
   searchFor: SearchFor.Stops,
@@ -84,11 +87,11 @@ export const defaultFilters: StopSearchFilters = {
   quayIds: [],
 };
 
-export function pickMeaningfulFilters(filters: StopSearchFilters) {
+export function pickMeaningfulFilters(filters: StopSearchFiltersOutput) {
   return omit(filters, ['searchBy', 'searchFor']);
 }
 
 export const emptyMeaningfulFilters = pickMeaningfulFilters(defaultFilters);
-export function hasMeaningfulFilters(filters: StopSearchFilters) {
+export function hasMeaningfulFilters(filters: StopSearchFiltersOutput) {
   return !areEqual(emptyMeaningfulFilters, pickMeaningfulFilters(filters));
 }

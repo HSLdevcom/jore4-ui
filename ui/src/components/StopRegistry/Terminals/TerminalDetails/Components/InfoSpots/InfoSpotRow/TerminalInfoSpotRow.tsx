@@ -10,7 +10,10 @@ import { useInfoContainerControls } from '../../../../../../common/InfoContainer
 import { TerminalInfoSpotsForm } from '../Edit/TerminalInfoSpotsForm';
 import { useEditTerminalInfoSpots } from '../Queries';
 import { TerminalInfoSpotsViewCard } from '../TerminalInfoSpotsViewCard';
-import { TerminalInfoSpotFormState, TerminalInfoSpotRowProps } from '../Types';
+import {
+  TerminalInfoSpotFormOutputState,
+  TerminalInfoSpotRowProps,
+} from '../Types';
 import { mapTerminalInfoSpotDataToFormState } from '../utils';
 import { TerminalInfoSpotRowHeader } from './TerminalInfoSpotRowHeader';
 
@@ -51,7 +54,7 @@ export const TerminalInfoSpotRow: FC<TerminalInfoSpotRowProps> = ({
   const { terminalInfoSpotsFormDefaultValues } =
     useExistingInfoSpotFormDefaultValues(infoSpot, terminal);
 
-  const onSubmit = async (state: TerminalInfoSpotFormState) => {
+  const onSubmit = async (state: TerminalInfoSpotFormOutputState) => {
     try {
       await saveTerminalInfoSpots({ state });
 

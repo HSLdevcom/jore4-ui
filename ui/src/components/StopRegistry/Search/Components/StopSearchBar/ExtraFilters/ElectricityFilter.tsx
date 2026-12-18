@@ -6,7 +6,7 @@ import { mapStopRegistryShelterElectricityEnumToUiName } from '../../../../../..
 import { InputLabel, ValidationErrorList } from '../../../../../common/Inputs';
 import { Column } from '../../../../../common/LayoutComponents';
 import { EnumFilter } from '../../../../../common/Search/SearchBar';
-import { StopSearchFilters } from '../../../Types';
+import { StopSearchFiltersInput } from '../../../Types';
 import { stopSearchBarTestIds } from '../stopSearchBarTestIds';
 import { DisableableFilterProps } from '../Types/DisableableFilterProps';
 
@@ -34,14 +34,14 @@ export const ElectricityFilter: FC<DisableableFilterProps> = ({
 }) => {
   const {
     field: { onChange, onBlur, value },
-  } = useController<StopSearchFilters, 'electricity'>({
+  } = useController<StopSearchFiltersInput, 'electricity'>({
     name: 'electricity',
     disabled,
   });
 
   return (
     <Column className={className}>
-      <InputLabel<StopSearchFilters>
+      <InputLabel<StopSearchFiltersInput>
         fieldPath="electricity"
         translationPrefix="stopRegistrySearch.fieldLabels"
       />

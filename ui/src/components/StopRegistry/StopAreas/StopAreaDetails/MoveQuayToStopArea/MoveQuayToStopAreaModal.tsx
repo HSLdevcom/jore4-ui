@@ -7,7 +7,7 @@ import { DateInput } from '../../../../common/Inputs';
 import { Row } from '../../../../common/LayoutComponents';
 import { Modal, ModalBody, NewModalFooter } from '../../../../common/Modals';
 import { SelectStopDropdown } from '../../../Components/SelectMemberStops';
-import { SelectedStop } from '../../../Components/SelectMemberStops/common';
+import { SelectedStopOutput } from '../../../Components/SelectMemberStops/common';
 import { useGetStopVersions } from '../../../Stops/Versions/Queries/useGetStopVersions';
 import { StopVersion } from '../../../Stops/Versions/Types';
 import { useGetStopAreaVersions } from '../../Versions/Queries/useGetStopAreaVersions';
@@ -34,7 +34,7 @@ type MoveQuayToStopAreaModalProps = {
 };
 
 type ModalState = {
-  readonly selectedStop: SelectedStop | null;
+  readonly selectedStop: SelectedStopOutput | null;
   readonly selectedDate: Temporal.PlainDate;
   readonly showVersions: boolean;
 };
@@ -165,8 +165,8 @@ export const MoveQuayToStopAreaModal: FC<MoveQuayToStopAreaModalProps> = ({
 
   const handleStopSelection = useCallback(
     (
-      newValue: SelectedStop | null,
-      formOnChange?: (value: SelectedStop | null) => void,
+      newValue: SelectedStopOutput | null,
+      formOnChange?: (value: SelectedStopOutput | null) => void,
     ) => {
       updateState({
         selectedStop: newValue,

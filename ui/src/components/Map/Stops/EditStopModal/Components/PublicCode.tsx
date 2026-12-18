@@ -3,7 +3,7 @@ import { useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { InputField } from '../../../../common/Inputs';
 import {
-  StopFormState,
+  StopFormInputState,
   useGetPublicCodeCandidates,
 } from '../../../../StopRegistry/Stops/Common/StopForm';
 
@@ -22,7 +22,7 @@ export const PublicCode: FC<PublicCodeProps> = ({ className, disabled }) => {
   const { t } = useTranslation();
   const datalistId = useId();
 
-  const { watch, setValue } = useFormContext<StopFormState>();
+  const { watch, setValue } = useFormContext<StopFormInputState>();
 
   const [query = '', latitude, longitude] = watch([
     'publicCode.value',
@@ -45,7 +45,7 @@ export const PublicCode: FC<PublicCodeProps> = ({ className, disabled }) => {
 
   return (
     <>
-      <InputField<StopFormState>
+      <InputField<StopFormInputState>
         autoComplete="off"
         className={className}
         list={datalistId}

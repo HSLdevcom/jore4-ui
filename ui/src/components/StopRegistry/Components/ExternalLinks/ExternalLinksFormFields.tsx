@@ -4,7 +4,7 @@ import { useFormContext } from 'react-hook-form';
 import { SimpleButton } from '../../../common/Buttons';
 import { InputField } from '../../../common/Inputs';
 import { Column, Row } from '../../../common/LayoutComponents';
-import { ExternalLinksFormState } from './schema';
+import { ExternalLinksFormInputState } from './schema';
 
 const testIds = {
   name: 'ExternalLinksFormFields::name',
@@ -23,12 +23,12 @@ export const ExternalLinksFormFields: FC<ExternalLinksFormFieldsProps> = ({
   onRemove,
   toBeDeleted,
 }) => {
-  const { register } = useFormContext<ExternalLinksFormState>();
+  const { register } = useFormContext<ExternalLinksFormInputState>();
 
   return (
     <Column className="w-full gap-4">
       <Row className="flex w-full items-end gap-4">
-        <InputField<ExternalLinksFormState>
+        <InputField<ExternalLinksFormInputState>
           type="string"
           translationPrefix="stopDetails"
           fieldPath={`externalLinks.${index}.name`}
@@ -58,7 +58,7 @@ export const ExternalLinksFormFields: FC<ExternalLinksFormFieldsProps> = ({
         </SimpleButton>
       </Row>
       <Row className="flex w-full items-end">
-        <InputField<ExternalLinksFormState>
+        <InputField<ExternalLinksFormInputState>
           type="url"
           translationPrefix="stopDetails"
           fieldPath={`externalLinks.${index}.location`}

@@ -22,6 +22,9 @@ export const locationDetailsFormSchema = z
   })
   .merge(reasonForChangeFormSchema);
 
-export type LocationDetailsFormState = z.infer<
+export type LocationDetailsFormInputState = z.input<
+  typeof locationDetailsFormSchema
+>;
+export type LocationDetailsFormOutputState = z.output<
   typeof locationDetailsFormSchema
 >;

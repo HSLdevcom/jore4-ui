@@ -13,7 +13,8 @@ import { useDirtyFormBlockNavigation } from '../../../../common/Forms/Navigation
 import { MaintainerFormFields } from './MaintainerFormFields';
 import { OrganisationDetailsModal } from './OrganisationDetailsModal';
 import {
-  MaintenanceDetailsFormState,
+  MaintenanceDetailsFormInputState,
+  MaintenanceDetailsFormOutputState,
   maintenanceDetailsFormSchema,
 } from './schema';
 import { StopOwnerFormField } from './StopOwnerFormField';
@@ -39,10 +40,10 @@ const testIds = {
 
 type MaintenanceDetailsFormComponentProps = {
   readonly className?: string;
-  readonly defaultValues: Partial<MaintenanceDetailsFormState>;
+  readonly defaultValues: Partial<MaintenanceDetailsFormInputState>;
   readonly onCancel: () => void;
   readonly onOrganizationUpdated: (netexId: string) => void;
-  readonly onSubmit: (state: MaintenanceDetailsFormState) => void;
+  readonly onSubmit: (state: MaintenanceDetailsFormOutputState) => void;
   readonly testIdPrefix: string;
 };
 
@@ -64,7 +65,7 @@ const MaintenanceDetailsFormComponent: ForwardRefRenderFunction<
   const organisations = (organisationsResult.data?.stop_registry
     ?.organisation ?? []) as ReadonlyArray<StopPlaceOrganisationFieldsFragment>;
 
-  const methods = useForm<MaintenanceDetailsFormState>({
+  const methods = useForm<MaintenanceDetailsFormInputState>({
     defaultValues,
     resolver: zodResolver(maintenanceDetailsFormSchema),
   });

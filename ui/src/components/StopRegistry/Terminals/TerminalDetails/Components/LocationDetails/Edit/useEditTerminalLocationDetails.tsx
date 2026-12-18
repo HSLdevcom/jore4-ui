@@ -3,17 +3,17 @@ import { useCallback } from 'react';
 import { StopRegistryParentStopPlaceInput } from '../../../../../../../generated/graphql';
 import { EnrichedParentStopPlace } from '../../../../../../../types';
 import { KnownValueKey, patchKeyValues } from '../../../../../../../utils';
-import { SelectedStop } from '../../../../../Components/SelectMemberStops/common';
+import { SelectedStopOutput } from '../../../../../Components/SelectMemberStops/common';
 import {
   useEditMembersOfTerminal,
   useUpdateTerminal,
 } from '../../../../Common';
-import { TerminalLocationDetailsFormState } from './schema';
+import { TerminalLocationDetailsFormOutputState } from './schema';
 
 type UpsertTerminalInputs = {
   readonly terminal: EnrichedParentStopPlace;
-  readonly state: TerminalLocationDetailsFormState;
-  readonly selectedStops?: ReadonlyArray<SelectedStop>;
+  readonly state: TerminalLocationDetailsFormOutputState;
+  readonly selectedStops?: ReadonlyArray<SelectedStopOutput>;
 };
 
 function mapFormStateToInput({

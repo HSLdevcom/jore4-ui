@@ -19,12 +19,13 @@ export const schema = z.object({
   timingPlaceId: z.string().uuid().nullable(),
 });
 
-export type FormState = z.infer<typeof schema>;
+export type FormInputState = z.input<typeof schema>;
+export type FormOutputState = z.output<typeof schema>;
 
 type TimingSettingsFormProps = {
-  readonly defaultValues?: Partial<FormState>;
+  readonly defaultValues?: Partial<FormInputState>;
   readonly className?: string;
-  readonly onSubmit: (state: FormState) => void;
+  readonly onSubmit: (state: FormOutputState) => void;
   readonly onCancel: () => void;
 };
 
@@ -58,7 +59,7 @@ export const TimingSettingsForm: FC<TimingSettingsFormProps> = ({
   const formRef = useRef<ExplicitAny>(null);
   const dispatch = useAppDispatch();
 
-  const methods = useForm<FormState>({
+  const methods = useForm<FormInputState>({
     defaultValues,
     resolver: zodResolver(schema),
   });
@@ -121,7 +122,7 @@ export const TimingSettingsForm: FC<TimingSettingsFormProps> = ({
             htmlFor="isUsedAsTimingPoint"
             className="mt-6 inline-flex font-normal"
           >
-            <InputElement<FormState>
+            <InputElement<FormInputState>
               type="checkbox"
               id="isUsedAsTimingPoint"
               fieldPath="isUsedAsTimingPoint"
@@ -137,7 +138,7 @@ export const TimingSettingsForm: FC<TimingSettingsFormProps> = ({
             htmlFor="isRegulatedTimingPoint"
             className="mt-3.5 inline-flex font-normal"
           >
-            <InputElement<FormState>
+            <InputElement<FormInputState>
               type="checkbox"
               id="isRegulatedTimingPoint"
               fieldPath="isRegulatedTimingPoint"
@@ -153,7 +154,7 @@ export const TimingSettingsForm: FC<TimingSettingsFormProps> = ({
             htmlFor="isLoadingTimeAllowed"
             className="mt-3.5 inline-flex font-normal"
           >
-            <InputElement<FormState>
+            <InputElement<FormInputState>
               type="checkbox"
               id="isLoadingTimeAllowed"
               fieldPath="isLoadingTimeAllowed"

@@ -2,14 +2,14 @@ import { ComboboxOption } from '@headlessui/react';
 import { FC } from 'react';
 import { MdOutlineClear } from 'react-icons/md';
 import { twMerge } from 'tailwind-merge';
-import { SelectedStop } from './schema';
+import { SelectedStopOutput } from './schema';
 
 const testIds = {
   option: 'SelectedMemberStops::option',
 };
 
 type SelectedMemberStopsProps = {
-  readonly selected: ReadonlyArray<SelectedStop>;
+  readonly selected: ReadonlyArray<SelectedStopOutput>;
   readonly hoveredStopPlaceId?: string;
   readonly onHover?: (stopPlaceId: string | undefined) => void;
 };

@@ -9,10 +9,10 @@ import {
   patchKeyValues,
   showDangerToastWithError,
 } from '../../../../../utils';
-import { MirroredQuayFormState } from './MirroredQuayForm/schema';
+import { MirroredQuayFormOutputState } from './MirroredQuayForm/schema';
 
 type SaveMirroredQuayParams = {
-  readonly state: MirroredQuayFormState;
+  readonly state: MirroredQuayFormOutputState;
   readonly quay: EnrichedQuay;
   readonly stopPlace: EnrichedStopPlace;
 };

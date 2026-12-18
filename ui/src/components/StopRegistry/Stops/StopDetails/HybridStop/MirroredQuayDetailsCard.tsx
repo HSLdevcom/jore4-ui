@@ -22,7 +22,10 @@ import {
 } from '../Common/stopInfoContainerColors';
 import { useStopStateChangeConfirmation } from '../Common/useStopStateChangeConfirmation';
 import { MirroredQuayBasicDetailsForm } from './MirroredQuayForm/MirroredQuayBasicDetailsForm';
-import { MirroredQuayFormState } from './MirroredQuayForm/schema';
+import {
+  MirroredQuayFormInputState,
+  MirroredQuayFormOutputState,
+} from './MirroredQuayForm/schema';
 import { useEditMirroredQuayDetails } from './useEditMirroredQuayDetails';
 import { useRemoveMirrorRelation } from './useRemoveMirrorRelation';
 
@@ -88,7 +91,7 @@ export const MirroredQuayDetailsCard: FC<MirroredQuayDetailsCardProps> = ({
   });
 
   const { onSubmit, confirmationDialogProps } =
-    useStopStateChangeConfirmation<MirroredQuayFormState>({
+    useStopStateChangeConfirmation<MirroredQuayFormOutputState>({
       currentStopState: details.quay.stopState ?? StopPlaceState.InOperation,
       quayNetexId: details.quay.id ?? '',
       doSave: (state) =>
@@ -112,7 +115,7 @@ export const MirroredQuayDetailsCard: FC<MirroredQuayDetailsCardProps> = ({
 
   const pseudoStop = useMemo(() => toStopWithDetails(details), [details]);
 
-  const defaultValues: Partial<MirroredQuayFormState> = {
+  const defaultValues: Partial<MirroredQuayFormInputState> = {
     stopState: stopState ?? undefined,
     trunkLineStop: details.quay.stopType.trunkLineStop,
     speedTramStop: details.quay.stopType.speedTramStop,

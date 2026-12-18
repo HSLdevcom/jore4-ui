@@ -23,8 +23,9 @@ import {
   parseSubstituteDayOfWeek,
 } from '../utils';
 import {
-  CommonDayType,
-  FormState,
+  CommonDayTypeOutput,
+  FormInputState,
+  FormOutputState,
   UpdateField,
   schema,
 } from './CommonSubstitutePeriodForm.types';
@@ -57,7 +58,7 @@ function generatePresetDatesForDateRange(
 
 export function mapCommonSubstituteOperatingPeriodsToCommonDays(
   commonSubstituteOperatingPeriods: ReadonlyArray<SubstituteOperatingPeriodSettingsInfoFragment>,
-): CommonDayType[] {
+): CommonDayTypeOutput[] {
   return commonSubstituteOperatingPeriods.map((period) => ({
     periodId: period.substitute_operating_period_id,
     periodName: period.period_name,
@@ -75,10 +76,10 @@ export function mapCommonSubstituteOperatingPeriodsToCommonDays(
 }
 
 function combineCommonDaysWithPresetDates(
-  commonDays: ReadonlyArray<CommonDayType>,
+  commonDays: ReadonlyArray<CommonDayTypeOutput>,
   presetDays: ReadonlyArray<GeneratedDate>,
-): ReadonlyArray<CommonDayType> {
-  const displayedPresetDays: Array<CommonDayType> = presetDays
+): ReadonlyArray<CommonDayTypeOutput> {
+  const displayedPresetDays: Array<CommonDayTypeOutput> = presetDays
     .filter(
       (presetDay) =>
         !commonDays.some(
@@ -102,8 +103,8 @@ function combineCommonDaysWithPresetDates(
 
 type CommonSubstitutePeriodFormProps = {
   readonly className?: string;
-  readonly commonDays?: ReadonlyArray<CommonDayType>;
-  readonly onSubmit: (state: FormState) => void;
+  readonly commonDays?: ReadonlyArray<CommonDayTypeOutput>;
+  readonly onSubmit: (state: FormOutputState) => void;
   readonly dateRange: DateRange;
 };
 
@@ -135,7 +136,7 @@ export const CommonSubstitutePeriodForm: FC<
     return orderBy(displayedCommonDays, (day) => day.supersededDate, ['asc']);
   }, [generatedPresetDates, commonDays]);
 
-  const methods = useForm<FormState>({
+  const methods = useForm<FormInputState>({
     values: { commonDays: orderedDisplayedCommonDays },
     resolver: zodResolver(schema),
   });

@@ -19,7 +19,10 @@ import { stopInfoContainerColors } from '../Common/stopInfoContainerColors';
 import { AccessibilityLevelInfo } from './AccessibilityLevelInfo';
 import { MeasurementsForm } from './MeasurementsForm';
 import { MeasurementsViewCard } from './MeasurementsViewCard';
-import { MeasurementsFormState } from './schema';
+import {
+  MeasurementsFormInputState,
+  MeasurementsFormOutputState,
+} from './schema';
 import { useEditStopMeasurementDetails } from './useEditStopMeasurementDetails';
 
 const testIds = {
@@ -33,7 +36,7 @@ type MeasurementsSectionProps = {
 
 function mapMeasurementsDataToFormState(
   stop: StopWithDetails,
-): Partial<MeasurementsFormState> {
+): Partial<MeasurementsFormInputState> {
   const accessibilityProps =
     extractRelevantAccessibilityAssessment(stop)?.hslAccessibilityProperties ??
     {};
@@ -94,7 +97,7 @@ export const MeasurementsSection: FC<MeasurementsSectionProps> = ({ stop }) => {
     onSave: () => submitFormByRef(formRef),
   });
 
-  const onSubmit = async (state: MeasurementsFormState) => {
+  const onSubmit = async (state: MeasurementsFormOutputState) => {
     try {
       await saveStopPlaceMeasurementDetails({ state, stop });
 

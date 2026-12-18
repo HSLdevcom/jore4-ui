@@ -15,12 +15,16 @@ import {
 } from '../Common/stopInfoContainerColors';
 import { useStopStateChangeConfirmation } from '../Common/useStopStateChangeConfirmation';
 import { BasicDetailsViewCard } from './BasicDetailsViewCard';
-import { StopBasicDetailsForm, StopBasicDetailsFormState } from './Edit';
+import {
+  StopBasicDetailsForm,
+  StopBasicDetailsFormInputState,
+  StopBasicDetailsFormOutputState,
+} from './Edit';
 import { StopStateChangeConfirmationDialog } from './StopStateChangeConfirmationDialog';
 import { useEditStopBasicDetails } from './useEditStopBasicDetails';
 
 function mapStopBasicDetailsDataToFormState(stop: StopWithDetails) {
-  const formState: Partial<StopBasicDetailsFormState> = {
+  const formState: Partial<StopBasicDetailsFormInputState> = {
     label: stop.label ?? '',
     privateCode: stop.quay?.privateCode ?? undefined,
     nameFin: stop.stop_place?.name,
@@ -65,7 +69,7 @@ export const BasicDetailsSection: FC<BasicDetailsSectionProps> = ({
   });
 
   const { onSubmit, confirmationDialogProps } =
-    useStopStateChangeConfirmation<StopBasicDetailsFormState>({
+    useStopStateChangeConfirmation<StopBasicDetailsFormOutputState>({
       currentStopState: stop.quay?.stopState ?? StopPlaceState.InOperation,
       quayNetexId: stop.quay?.id ?? '',
       scheduledStopPointId: stop.scheduled_stop_point_id,

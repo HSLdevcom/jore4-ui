@@ -6,7 +6,7 @@ import { JoreStopRegistryTransportModeType } from '../../../../types/stop-regist
 import { mapStopRegistryTransportModeTypeToUiName } from '../../../../utils/i18n';
 import { EnumDropdown } from '../../../common/Dropdowns';
 import { InputField } from '../../../common/Inputs';
-import { StopAreaFormState } from '../../../StopRegistry/StopAreas/Common';
+import { StopAreaFormInputState } from '../../../StopRegistry/StopAreas/Common';
 
 const testId = 'StopAreaFormComponent::transportMode';
 
@@ -23,7 +23,7 @@ export const TransportationModeField = ({
   enableAutoSelect = true,
 }: TransportationModeFieldProps) => {
   const { t } = useTranslation();
-  const { watch, setValue } = useFormContext<StopAreaFormState>();
+  const { watch, setValue } = useFormContext<StopAreaFormInputState>();
   const isEditing = !!watch('id');
   const currentValue = watch('transportMode');
 
@@ -86,7 +86,7 @@ export const TransportationModeField = ({
   }, [isEditing, loadingTransportModes, availableTransportModes, t]);
 
   return (
-    <InputField<StopAreaFormState>
+    <InputField<StopAreaFormInputState>
       translationPrefix="stopArea"
       fieldPath="transportMode"
       testId={testId}

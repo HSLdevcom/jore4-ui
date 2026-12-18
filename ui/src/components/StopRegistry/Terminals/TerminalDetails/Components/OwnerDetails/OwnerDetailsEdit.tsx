@@ -11,7 +11,8 @@ import { InputField } from '../../../../../common/Inputs';
 import { Column, FormRow } from '../../../../../common/LayoutComponents';
 import { OwnerOrganizationFields } from './OwnerOrganisationFields';
 import {
-  TerminalOwnerFormState,
+  TerminalOwnerFormInputState,
+  TerminalOwnerFormOutputState,
   terminalOwnerSchema,
 } from './terminalOwnerSchema';
 import { useUpdateTerminalOwner } from './useUpdateTerminalOwner';
@@ -24,7 +25,7 @@ const testIds = {
 
 function mapTerminalOwnerToFormState({
   owner,
-}: EnrichedParentStopPlace): TerminalOwnerFormState {
+}: EnrichedParentStopPlace): TerminalOwnerFormInputState {
   return {
     ownerRef: owner?.organizationRef,
     contractId: owner?.contractId,
@@ -48,7 +49,7 @@ const OwnerDetailsEditImpl: ForwardRefRenderFunction<
 
   const { updateOwner, defaultErrorHandler } = useUpdateTerminalOwner();
   const { setIsLoading } = useLoader(Operation.ModifyTerminal);
-  const onSubmit = async (state: TerminalOwnerFormState) => {
+  const onSubmit = async (state: TerminalOwnerFormOutputState) => {
     setIsLoading(true);
     try {
       await updateOwner({ terminal, state });
@@ -65,7 +66,7 @@ const OwnerDetailsEditImpl: ForwardRefRenderFunction<
     () => mapTerminalOwnerToFormState(terminal),
     [terminal],
   );
-  const methods = useForm<TerminalOwnerFormState>({
+  const methods = useForm<TerminalOwnerFormInputState>({
     defaultValues,
     resolver: zodResolver(terminalOwnerSchema),
   });
@@ -85,7 +86,7 @@ const OwnerDetailsEditImpl: ForwardRefRenderFunction<
           <OwnerOrganizationFields testId={testIds.ownerRef} />
 
           <Column>
-            <InputField<TerminalOwnerFormState>
+            <InputField<TerminalOwnerFormInputState>
               type="text"
               translationPrefix="terminalDetails.owner"
               fieldPath="contractId"
@@ -95,7 +96,7 @@ const OwnerDetailsEditImpl: ForwardRefRenderFunction<
           </Column>
 
           <Column className="col-span-2">
-            <InputField<TerminalOwnerFormState>
+            <InputField<TerminalOwnerFormInputState>
               type="textarea"
               translationPrefix="terminalDetails.owner"
               fieldPath="note"

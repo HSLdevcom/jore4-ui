@@ -4,14 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { MdOutlineAddCircle } from 'react-icons/md';
 import { mapToShortDate } from '../../../../../utils/time';
 import { comboboxStyles } from '../../../../common/Dropdowns';
-import { SelectedStop } from './schema';
+import { SelectedStopOutput } from './schema';
 
 const testIds = {
   option: 'MemberStopOptions::option',
 };
 
 type MemberStopOptionsProps = {
-  readonly options: ReadonlyArray<SelectedStop>;
+  readonly options: ReadonlyArray<SelectedStopOutput>;
   readonly allowDisable?: boolean;
 };
 

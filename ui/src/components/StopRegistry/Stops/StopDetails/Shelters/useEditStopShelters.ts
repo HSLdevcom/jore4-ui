@@ -10,10 +10,10 @@ import {
 import { StopWithDetails } from '../../../../../types';
 import { showDangerToast } from '../../../../../utils';
 import { getQuayIdsFromStopExcept } from '../../Queries';
-import { ShelterState, SheltersFormState } from './schema';
+import { ShelterOutputState, SheltersFormOutputState } from './schema';
 
 type EditTiamatParams = {
-  readonly state: SheltersFormState;
+  readonly state: SheltersFormOutputState;
   readonly stop: StopWithDetails;
 };
 
@@ -22,7 +22,7 @@ const enclosedShelterTypes = [
   StopRegistryShelterType.Steel,
 ];
 
-function mapShelterFormToInput(shelter: ShelterState) {
+function mapShelterFormToInput(shelter: ShelterOutputState) {
   const enclosed = !!(
     shelter.shelterType && shelter.shelterType in enclosedShelterTypes
   );
@@ -120,7 +120,7 @@ export function useEditStopShelters() {
     state,
     stop,
   }: {
-    state: SheltersFormState;
+    state: SheltersFormOutputState;
     stop: StopWithDetails;
   }) => {
     await updateTiamatStopPlace({

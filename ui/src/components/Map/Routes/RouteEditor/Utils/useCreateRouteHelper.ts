@@ -17,7 +17,10 @@ import {
 import { knownPriorityValues } from '../../../../../types/enums';
 import { showSuccessToast, showWarningToast } from '../../../../../utils';
 import { isDateInRange } from '../../../../../utils/time';
-import { RouteFormState, hasBlockers } from '../../../../LinesAndRoutes/Common';
+import {
+  RouteFormOutputState,
+  hasBlockers,
+} from '../../../../LinesAndRoutes/Common';
 import { useEnsureTemporalFilterActive } from '../../../Stops/utils/useEnsureTemporalFilterActive';
 import { useMapUrlStateContext } from '../../../Utils/mapUrlState';
 import { SNAPPING_LINE_LAYER_ID, removeRoute } from '../../Utils';
@@ -133,7 +136,7 @@ export function useCreateRouteHelper() {
       const changes = await prepareCreate({
         // At the point of saving a route, the form has been validated
         // and it contains all required values
-        form: routeDetails as RouteFormState,
+        form: routeDetails as RouteFormOutputState,
         stopsEligibleForJourneyPattern,
         includedStopLabels,
         journeyPatternStops: journeyPattern.stops,

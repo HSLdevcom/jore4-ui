@@ -12,7 +12,8 @@ import { InputField } from '../../../common/Inputs';
 import { FormColumn, FormRow } from '../../../common/LayoutComponents';
 import {
   MemberStopsValidityError,
-  StopAreaFormState,
+  StopAreaFormInputState,
+  StopAreaFormOutputState,
   stopAreaFormSchema,
   useMemberStopsValidityConflict,
 } from '../../../StopRegistry/StopAreas/Common';
@@ -31,7 +32,7 @@ const testIds = {
 
 export function mapStopAreaDataToFormState(
   stopArea: EnrichedStopPlace,
-): StopAreaFormState {
+): StopAreaFormInputState {
   const { latitude, longitude } = mapLngLatToPoint(
     stopArea?.geometry?.coordinates ?? [],
   );
@@ -60,10 +61,10 @@ export function mapStopAreaDataToFormState(
 type StopAreaFormProps = {
   readonly className?: string;
   readonly defaultValues:
-    StopAreaFormState | (() => Promise<StopAreaFormState>);
+    StopAreaFormInputState | (() => Promise<StopAreaFormInputState>);
   readonly editedArea?: EnrichedStopPlace;
   readonly onCancel: () => void;
-  readonly onSubmit: (changes: StopAreaFormState) => void;
+  readonly onSubmit: (changes: StopAreaFormOutputState) => void;
   readonly testIdPrefix: string;
   readonly availableTransportModes: ReadonlyArray<JoreStopRegistryTransportModeType> | null;
   readonly loadingTransportModes?: boolean;
@@ -87,7 +88,7 @@ const StopAreaFormComponent: ForwardRefRenderFunction<
   },
   ref,
 ) => {
-  const methods = useForm<StopAreaFormState>({
+  const methods = useForm<StopAreaFormInputState>({
     defaultValues,
     resolver: zodResolver(stopAreaFormSchema),
     mode: 'onChange',
@@ -122,7 +123,7 @@ const StopAreaFormComponent: ForwardRefRenderFunction<
         <div className="space-y-6 overflow-auto">
           <FormColumn className="bg-background p-4">
             <div className="flex gap-4">
-              <InputField<StopAreaFormState>
+              <InputField<StopAreaFormInputState>
                 type="text"
                 translationPrefix="stopArea"
                 fieldPath="privateCode"
@@ -131,7 +132,7 @@ const StopAreaFormComponent: ForwardRefRenderFunction<
                 disabled
                 required
               />
-              <InputField<StopAreaFormState>
+              <InputField<StopAreaFormInputState>
                 type="text"
                 translationPrefix="stopArea"
                 fieldPath="name"
@@ -157,7 +158,7 @@ const StopAreaFormComponent: ForwardRefRenderFunction<
               mdColumns={2}
               className="px-4 sm:gap-x-4 md:gap-x-4 lg:gap-x-4"
             >
-              <InputField<StopAreaFormState>
+              <InputField<StopAreaFormInputState>
                 type="number"
                 translationPrefix="map"
                 fieldPath="latitude"
@@ -165,7 +166,7 @@ const StopAreaFormComponent: ForwardRefRenderFunction<
                 step="any"
                 required
               />
-              <InputField<StopAreaFormState>
+              <InputField<StopAreaFormInputState>
                 type="number"
                 translationPrefix="map"
                 fieldPath="longitude"

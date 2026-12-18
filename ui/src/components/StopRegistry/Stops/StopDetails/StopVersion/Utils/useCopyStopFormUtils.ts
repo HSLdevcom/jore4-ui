@@ -16,7 +16,8 @@ import {
 } from '../Errors';
 import {
   CreateStopVersionResult,
-  StopVersionFormState,
+  StopVersionFormInputState,
+  StopVersionFormOutputState,
   stopVersionSchema,
 } from '../Types';
 import { mapCreateCopyFormStateToInputs } from './mapFormStateToCopyStopInputs';
@@ -24,7 +25,7 @@ import { useCopyStop } from './useCopyStop';
 
 function useDefaultValues(
   originalStop: StopWithDetails,
-): Omit<StopVersionFormState, 'priority'> {
+): Omit<StopVersionFormInputState, 'priority'> {
   return useMemo(() => {
     const validityStart = originalStop.validity_end?.add({ days: 1 });
 
@@ -123,7 +124,7 @@ export function useCopyStopFormUtils(
 
   const defaultValues = useDefaultValues(originalStop);
 
-  const methods = useForm<StopVersionFormState>({
+  const methods = useForm<StopVersionFormInputState>({
     defaultValues,
     resolver: zodResolver(stopVersionSchema),
     mode: 'all',
@@ -141,7 +142,7 @@ export function useCopyStopFormUtils(
     onCopyCreated(result);
   };
 
-  const onFormSubmit = async (state: StopVersionFormState) => {
+  const onFormSubmit = async (state: StopVersionFormOutputState) => {
     setIsLoading(true);
 
     try {

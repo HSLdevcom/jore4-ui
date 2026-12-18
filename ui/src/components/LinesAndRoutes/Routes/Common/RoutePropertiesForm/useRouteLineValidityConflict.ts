@@ -2,10 +2,13 @@ import { useMemo } from 'react';
 import { LineForComboboxFragment } from '../../../../../generated/graphql';
 import { parseDate } from '../../../../../utils/time';
 import { mapDateInputToValidityEnd } from '../../../../common/Forms';
-import { RouteFormState, getRouteLineValidityViolation } from '../../../Common';
+import {
+  RouteFormOutputState,
+  getRouteLineValidityViolation,
+} from '../../../Common';
 
 type RouteLineValidityConflictParams = Partial<
-  Pick<RouteFormState, 'validityStart' | 'validityEnd' | 'indefinite'>
+  Pick<RouteFormOutputState, 'validityStart' | 'validityEnd' | 'indefinite'>
 > & {
   // Validity of the selected line, lifted from the line dropdown so no extra
   // query is needed just to run this check.

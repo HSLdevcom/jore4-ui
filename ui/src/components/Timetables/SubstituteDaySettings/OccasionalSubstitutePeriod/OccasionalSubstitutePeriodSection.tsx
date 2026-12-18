@@ -17,19 +17,19 @@ import {
 import { OccasionalSubstitutePeriodForm } from './OccasionalSubstitutePeriodForm';
 import {
   CommonSubstitutePeriodType,
-  FormState,
-  PeriodType,
+  FormOutputState,
+  PeriodTypeOutput,
 } from './OccasionalSubstitutePeriodForm.types';
 
 function findEarliestDate(
-  periods: ReadonlyArray<PeriodType | CommonSubstitutePeriodType>,
+  periods: ReadonlyArray<PeriodTypeOutput | CommonSubstitutePeriodType>,
 ) {
   const periodWithEarliestdate = minBy(periods, (period) => period.beginDate);
   return Temporal.PlainDate.from(periodWithEarliestdate?.beginDate ?? '');
 }
 
 function findLatestDate(
-  periods: ReadonlyArray<PeriodType | CommonSubstitutePeriodType>,
+  periods: ReadonlyArray<PeriodTypeOutput | CommonSubstitutePeriodType>,
 ) {
   const periodWithlatestDate = maxBy(periods, (period) => period.endDate);
   return Temporal.PlainDate.from(periodWithlatestDate?.endDate ?? '');
@@ -54,7 +54,7 @@ export const OccasionalSubstitutePeriodSection: FC<
   const editSubstituteOperatingPeriod = useEditSubstituteOperatingPeriod();
   const deleteSubstituteOperatingPeriod = useDeleteSubstituteOperatingPeriod();
 
-  const onSubmit = async ({ periods }: FormState) => {
+  const onSubmit = async ({ periods }: FormOutputState) => {
     try {
       await deleteSubstituteOperatingPeriod(periods);
       await editSubstituteOperatingPeriod(periods);

@@ -28,10 +28,10 @@ import {
   ConflictResolverModal,
   mapLineToCommonConflictItem,
 } from '../../Common/ConflictResolverModal';
-import { FormState, LineForm } from '../Components';
+import { FormInputState, FormOutputState, LineForm } from '../Components';
 import { EditLineChanges, useEditLine } from './useEditLine';
 
-function mapLineToFormState(line: LineAllFieldsFragment): FormState {
+function mapLineToFormState(line: LineAllFieldsFragment): FormInputState {
   return {
     label: line.label,
     description: line.description ?? undefined,
@@ -102,7 +102,7 @@ export const EditLinePage: FC = () => {
     }
   };
 
-  const onSubmit = async (form: FormState) => {
+  const onSubmit = async (form: FormOutputState) => {
     setIsLoading(true);
     try {
       const changes = await prepareEdit({ lineId: id, form });

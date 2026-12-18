@@ -8,7 +8,7 @@ import {
 } from '../../../../../generated/graphql';
 import { ResultSelection } from '../../../../common/Search/ResultSelection';
 import { filtersAndResultSelectionToQueryVariables } from '../../../Search/Common';
-import { StopSearchFilters } from '../../../Search/Types';
+import { StopSearchFiltersOutput } from '../../../Search/Types';
 import {
   makeFetchWriteProgressControls,
   mapToInfoSpotReportData,
@@ -87,7 +87,7 @@ function usePrepareDataForExport() {
   const fetchEnrichedStopsByIds = useFetchEnrichedStopsByIds();
 
   return async (
-    filters: StopSearchFilters,
+    filters: StopSearchFiltersOutput,
     selection: ResultSelection,
     abortSignal: AbortSignal,
     onAllStopsResolved: (count: number) => void,
@@ -113,7 +113,7 @@ export function useGenerateEquipmentReport(): GenerateReport {
   const prepareDataForExport = usePrepareDataForExport();
 
   return async (
-    filters: StopSearchFilters,
+    filters: StopSearchFiltersOutput,
     selection: ResultSelection,
     filename: string,
     saveFileNamePrompt: string,
@@ -148,7 +148,7 @@ export function useGenerateInfoSpotReport(): GenerateReport {
   const prepareDataForExport = usePrepareDataForExport();
 
   return async (
-    filters: StopSearchFilters,
+    filters: StopSearchFiltersOutput,
     selection: ResultSelection,
     filename: string,
     saveFileNamePrompt: string,

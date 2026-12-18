@@ -6,7 +6,7 @@ import { mapLineTypeToUiName } from '../../../../../../utils/i18n';
 import { InputLabel, ValidationErrorList } from '../../../../../common/Inputs';
 import { Column } from '../../../../../common/LayoutComponents';
 import { EnumFilter } from '../../../../../common/Search/SearchBar';
-import { RouteSearchFilters } from '../../Types';
+import { RouteSearchFiltersInput } from '../../Types';
 
 const testIds = { filter: 'RouteSearch::ExtraFilters::TypesOfLinesFilter' };
 
@@ -34,14 +34,14 @@ export const TypesOfLinesFilter: FC<TypesOfLinesFilterProps> = ({
 }) => {
   const {
     field: { onChange, onBlur, value },
-  } = useController<RouteSearchFilters, 'typesOfLines'>({
+  } = useController<RouteSearchFiltersInput, 'typesOfLines'>({
     name: 'typesOfLines',
     disabled,
   });
 
   return (
     <Column className={className}>
-      <InputLabel<RouteSearchFilters>
+      <InputLabel<RouteSearchFiltersInput>
         fieldPath="typesOfLines"
         translationPrefix="routeSearch.fieldLabels"
       />

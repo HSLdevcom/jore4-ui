@@ -18,12 +18,12 @@ import {
 import { InputField } from '../../../../../../common/Inputs';
 import { Column, Row } from '../../../../../../common/LayoutComponents';
 import {
-  PosterState,
+  PosterOutputState,
   SizeFormFragment,
   mapStringToPurpose,
 } from '../../../../../Components/InfoSpots';
 import { ZoneLabel } from '../../../../../Types';
-import { TerminalInfoSpotFormState } from '../Types';
+import { TerminalInfoSpotFormOutputState } from '../Types';
 import {
   defaultTerminalInfoSpotPosterValues,
   resolveQuayPublicCode,
@@ -55,7 +55,7 @@ export const TerminalInfoSpotFormFields: FC<
   TerminalInfoSpotFormFieldsProps
 > = ({ infoSpot, terminal, onRemove }) => {
   const { register, watch, getValues, setValue, control } =
-    useFormContext<TerminalInfoSpotFormState>();
+    useFormContext<TerminalInfoSpotFormOutputState>();
   const toBeDeleted = watch('toBeDeleted');
 
   const {
@@ -68,7 +68,7 @@ export const TerminalInfoSpotFormFields: FC<
   });
 
   const addPoster = () => {
-    const newPoster: PosterState = {
+    const newPoster: PosterOutputState = {
       size: {
         uiState: 'EXISTING',
         width: defaultTerminalInfoSpotPosterValues.width,
@@ -113,7 +113,7 @@ export const TerminalInfoSpotFormFields: FC<
     <Column>
       <div className="bg-background-hsl-commuter-train-purple/25 p-5">
         <Row className="flex-wrap items-end gap-4 py-2.5">
-          <InputField<TerminalInfoSpotFormState>
+          <InputField<TerminalInfoSpotFormOutputState>
             type="text"
             translationPrefix="stopDetails.infoSpots"
             fieldPath="label"
@@ -121,7 +121,7 @@ export const TerminalInfoSpotFormFields: FC<
             disabled={toBeDeleted}
           />
 
-          <InputField<TerminalInfoSpotFormState>
+          <InputField<TerminalInfoSpotFormOutputState>
             translationPrefix="stopDetails.infoSpots"
             fieldPath="intendedUser"
             testId={testIds.intendedUser}
@@ -145,13 +145,13 @@ export const TerminalInfoSpotFormFields: FC<
             )}
           />
 
-          <SizeFormFragment<TerminalInfoSpotFormState>
+          <SizeFormFragment<TerminalInfoSpotFormOutputState>
             sizeStatePath="size"
             titlePath="stopDetails.infoSpots.size"
             disabled={toBeDeleted}
           />
 
-          <InputField<TerminalInfoSpotFormState, boolean | null>
+          <InputField<TerminalInfoSpotFormOutputState, boolean | null>
             translationPrefix="stopDetails.infoSpots"
             fieldPath="backlight"
             testId={testIds.backlight}
@@ -168,7 +168,7 @@ export const TerminalInfoSpotFormFields: FC<
         </Row>
 
         <Row className="flex-wrap items-end gap-4 py-2.5 lg:flex-nowrap">
-          <InputField<TerminalInfoSpotFormState>
+          <InputField<TerminalInfoSpotFormOutputState>
             type="number"
             translationPrefix="terminalDetails.infoSpots"
             fieldPath="latitude"
@@ -178,7 +178,7 @@ export const TerminalInfoSpotFormFields: FC<
             step="any"
           />
 
-          <InputField<TerminalInfoSpotFormState>
+          <InputField<TerminalInfoSpotFormOutputState>
             type="number"
             translationPrefix="terminalDetails.infoSpots"
             fieldPath="longitude"
@@ -188,7 +188,7 @@ export const TerminalInfoSpotFormFields: FC<
             step="any"
           />
 
-          <InputField<TerminalInfoSpotFormState>
+          <InputField<TerminalInfoSpotFormOutputState>
             translationPrefix="stopDetails.infoSpots"
             fieldPath="zoneLabel"
             testId={testIds.zoneLabel}
@@ -205,7 +205,7 @@ export const TerminalInfoSpotFormFields: FC<
             )}
           />
 
-          <InputField<TerminalInfoSpotFormState>
+          <InputField<TerminalInfoSpotFormOutputState>
             type="text"
             translationPrefix="stopDetails.infoSpots"
             fieldPath="railInformation"
@@ -214,7 +214,7 @@ export const TerminalInfoSpotFormFields: FC<
             disabled={toBeDeleted}
           />
 
-          <InputField<TerminalInfoSpotFormState>
+          <InputField<TerminalInfoSpotFormOutputState>
             type="text"
             translationPrefix="stopDetails.infoSpots"
             fieldPath="floor"
@@ -225,7 +225,7 @@ export const TerminalInfoSpotFormFields: FC<
         </Row>
 
         <Column className="items-stretch gap-4 bg-background py-2.5">
-          <InputField<TerminalInfoSpotFormState>
+          <InputField<TerminalInfoSpotFormOutputState>
             type="text"
             translationPrefix="stopDetails"
             fieldPath="description.value"

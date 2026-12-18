@@ -33,8 +33,9 @@ import {
   parseSubstituteDayOfWeek,
 } from '../utils';
 import {
-  FormState,
-  PeriodType,
+  FormInputState,
+  FormOutputState,
+  PeriodTypeOutput,
   schema,
 } from './OccasionalSubstitutePeriodForm.types';
 import { OccasionalSubstitutePeriodRow } from './OccasionalSubstitutePeriodRow';
@@ -49,7 +50,7 @@ function generateLineTypes(): Array<RouteTypeOfLineEnum | AllOptionEnum> {
   return [...Object.values(RouteTypeOfLineEnum), AllOptionEnum.All];
 }
 
-const emptyRowObject: PeriodType = {
+const emptyRowObject: PeriodTypeOutput = {
   periodName: '',
   lineTypes: generateLineTypes(),
   substituteDayOfWeek: SubstituteDayOfWeek.NoTraffic,
@@ -71,7 +72,7 @@ function mapDurationToString(duration: Maybe<Temporal.Duration> | undefined) {
 
 function convertToPeriodSchema(
   periods: ReadonlyArray<SubstituteOperatingPeriodSettingsInfoFragment>,
-): FormState {
+): FormInputState {
   return {
     periods: periods.map((period) => {
       const supersededDates = period.substitute_operating_day_by_line_types.map(
@@ -110,7 +111,7 @@ function convertToPeriodSchema(
 }
 
 type OccasionalSubstitutePeriodFormProps = {
-  readonly onSubmit: (state: FormState) => void;
+  readonly onSubmit: (state: FormOutputState) => void;
   readonly periods: ReadonlyArray<SubstituteOperatingPeriodSettingsInfoFragment>;
   readonly loading: boolean;
 };
@@ -122,7 +123,7 @@ export const OccasionalSubstitutePeriodForm: FC<
   const [isResetting, setIsResetting] = useState<boolean>(false);
   const dispatch = useAppDispatch();
   const formRef = useRef<ExplicitAny>(null);
-  const methods = useForm<FormState>({
+  const methods = useForm<FormInputState>({
     values: useMemo(() => convertToPeriodSchema(periods), [periods]),
     resolver: zodResolver(schema),
   });

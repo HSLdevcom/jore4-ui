@@ -11,4 +11,9 @@ export const stopAreaVersionSchema = z
   .merge(validityPeriodFormSchema)
   .superRefine(refineValidityPeriodSchema);
 
-export type StopAreaVersionFormState = z.infer<typeof stopAreaVersionSchema>;
+export type StopAreaVersionFormInputState = z.input<
+  typeof stopAreaVersionSchema
+>;
+export type StopAreaVersionFormOutputState = z.output<
+  typeof stopAreaVersionSchema
+>;

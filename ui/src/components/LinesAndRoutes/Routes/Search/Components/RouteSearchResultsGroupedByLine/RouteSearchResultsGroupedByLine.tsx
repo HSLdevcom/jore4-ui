@@ -5,7 +5,7 @@ import {
   ResultSelection,
 } from '../../../../../common/Search/ResultSelection';
 import { useRouteContinuations } from '../../../../../common/Utils';
-import { RouteSearchFilters, RouteSearchResult } from '../../Types';
+import { RouteSearchFiltersOutput, RouteSearchResult } from '../../Types';
 import { isRouteSelected } from '../../Utils';
 import { RouteSearchRouteRow } from '../RouteSearchRouteRow';
 import { RouteSearchLineRow } from './RouteSearchLineRow';
@@ -18,7 +18,7 @@ const testIds = {
 
 type RouteSearchResultsGroupedByLineProps = {
   readonly className?: string;
-  readonly filters: RouteSearchFilters;
+  readonly filters: RouteSearchFiltersOutput;
   readonly onBatchUpdateSelection: BatchUpdateSelection;
   readonly onToggleSelection: (id: string) => void;
   readonly resultSelection: ResultSelection;

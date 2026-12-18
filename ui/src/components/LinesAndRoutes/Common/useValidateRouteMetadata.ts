@@ -10,7 +10,7 @@ import {
 import { parseDate } from '../../../utils/time';
 import { getValidityContainmentViolation } from '../../../utils/validity';
 import { mapDateInputToValidityEnd } from '../../common/Forms';
-import { RouteFormState } from './RoutePropertiesForm.types';
+import { RouteFormOutputState } from './RoutePropertiesForm.types';
 
 const GQL_GET_LINE_VALIDITY_BY_ID = gql`
   query GetLineValidityById($lineId: uuid!) {
@@ -81,7 +81,7 @@ export function assertRouteValidityStartIsBeforeEnd(
 
 function assertRouteMetadataIsValid(
   t: TFunction,
-  routeMetadata: RouteFormState,
+  routeMetadata: RouteFormOutputState,
   line: ValidityPeriodParams,
 ) {
   const routeValidityStart = parseDate(routeMetadata.validityStart);
@@ -108,7 +108,7 @@ export function useValidateRouteMetadata() {
 
   // Check route's validity period is inside line's validity period
   return useCallback(
-    async (routeMetadata: RouteFormState) => {
+    async (routeMetadata: RouteFormOutputState) => {
       const {
         data: { line },
       } = await apollo.query<

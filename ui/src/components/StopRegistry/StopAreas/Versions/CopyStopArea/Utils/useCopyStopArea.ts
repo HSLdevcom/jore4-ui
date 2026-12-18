@@ -21,7 +21,7 @@ import {
   CopyStopAreaResult,
   CopyStopAreaSuccessResult,
   StopAreaInsertFailed,
-  StopAreaVersionFormState,
+  StopAreaVersionFormOutputState,
   StopPlacesInsertFailed,
 } from '../../Types';
 import { CopyStopAreaInputs, InfoSpotInput } from '../types';
@@ -122,7 +122,7 @@ function useInsertStopAreaCopy() {
   return useCallback(
     async (
       stopArea: EnrichedStopPlace,
-      state: StopAreaVersionFormState,
+      state: StopAreaVersionFormOutputState,
       mutatedStopArea: EnrichedStopPlace,
       mutatedStopPoints: ReadonlyArray<UUID>,
     ): Promise<CopyStopAreaSuccessResult> => {

@@ -3,7 +3,7 @@ import { useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { InputField } from '../Inputs';
 import { FormColumn, FormRow, Row } from '../LayoutComponents';
-import { ValidityPeriodFormState } from './ValidityPeriodForm.schema';
+import { ValidityPeriodFormInputState } from './ValidityPeriodForm.schema';
 
 const testIds = {
   startDateInput: 'ValidityPeriodForm::startDateInput',
@@ -25,7 +25,7 @@ export const ValidityPeriodForm: FC<ValidityPeriodFormProps> = ({
   dateInputRowClassName,
 }) => {
   const { t } = useTranslation();
-  const { register, watch } = useFormContext<ValidityPeriodFormState>();
+  const { register, watch } = useFormContext<ValidityPeriodFormInputState>();
 
   const indefinite = watch('indefinite');
 
@@ -33,7 +33,7 @@ export const ValidityPeriodForm: FC<ValidityPeriodFormProps> = ({
     <div className={className}>
       <FormColumn>
         <FormRow className={dateInputRowClassName} mdColumns={2}>
-          <InputField<ValidityPeriodFormState>
+          <InputField<ValidityPeriodFormInputState>
             type="date"
             max="9999-12-31"
             translationPrefix="validityPeriod"
@@ -41,7 +41,7 @@ export const ValidityPeriodForm: FC<ValidityPeriodFormProps> = ({
             testId={testIds.startDateInput}
             required
           />
-          <InputField<ValidityPeriodFormState>
+          <InputField<ValidityPeriodFormInputState>
             className={indefinite ? 'hidden' : ''}
             type="date"
             max="9999-12-31"

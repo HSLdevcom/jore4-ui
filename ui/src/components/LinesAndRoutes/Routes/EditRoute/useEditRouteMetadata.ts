@@ -13,7 +13,7 @@ import { Priority } from '../../../../types/enums';
 import { illegalCast, showDangerToastWithError } from '../../../../utils';
 import { MIN_DATE } from '../../../../utils/time';
 import {
-  RouteFormState,
+  RouteFormOutputState,
   mapRouteFormToInput,
   useGetConflictingRoutes,
   useValidateRouteMetadata,
@@ -46,7 +46,7 @@ const GQL_GET_SCHEDULED_STOPS_ON_ROUTE = gql`
 
 type EditParams = {
   readonly routeId: UUID;
-  readonly form: RouteFormState;
+  readonly form: RouteFormOutputState;
 };
 
 type EditChanges = {
@@ -99,7 +99,7 @@ export function useEditRouteMetadata() {
   }: {
     routeId: UUID;
     oldPriority?: Priority;
-    form: RouteFormState;
+    form: RouteFormOutputState;
   }) => {
     const prioChangedFromDraft =
       oldPriority === Priority.Draft && form.priority !== Priority.Draft;

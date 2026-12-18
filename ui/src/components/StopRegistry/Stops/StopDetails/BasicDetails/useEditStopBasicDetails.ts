@@ -29,11 +29,11 @@ import {
 import { useValidateTimingSettings } from '../../../../Map/Stops/utils';
 import { decodeQuayPrivateCodeType } from '../../../Utils';
 import { getQuayIdsFromStopExcept } from '../../Queries';
-import { StopBasicDetailsFormState } from './Edit';
+import { StopBasicDetailsFormOutputState } from './Edit';
 
 type EditRoutesAndLinesParams = {
   readonly stopId: UUID;
-  readonly state: StopBasicDetailsFormState;
+  readonly state: StopBasicDetailsFormOutputState;
 };
 
 // TODO: Go through this. Some of it can be deleted, but realised that the label name change conflicts are currently
@@ -49,7 +49,7 @@ type EditRoutesAndLinesChanges = {
 };
 
 type EditTiamatParams = {
-  readonly state: StopBasicDetailsFormState;
+  readonly state: StopBasicDetailsFormOutputState;
   readonly stop: StopWithDetails;
 };
 
@@ -63,7 +63,9 @@ const GQL_UPDATE_STOP_PLACE = gql`
   }
 `;
 
-function mapFormStateToRoutesAndLinesDbInput(state: StopBasicDetailsFormState) {
+function mapFormStateToRoutesAndLinesDbInput(
+  state: StopBasicDetailsFormOutputState,
+) {
   return {
     label: state.label,
     timing_place_id: state.timingPlaceId,
@@ -285,7 +287,7 @@ export function useEditStopBasicDetails() {
     state,
     stop,
   }: {
-    state: StopBasicDetailsFormState;
+    state: StopBasicDetailsFormOutputState;
     stop: StopWithDetails;
   }) => {
     await updateRoutesAndLinesStop({

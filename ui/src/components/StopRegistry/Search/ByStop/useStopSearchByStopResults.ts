@@ -1,10 +1,14 @@
 import { PagingInfo } from '../../../../types';
 import { buildSearchStopsGqlQueryVariables } from '../Common';
-import { SortingInfo, StopSearchFilters, hasMeaningfulFilters } from '../Types';
+import {
+  SortingInfo,
+  StopSearchFiltersOutput,
+  hasMeaningfulFilters,
+} from '../Types';
 import { useStopSearchResults } from '../Utils/useStopSearchResults';
 
 export function useStopSearchByStopResults(
-  filters: StopSearchFilters,
+  filters: StopSearchFiltersOutput,
   sortingInfo: SortingInfo,
   pagingInfo: PagingInfo,
 ) {

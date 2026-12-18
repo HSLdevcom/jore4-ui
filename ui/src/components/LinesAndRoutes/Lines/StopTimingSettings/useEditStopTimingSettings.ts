@@ -1,7 +1,7 @@
 import { gql } from '@apollo/client';
 import { useCallback } from 'react';
 import { usePatchScheduledStopPointTimingSettingsMutation } from '../../../../generated/graphql';
-import { FormState } from './TimingSettingsForm';
+import { FormOutputState } from './TimingSettingsForm';
 
 const GQL_PATCH_SCHEDULED_STOP_POINT_TIMING_SETTINGS = gql`
   mutation PatchScheduledStopPointTimingSettings(
@@ -41,7 +41,7 @@ const GQL_PATCH_SCHEDULED_STOP_POINT_TIMING_SETTINGS = gql`
 `;
 
 type EditParams = {
-  readonly form: FormState;
+  readonly form: FormOutputState;
   readonly journeyPatternId: UUID;
   readonly stopLabel: string;
   readonly sequence: number;

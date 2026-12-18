@@ -16,7 +16,7 @@ import {
   showDangerToastWithError,
 } from '../../../utils';
 import { getEnrichedParentStopPlace } from '../../StopRegistry/Terminals/Common';
-import { TerminalFormState } from '../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
+import { TerminalFormOutputState } from '../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
 import { useTerminalApolloErrorHandler } from '../../StopRegistry/Terminals/TerminalDetails/Utils/terminalErrorHandler';
 
 const GQL_CREATE_TERMINAL = gql`
@@ -32,7 +32,7 @@ const GQL_CREATE_TERMINAL = gql`
 `;
 
 type CreateTerminalInputs = {
-  readonly state: TerminalFormState;
+  readonly state: TerminalFormOutputState;
 };
 
 function mapFormStateToInput({
@@ -175,7 +175,7 @@ export function useCreateTerminal() {
   );
 
   const defaultErrorHandler = useCallback(
-    (err: unknown, details?: TerminalFormState) => {
+    (err: unknown, details?: TerminalFormOutputState) => {
       if (err instanceof ApolloError) {
         const isKnownError = tryHandleApolloError(err, details);
         if (isKnownError) {

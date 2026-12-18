@@ -11,7 +11,7 @@ import { mapToShortDate } from '../../../../../utils/time';
 import { accordionClassNames } from '../../../../common';
 import { ExpandButton } from '../../../../common/Buttons';
 import { LabeledDetail } from '../../../../StopRegistry/Stops/Common';
-import { StopFormState } from '../../../../StopRegistry/Stops/Common/StopForm';
+import { StopFormInputState } from '../../../../StopRegistry/Stops/Common/StopForm';
 
 const ID = 'StopAreaInfoSection';
 const HeaderId = 'StopAreaInfoSection::Header';
@@ -45,8 +45,10 @@ export const StopAreaInfoSection: FC<StopAreaInfoSectionProps> = ({
     initialize: false,
   });
 
-  const stopArea = useWatch<StopFormState, 'stopArea'>({ name: 'stopArea' });
-  const vehicleMode = useWatch<StopFormState, 'vehicleMode'>({
+  const stopArea = useWatch<StopFormInputState, 'stopArea'>({
+    name: 'stopArea',
+  });
+  const vehicleMode = useWatch<StopFormInputState, 'vehicleMode'>({
     name: 'vehicleMode',
   });
 

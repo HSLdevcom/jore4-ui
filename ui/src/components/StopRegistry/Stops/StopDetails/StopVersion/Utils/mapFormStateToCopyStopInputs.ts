@@ -21,9 +21,9 @@ import {
   mapInfoSpotToInput,
   mapQuayToInput,
 } from '../../../../Utils';
-import { StopFormState } from '../../../Common/StopForm';
+import { StopFormOutputState } from '../../../Common/StopForm';
 import { FailedToResolveExistingShelter } from '../Errors';
-import { InfoSpotInputHelper, StopVersionFormState } from '../Types';
+import { InfoSpotInputHelper, StopVersionFormOutputState } from '../Types';
 import { CopyStopInputs } from './useCopyStop';
 
 function getStopPlaceId(originalStop: StopWithDetails): string {
@@ -44,7 +44,7 @@ type ValidityInput = {
 };
 
 function getValidity(
-  state: StopVersionFormState | StopFormState,
+  state: StopVersionFormOutputState | StopFormOutputState,
 ): ValidityInput {
   const validityStart = parseDate(state.validityStart);
   if (!validityStart) {
@@ -73,7 +73,7 @@ function getQuayNetexId({ stop_place_ref: id }: StopWithDetails): string {
 }
 
 function getKeyValues(
-  state: StopVersionFormState | StopFormState,
+  state: StopVersionFormOutputState | StopFormOutputState,
   originalStop: StopWithDetails,
 ): Array<StopRegistryKeyValues | null> {
   return patchKeyValues(
@@ -99,13 +99,13 @@ function getKeyValues(
 }
 
 function isStopFormState(
-  state: StopVersionFormState | StopFormState,
-): state is StopFormState {
-  return (state as StopFormState).latitude !== undefined;
+  state: StopVersionFormOutputState | StopFormOutputState,
+): state is StopFormOutputState {
+  return (state as StopFormOutputState).latitude !== undefined;
 }
 
 function mapQuayAndFormToInput(
-  state: StopVersionFormState | StopFormState,
+  state: StopVersionFormOutputState | StopFormOutputState,
   originalStop: StopWithDetails,
 ): StopRegistryQuayInput {
   const input = {
@@ -142,7 +142,7 @@ function mapQuayAndFormToInput(
 }
 
 function mapStopPointInput(
-  state: StopVersionFormState | StopFormState,
+  state: StopVersionFormOutputState | StopFormOutputState,
   originalStop: StopWithDetails,
 ): ServicePatternScheduledStopPointInsertInput {
   const validity = getValidity(state);
@@ -214,7 +214,7 @@ function mapInfoSpotsToInputs(
 }
 
 export function mapCreateCopyFormStateToInputs(
-  state: StopVersionFormState,
+  state: StopVersionFormOutputState,
   originalStop: StopWithDetails,
 ): CopyStopInputs {
   const quayInput = mapQuayAndFormToInput(state, originalStop);
@@ -226,7 +226,7 @@ export function mapCreateCopyFormStateToInputs(
 }
 
 export function mapStopFormStateToInputs(
-  state: StopFormState,
+  state: StopFormOutputState,
   originalStop: StopWithDetails,
 ): CopyStopInputs {
   const quayInput = mapQuayAndFormToInput(state, originalStop);

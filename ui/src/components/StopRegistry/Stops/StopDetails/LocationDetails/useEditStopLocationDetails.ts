@@ -15,10 +15,10 @@ import {
 } from '../../../../../utils';
 import { mapPrivateCodeToInput, omitTypeName } from '../../../Utils';
 import { getQuayIdsFromStopExcept } from '../../Queries';
-import { LocationDetailsFormState } from './schema';
+import { LocationDetailsFormOutputState } from './schema';
 
 type EditTiamatParams = {
-  readonly state: LocationDetailsFormState;
+  readonly state: LocationDetailsFormOutputState;
   readonly stop: StopWithDetails;
 };
 
@@ -90,7 +90,7 @@ export function useEditStopLocationDetails() {
     state,
     stop,
   }: {
-    state: LocationDetailsFormState;
+    state: LocationDetailsFormOutputState;
     stop: StopWithDetails;
   }) => {
     // TODO: edit location in routes and lines DB.

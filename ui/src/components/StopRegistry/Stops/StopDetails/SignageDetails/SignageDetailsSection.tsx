@@ -9,7 +9,10 @@ import {
   useInfoContainerControls,
 } from '../../../../common/InfoContainer';
 import { stopInfoContainerColors } from '../Common/stopInfoContainerColors';
-import { SignageDetailsFormState } from './schema';
+import {
+  SignageDetailsFormInputState,
+  SignageDetailsFormOutputState,
+} from './schema';
 import { SignageDetailsForm } from './SignageDetailsForm';
 import { SignageDetailsViewCard } from './SignageDetailsViewCard';
 import { useEditStopSignageDetails } from './useEditStopSignageDetails';
@@ -20,7 +23,7 @@ type SignageDetailsSectionProps = {
 
 function mapSignageDetailsToFormState(
   stop: StopWithDetails,
-): Partial<SignageDetailsFormState> {
+): Partial<SignageDetailsFormInputState> {
   const generalSign = stop.quay?.placeEquipments?.generalSign?.[0];
   const signType = generalSign?.privateCode?.value;
 
@@ -47,7 +50,7 @@ export const SignageDetailsSection: FC<SignageDetailsSectionProps> = ({
     onSave: () => submitFormByRef(formRef),
   });
 
-  const onSubmit = async (state: SignageDetailsFormState) => {
+  const onSubmit = async (state: SignageDetailsFormOutputState) => {
     try {
       await saveStopPlaceSignageDetails({ state, stop });
 

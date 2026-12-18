@@ -5,12 +5,12 @@ import { selectLoader, useAppSelector } from '../../../../../redux';
 import { LoadingState } from '../../../../../types';
 import { SimpleButton } from '../../../../common/Buttons';
 import { ResultSelection } from '../../../../common/Search/ResultSelection';
-import { RouteSearchFilters } from '../Types';
+import { RouteSearchFiltersOutput } from '../Types';
 import { useExportRoutes } from '../Utils';
 
 const testIds = { export: 'RouteSearch::Results::ExportToHastus' };
 
-function filtersAreValid(filters: RouteSearchFilters): boolean {
+function filtersAreValid(filters: RouteSearchFiltersOutput): boolean {
   return filters.priorities.length === 1;
 }
 
@@ -31,7 +31,7 @@ function selectionIsValid({
 
 type ExportRoutesToHastusButtonProps = {
   readonly className?: string;
-  readonly filters: RouteSearchFilters;
+  readonly filters: RouteSearchFiltersOutput;
   readonly resultSelection: ResultSelection;
 };
 

@@ -8,7 +8,7 @@ import {
   defaultAllSelectedResultSelection,
 } from '../../common/Search/ResultSelection';
 import {
-  StopSearchFilters,
+  StopSearchFiltersOutput,
   defaultFilters,
   filtersAndResultSelectionToQueryVariables,
 } from '../../StopRegistry/Search/Common';
@@ -34,7 +34,7 @@ const testIds = {
 };
 
 function useGetStopResultsCount(
-  filters: StopSearchFilters,
+  filters: StopSearchFiltersOutput,
   resultSelection: ResultSelection,
 ) {
   const { data, loading } = useGetStopResultsCountQuery({

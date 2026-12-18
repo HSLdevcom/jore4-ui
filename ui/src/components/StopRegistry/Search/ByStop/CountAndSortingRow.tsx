@@ -9,7 +9,7 @@ import {
   ResultsActionMenu,
   SortStopResultsBy,
 } from '../Components';
-import { SortStopsBy, SortingInfo, StopSearchFilters } from '../Types';
+import { SortStopsBy, SortingInfo, StopSearchFiltersOutput } from '../Types';
 
 const testIds = {
   selectAllButton: 'StopSearchResultsPage::selectAllButton',
@@ -24,7 +24,7 @@ const supportedSortingFields: ReadonlyArray<SortStopsBy> = [
 type CountAndSortingRowProps = {
   readonly allSelected: boolean;
   readonly className?: string;
-  readonly filters: StopSearchFilters;
+  readonly filters: StopSearchFiltersOutput;
   readonly onToggleSelectAll: () => void;
   readonly resultCount: number;
   readonly resultSelection: ResultSelection;

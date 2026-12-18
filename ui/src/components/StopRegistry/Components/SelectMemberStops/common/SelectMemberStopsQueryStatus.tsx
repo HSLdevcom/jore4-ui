@@ -2,9 +2,9 @@ import { ComboboxOption } from '@headlessui/react';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { comboboxStyles } from '../../../../common/Dropdowns';
-import { SelectedStop } from './schema';
+import { SelectedStopOutput } from './schema';
 
-export const FETCH_MORE_OPTION: SelectedStop = {
+export const FETCH_MORE_OPTION: SelectedStopOutput = {
   stopPlaceId: 'FETCH_MORE',
   stopPlaceParentId: null,
   name: '',

@@ -3,7 +3,7 @@ import { EnrichedQuay, EnrichedStopPlace } from '../../../../../types';
 import { DateLike } from '../../../../../utils/time';
 import { CSVWriter } from '../../../../common/ReportWriter/CSVWriter';
 import { ResultSelection } from '../../../../common/Search/ResultSelection';
-import { StopSearchFilters } from '../../../Search/Types';
+import { StopSearchFiltersOutput } from '../../../Search/Types';
 
 export type TriggerDownloadFn = (filename: string) => void;
 
@@ -19,7 +19,7 @@ export type ByAlreadyKnownIds = {
 
 export type ByFiltersAndSelection = {
   readonly abortSignal: AbortSignal;
-  readonly filters: StopSearchFilters;
+  readonly filters: StopSearchFiltersOutput;
   readonly selection: ResultSelection;
 };
 
@@ -94,7 +94,7 @@ export type ReportSectionInstantiator<
 };
 
 export type GenerateReport = (
-  filters: StopSearchFilters,
+  filters: StopSearchFiltersOutput,
   selection: ResultSelection,
   filename: string,
   saveFileNamePrompt: string,

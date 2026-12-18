@@ -34,12 +34,14 @@ export const sheltersFormSchema = z.object({
   shelters: z.array(shelterSchema),
 });
 
-export type ShelterState = z.infer<typeof shelterSchema>;
-export type SheltersFormState = z.infer<typeof sheltersFormSchema>;
+export type ShelterInputState = z.input<typeof shelterSchema>;
+export type ShelterOutputState = z.output<typeof shelterSchema>;
+export type SheltersFormInputState = z.input<typeof sheltersFormSchema>;
+export type SheltersFormOutputState = z.output<typeof sheltersFormSchema>;
 
 export function mapShelterDataToFormState(
   shelter: ShelterEquipmentDetailsFragment,
-): ShelterState {
+): ShelterOutputState {
   return {
     shelterId: shelter.id ?? null,
     shelterNumber: shelter.shelterNumber ?? null,

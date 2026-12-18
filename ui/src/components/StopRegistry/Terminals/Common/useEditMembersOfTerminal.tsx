@@ -8,7 +8,7 @@ import {
   useRemoveFromMultiModalStopPlaceMutation,
 } from '../../../../generated/graphql';
 import { EnrichedParentStopPlace } from '../../../../types';
-import { SelectedStop } from '../../Components/SelectMemberStops/common';
+import { SelectedStopOutput } from '../../Components/SelectMemberStops/common';
 
 const GQL_REMOVE_FROM_MULTIMODAL_STOP_PLACE = gql`
   mutation RemoveFromMultiModalStopPlace(
@@ -42,7 +42,7 @@ const GQL_ADD_TO_MULTIMODAL_STOP_PLACE = gql`
 
 type EditMembersOfTerminalInputs = {
   readonly terminal: EnrichedParentStopPlace;
-  readonly selectedStops?: ReadonlyArray<SelectedStop>;
+  readonly selectedStops?: ReadonlyArray<SelectedStopOutput>;
   readonly isDeleting?: boolean;
 };
 
@@ -53,7 +53,7 @@ function getExistingChildrenIds(
 }
 
 function getSelectedStopIds(
-  selectedStops: ReadonlyArray<SelectedStop>,
+  selectedStops: ReadonlyArray<SelectedStopOutput>,
 ): string[] {
   return selectedStops.map((stop) => stop.stopPlaceId);
 }

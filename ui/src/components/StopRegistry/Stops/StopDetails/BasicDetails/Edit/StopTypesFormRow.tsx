@@ -4,7 +4,7 @@ import { useFormContext } from 'react-hook-form';
 import { StopRegistryTransportModeType } from '../../../../../../generated/graphql';
 import { InputElement } from '../../../../../common/Inputs';
 import { FormRow } from '../../../../../common/LayoutComponents';
-import { StopBasicDetailsFormState } from './schema';
+import { StopBasicDetailsFormInputState } from './schema';
 
 const testIds = {
   railReplacement: 'StopBasicDetailsForm::railReplacement',
@@ -23,7 +23,7 @@ export const StopTypesFormRow: FC = () => {
   return (
     <FormRow mdColumns={4}>
       <label htmlFor="railReplacement" className="inline-flex font-normal">
-        <InputElement<StopBasicDetailsFormState>
+        <InputElement<StopBasicDetailsFormInputState>
           type="checkbox"
           id="railReplacement"
           fieldPath="stopTypes.railReplacement"
@@ -34,7 +34,7 @@ export const StopTypesFormRow: FC = () => {
         {t(($) => $.stopPlaceTypes.railReplacement)}
       </label>
       <label htmlFor="virtual" className="inline-flex font-normal">
-        <InputElement<StopBasicDetailsFormState>
+        <InputElement<StopBasicDetailsFormInputState>
           type="checkbox"
           id="virtual"
           fieldPath="stopTypes.virtual"
@@ -44,7 +44,7 @@ export const StopTypesFormRow: FC = () => {
         {t(($) => $.stopPlaceTypes.virtual)}
       </label>
       <label htmlFor="trunkLineStop" className="inline-flex font-normal">
-        <InputElement<StopBasicDetailsFormState>
+        <InputElement<StopBasicDetailsFormInputState>
           type="checkbox"
           id="trunkLineStop"
           fieldPath="stopTypes.trunkLineStop"
@@ -55,7 +55,7 @@ export const StopTypesFormRow: FC = () => {
         {t(($) => $.stopPlaceTypes.trunkLineStop)}
       </label>
       <label htmlFor="speedTramStop" className="inline-flex font-normal">
-        <InputElement<StopBasicDetailsFormState>
+        <InputElement<StopBasicDetailsFormInputState>
           type="checkbox"
           id="speedTramStop"
           fieldPath="stopTypes.speedTramStop"

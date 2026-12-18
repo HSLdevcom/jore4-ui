@@ -6,7 +6,7 @@ import { accordionClassNames } from '../../../common';
 import { ExpandButton } from '../../../common/Buttons';
 import { InputField } from '../../../common/Inputs';
 import { FormRow } from '../../../common/LayoutComponents';
-import { StopAreaFormState } from '../../../StopRegistry/StopAreas/Common';
+import { StopAreaFormInputState } from '../../../StopRegistry/StopAreas/Common';
 
 const ID = 'StopAreaEngNameSection';
 const HeaderId = 'StopAreaEngNameSection::Header';
@@ -25,7 +25,7 @@ export const StopAreaEnglishNames: FC = () => {
 
   const {
     formState: { errors },
-  } = useFormContext<StopAreaFormState>();
+  } = useFormContext<StopAreaFormInputState>();
 
   // Check if there are any errors in the fields that are hidden when collapsed
   const hasHiddenErrors =
@@ -61,21 +61,21 @@ export const StopAreaEnglishNames: FC = () => {
         {...accordionClassNames}
       >
         <FormRow mdColumns={3} className="sm:gap-x-3 md:gap-x-3 lg:gap-x-3">
-          <InputField<StopAreaFormState>
+          <InputField<StopAreaFormInputState>
             type="text"
             translationPrefix="stopAreaDetails.basicDetails"
             fieldPath="nameEng"
             testId={testIds.nameEng}
           />
 
-          <InputField<StopAreaFormState>
+          <InputField<StopAreaFormInputState>
             type="text"
             translationPrefix="stopAreaDetails.basicDetails"
             fieldPath="nameLongEng"
             testId={testIds.nameLongEng}
           />
 
-          <InputField<StopAreaFormState>
+          <InputField<StopAreaFormInputState>
             type="text"
             translationPrefix="stopAreaDetails.basicDetails"
             fieldPath="abbreviationEng"

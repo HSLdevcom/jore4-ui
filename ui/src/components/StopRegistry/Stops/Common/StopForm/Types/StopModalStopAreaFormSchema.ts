@@ -22,6 +22,9 @@ export const stopModalStopAreaFormSchema = z.object({
   abbreviationEng: optionalString,
 });
 
-export type StopModalStopAreaFormSchema = z.infer<
+export type StopModalStopAreaFormInputState = z.input<
+  typeof stopModalStopAreaFormSchema
+>;
+export type StopModalStopAreaFormOutputState = z.output<
   typeof stopModalStopAreaFormSchema
 >;

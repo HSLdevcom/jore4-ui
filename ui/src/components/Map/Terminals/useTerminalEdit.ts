@@ -11,7 +11,7 @@ import {
   useLoader,
 } from '../../../redux';
 import { showSuccessToast } from '../../../utils';
-import { TerminalFormState } from '../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
+import { TerminalFormOutputState } from '../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
 import { useSetMapObservationDate } from '../Utils/useSetObservationDate';
 import { useUpdateTerminalMapDetails } from '../Utils/useUpdateTerminalMapDetails';
 
@@ -29,7 +29,7 @@ export function useTerminalEdit() {
 
   const setMapObservationDate = useSetMapObservationDate();
 
-  const doUpdateTerminal = async (state: TerminalFormState) => {
+  const doUpdateTerminal = async (state: TerminalFormOutputState) => {
     if (!editedTerminalData) {
       return;
     }

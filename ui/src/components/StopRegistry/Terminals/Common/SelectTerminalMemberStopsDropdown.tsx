@@ -6,16 +6,16 @@ import {
   SelectMemberStopsDropdownProps,
   sortByPublicCode,
 } from '../../Components/SelectMemberStops';
-import { SelectedStop } from '../../Components/SelectMemberStops/common';
+import { SelectedStopOutput } from '../../Components/SelectMemberStops/common';
 
 const testIds = {
   warningText: 'SelectTerminalMemberStopsDropdown::warningText',
 };
 
 function findNewlySelectedStop(
-  newValue: ReadonlyArray<SelectedStop>,
-  currentValue: ReadonlyArray<SelectedStop>,
-): SelectedStop | undefined {
+  newValue: ReadonlyArray<SelectedStopOutput>,
+  currentValue: ReadonlyArray<SelectedStopOutput>,
+): SelectedStopOutput | undefined {
   return newValue.find(
     (item) =>
       !currentValue.some(
@@ -27,9 +27,9 @@ function findNewlySelectedStop(
 }
 
 function findDeletedStop(
-  newValue: ReadonlyArray<SelectedStop>,
-  currentValue: ReadonlyArray<SelectedStop>,
-): SelectedStop | undefined {
+  newValue: ReadonlyArray<SelectedStopOutput>,
+  currentValue: ReadonlyArray<SelectedStopOutput>,
+): SelectedStopOutput | undefined {
   return currentValue.find(
     (item) =>
       !newValue.some(
@@ -41,10 +41,10 @@ function findDeletedStop(
 }
 
 function getRelatedQuays(
-  selectedStop: Readonly<SelectedStop>,
-  currentSelection: ReadonlyArray<SelectedStop>,
-  allQueryResults: ReadonlyArray<SelectedStop>,
-): SelectedStop[] {
+  selectedStop: Readonly<SelectedStopOutput>,
+  currentSelection: ReadonlyArray<SelectedStopOutput>,
+  allQueryResults: ReadonlyArray<SelectedStopOutput>,
+): SelectedStopOutput[] {
   return allQueryResults.filter((option) => {
     const isSameStopPlace = option.stopPlaceId === selectedStop.stopPlaceId;
     const isDifferentQuay = option.quayId !== selectedStop.quayId;
@@ -57,10 +57,10 @@ function getRelatedQuays(
 }
 
 function processSelection(
-  newValue: ReadonlyArray<SelectedStop>,
-  currentValue: ReadonlyArray<SelectedStop>,
-  allQueryResults: ReadonlyArray<SelectedStop>,
-): SelectedStop[] {
+  newValue: ReadonlyArray<SelectedStopOutput>,
+  currentValue: ReadonlyArray<SelectedStopOutput>,
+  allQueryResults: ReadonlyArray<SelectedStopOutput>,
+): SelectedStopOutput[] {
   const isAddingStops = newValue.length > currentValue.length;
   const isRemovingStops = newValue.length < currentValue.length;
 
@@ -93,7 +93,7 @@ function processSelection(
 }
 
 type SelectTerminalMemberStopsDropdownProps = SelectMemberStopsDropdownProps & {
-  readonly onChange: (selected: SelectedStop[]) => void;
+  readonly onChange: (selected: SelectedStopOutput[]) => void;
 };
 
 export const SelectTerminalMemberStopsDropdown: FC<
@@ -102,9 +102,9 @@ export const SelectTerminalMemberStopsDropdown: FC<
   const { t } = useTranslation();
 
   const handleSelectionChange = (
-    newValue: readonly SelectedStop[],
-    currentValue: SelectedStop[],
-    allQueryResults: SelectedStop[],
+    newValue: readonly SelectedStopOutput[],
+    currentValue: SelectedStopOutput[],
+    allQueryResults: SelectedStopOutput[],
   ) => {
     const processedSelection = processSelection(
       newValue,

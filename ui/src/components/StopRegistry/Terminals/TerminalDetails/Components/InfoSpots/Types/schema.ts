@@ -8,4 +8,9 @@ export const terminalInfoSpotSchema = z
   })
   .merge(infoSpotSchema);
 
-export type TerminalInfoSpotFormState = z.infer<typeof terminalInfoSpotSchema>;
+export type TerminalInfoSpotFormInputState = z.input<
+  typeof terminalInfoSpotSchema
+>;
+export type TerminalInfoSpotFormOutputState = z.output<
+  typeof terminalInfoSpotSchema
+>;

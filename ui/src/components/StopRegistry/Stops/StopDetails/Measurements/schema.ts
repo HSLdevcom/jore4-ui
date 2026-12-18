@@ -41,4 +41,7 @@ export const measurementsFormSchema = z.object({
     createNullableEnum<StopRegistryPedestrianCrossingRampType>(),
 });
 
-export type MeasurementsFormState = z.infer<typeof measurementsFormSchema>;
+export type MeasurementsFormInputState = z.input<typeof measurementsFormSchema>;
+export type MeasurementsFormOutputState = z.output<
+  typeof measurementsFormSchema
+>;

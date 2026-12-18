@@ -12,7 +12,7 @@ import { mapInfoSpotPurposeToUiName } from '../../../../../utils/i18n';
 import { InputField, InputLabel } from '../../../../common/Inputs';
 import { Column } from '../../../../common/LayoutComponents';
 import { useGetInfoSpotPurposes } from '../Queries';
-import { InfoSpotPurposeEnum, InfoSpotPurposeState } from '../Types';
+import { InfoSpotPurposeEnum, InfoSpotPurposeInputState } from '../Types';
 import { PurposeOption, PurposeSelector } from './PurposeSelector';
 
 const testIds = {
@@ -21,7 +21,10 @@ const testIds = {
 };
 
 type PurposeFormFragmentProps<FormState extends FieldValues> = {
-  readonly purposeStatePath: FieldPathByValue<FormState, InfoSpotPurposeState>;
+  readonly purposeStatePath: FieldPathByValue<
+    FormState,
+    InfoSpotPurposeInputState
+  >;
   readonly titlePath: TranslationKey;
   readonly disabled?: boolean;
 };
@@ -87,7 +90,7 @@ export const PurposeFormFragment = <FormState extends FieldValues>({
           customPurpose: selectedPurpose.customPurpose,
         } as PathValue<
           FormState,
-          FieldPathByValue<FormState, InfoSpotPurposeState>
+          FieldPathByValue<FormState, InfoSpotPurposeInputState>
         >,
         {
           shouldTouch: true,

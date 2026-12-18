@@ -15,7 +15,7 @@ import { showDangerToastWithError, showSuccessToast } from '../../../../utils';
 import { useWrapInContextNavigation } from '../../../common/Forms/NavigationBlocker';
 import { Modal, ModalHeader } from '../../../common/Modals';
 import {
-  FormState,
+  FormOutputState,
   TimingSettingsForm,
   mapStopJourneyPatternToFormState,
 } from './TimingSettingsForm';
@@ -83,7 +83,7 @@ export const TimingSettingsModal: FC = () => {
     scheduledStopResult.data
       ?.journey_pattern_scheduled_stop_point_in_journey_pattern[0];
   const onSubmit = async (
-    form: FormState,
+    form: FormOutputState,
     stopJourneyPattern: ScheduledStopPointWithTimingSettingsFragment,
   ) => {
     try {

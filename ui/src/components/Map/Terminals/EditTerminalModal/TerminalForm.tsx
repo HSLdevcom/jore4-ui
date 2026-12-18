@@ -10,7 +10,8 @@ import { FormColumn, FormRow } from '../../../common/LayoutComponents';
 import { TerminalTypeDropdown } from '../../../StopRegistry/Components/TerminalTypeDropdown';
 import { SelectTerminalMemberStopsDropdown } from '../../../StopRegistry/Terminals/Common';
 import {
-  TerminalFormState,
+  TerminalFormInputState,
+  TerminalFormOutputState,
   terminalFormSchema,
 } from '../../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
 import { TerminalNames } from './TerminalNames';
@@ -29,8 +30,8 @@ const testIds = {
 type TerminalFormProps = {
   readonly className?: string;
   readonly defaultValues:
-    TerminalFormState | (() => Promise<TerminalFormState>);
-  readonly onSubmit: (changes: TerminalFormState) => void;
+    TerminalFormInputState | (() => Promise<TerminalFormInputState>);
+  readonly onSubmit: (changes: TerminalFormOutputState) => void;
   readonly onCancel: () => void;
   readonly testIdPrefix: string;
 };
@@ -41,7 +42,7 @@ const TerminalFormComponent: ForwardRefRenderFunction<
 > = ({ className, defaultValues, onSubmit, onCancel, testIdPrefix }, ref) => {
   const { t } = useTranslation();
 
-  const methods = useForm<TerminalFormState>({
+  const methods = useForm<TerminalFormInputState>({
     defaultValues,
     resolver: zodResolver(terminalFormSchema),
   });
@@ -70,7 +71,7 @@ const TerminalFormComponent: ForwardRefRenderFunction<
         <div className="space-y-6 overflow-auto">
           <FormColumn className={twMerge('bg-background p-4', className)}>
             <div className="flex gap-4">
-              <InputField<TerminalFormState>
+              <InputField<TerminalFormInputState>
                 type="text"
                 translationPrefix="terminal"
                 fieldPath="privateCode"
@@ -78,7 +79,7 @@ const TerminalFormComponent: ForwardRefRenderFunction<
                 className="w-2/5"
                 disabled
               />
-              <InputField<TerminalFormState>
+              <InputField<TerminalFormInputState>
                 type="text"
                 translationPrefix="terminal"
                 fieldPath="name"
@@ -97,14 +98,14 @@ const TerminalFormComponent: ForwardRefRenderFunction<
               mdColumns={4}
               className="px-4 sm:gap-x-4 md:gap-x-4 lg:gap-x-4"
             >
-              <InputField<TerminalFormState>
+              <InputField<TerminalFormInputState>
                 type="number"
                 translationPrefix="map"
                 fieldPath="latitude"
                 testId={testIds.latitude}
                 step="any"
               />
-              <InputField<TerminalFormState>
+              <InputField<TerminalFormInputState>
                 type="number"
                 translationPrefix="map"
                 fieldPath="longitude"
@@ -112,7 +113,7 @@ const TerminalFormComponent: ForwardRefRenderFunction<
                 step="any"
               />
 
-              <InputField<TerminalFormState>
+              <InputField<TerminalFormInputState>
                 translationPrefix="terminalDetails.basicDetails"
                 fieldPath="terminalType"
                 testId={testIds.terminalType}

@@ -1,7 +1,7 @@
 import { gql } from '@apollo/client';
 import { useCallback } from 'react';
 import { useDeleteSubstituteOperatingPeriodMutation } from '../../../../generated/graphql';
-import { PeriodType } from '../OccasionalSubstitutePeriod/OccasionalSubstitutePeriodForm.types';
+import { PeriodTypeOutput } from '../OccasionalSubstitutePeriod/OccasionalSubstitutePeriodForm.types';
 
 const GQL_DELETE_SUBSTITUTE_OPERATING_PERIOD = gql`
   mutation DeleteSubstituteOperatingPeriod($ids: [uuid!]!) {
@@ -19,7 +19,11 @@ export function useDeleteSubstituteOperatingPeriod() {
   const [mutateFunction] = useDeleteSubstituteOperatingPeriodMutation();
 
   return useCallback(
-    (periods: ReadonlyArray<Pick<PeriodType, 'periodId' | 'toBeDeleted'>>) =>
+    (
+      periods: ReadonlyArray<
+        Pick<PeriodTypeOutput, 'periodId' | 'toBeDeleted'>
+      >,
+    ) =>
       mutateFunction({
         variables: {
           ids: periods

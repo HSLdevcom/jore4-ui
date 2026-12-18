@@ -13,7 +13,12 @@ export const validityPeriodFormSchema = z.object({
   indefinite: z.boolean(),
 });
 
-export type ValidityPeriodFormState = z.infer<typeof validityPeriodFormSchema>;
+export type ValidityPeriodFormInputState = z.input<
+  typeof validityPeriodFormSchema
+>;
+export type ValidityPeriodFormOutputState = z.output<
+  typeof validityPeriodFormSchema
+>;
 
 // Separate function for validating the validity end date.
 // Run this inside a superRefine after all the schemas have been merged.

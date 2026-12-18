@@ -1,7 +1,7 @@
 import { HELSINKI_CITY_CENTER_COORDINATES } from '../../../redux';
 import { Priority, temporaryPriorities } from '../../../types/enums';
 import { ResultSelection } from '../../common/Search/ResultSelection';
-import { StopSearchFilters } from '../../StopRegistry/Search/Common';
+import { StopSearchFiltersOutput } from '../../StopRegistry/Search/Common';
 
 export type DisplayedRouteParams = {
   readonly lineLabel: string | null;
@@ -19,7 +19,7 @@ export type ViewPortParams = {
 
 export type MapUrlState = {
   readonly displayedRoute: DisplayedRouteParams;
-  readonly filters: StopSearchFilters;
+  readonly filters: StopSearchFiltersOutput;
   readonly resultSelection: ResultSelection;
   readonly viewPort: ViewPortParams;
 };
@@ -46,7 +46,7 @@ export type OpenMapUrlState = {
   readonly displayedRoute?: DisplayedRouteParams;
 
   // Allow setting individual filters (observationDate)
-  readonly filters?: Partial<StopSearchFilters>;
+  readonly filters?: Partial<StopSearchFiltersOutput>;
 
   // Optional result selection
   readonly resultSelection?: ResultSelection;

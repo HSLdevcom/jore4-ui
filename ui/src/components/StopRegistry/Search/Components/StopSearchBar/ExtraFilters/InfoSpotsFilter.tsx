@@ -23,7 +23,7 @@ import {
   standardPosterSizes,
   useGetInfoSpotSizes,
 } from '../../../../Components/InfoSpots';
-import { StopSearchFilters } from '../../../Types';
+import { StopSearchFiltersInput } from '../../../Types';
 import { stopSearchBarTestIds } from '../stopSearchBarTestIds';
 import { DisableableFilterProps } from '../Types/DisableableFilterProps';
 
@@ -123,7 +123,7 @@ export const InfoSpotsFilter: FC<DisableableFilterProps> = ({
 
   const {
     field: { onChange, onBlur, value },
-  } = useController<StopSearchFilters, 'infoSpots'>({
+  } = useController<StopSearchFiltersInput, 'infoSpots'>({
     name: 'infoSpots',
     disabled,
   });
@@ -136,7 +136,7 @@ export const InfoSpotsFilter: FC<DisableableFilterProps> = ({
 
   return (
     <Column className={className}>
-      <InputLabel<StopSearchFilters>
+      <InputLabel<StopSearchFiltersInput>
         fieldPath="infoSpots"
         translationPrefix="stopRegistrySearch.fieldLabels"
       />

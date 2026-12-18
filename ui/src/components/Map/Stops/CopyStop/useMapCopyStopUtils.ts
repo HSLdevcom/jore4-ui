@@ -17,7 +17,10 @@ import {
 import { Point } from '../../../../types';
 import { showDangerToast, showWarningToast } from '../../../../utils';
 import { isDateInRange, parseDate } from '../../../../utils/time';
-import { StopFormState } from '../../../StopRegistry/Stops/Common/StopForm';
+import {
+  StopFormInputState,
+  StopFormOutputState,
+} from '../../../StopRegistry/Stops/Common/StopForm';
 import { useGetStopDetailsLazy } from '../../../StopRegistry/Stops/Queries';
 import {
   mapStopFormStateToInputs,
@@ -29,7 +32,7 @@ import { CreateChanges, StopInfoForEditingOnMap } from '../Types';
 function useDefaultValues(
   draftLocation: Point | null,
   stopInfo: StopInfoForEditingOnMap | null,
-): Partial<StopFormState> | null {
+): Partial<StopFormInputState> | null {
   return useMemo(() => {
     if (draftLocation && stopInfo) {
       return {
@@ -110,7 +113,7 @@ export function useMapCopyStopUtils(
 
   const onCopyStopFormSubmit = async (
     changes: CreateChanges,
-    state: StopFormState,
+    state: StopFormOutputState,
   ) => {
     // There are conflicts, don't copy and warn the user
     if (changes.conflicts?.length) {

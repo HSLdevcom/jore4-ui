@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { StopRegistryTransportModeType } from '../../../../generated/graphql';
 import {
-  ValidityPeriodFormState,
+  ValidityPeriodFormInputState,
+  ValidityPeriodFormOutputState,
   refineValidityPeriodSchema,
   requiredNumber,
   requiredString,
@@ -28,5 +29,7 @@ export const stopAreaFormSchema = z
   .merge(validityPeriodFormSchema)
   .superRefine(refineValidityPeriodSchema);
 
-export type StopAreaFormState = z.infer<typeof stopAreaFormSchema> &
-  ValidityPeriodFormState;
+export type StopAreaFormInputState = z.input<typeof stopAreaFormSchema> &
+  ValidityPeriodFormInputState;
+export type StopAreaFormOutputState = z.output<typeof stopAreaFormSchema> &
+  ValidityPeriodFormOutputState;

@@ -18,7 +18,7 @@ import {
   toEnum,
 } from '../../../../common/Utils/typedRouterState';
 import {
-  RouteSearchFilters,
+  RouteSearchFiltersOutput,
   SearchFor,
   SortRoutesBy,
   defaultFilters,
@@ -27,11 +27,11 @@ import {
 } from '../Types';
 
 type RouteSearchUrlFlatState = SearchPageUrlFlatState<
-  RouteSearchFilters,
+  RouteSearchFiltersOutput,
   SortRoutesBy
 >;
 
-const filterSerializers: UrlStateSerializers<RouteSearchFilters> = {
+const filterSerializers: UrlStateSerializers<RouteSearchFiltersOutput> = {
   query: identity,
   searchFor: identity,
   observationDate: (date) => date.toString(),
@@ -51,7 +51,7 @@ const parseTypesOfLines = parseZodEnumArrayWithAllOption(
   routeSearchFiltersSchema.shape.typesOfLines,
 );
 
-const filterDeserializers: UrlStateDeserializers<RouteSearchFilters> = {
+const filterDeserializers: UrlStateDeserializers<RouteSearchFiltersOutput> = {
   query: identity,
   searchFor: toEnum(Object.values(SearchFor)),
   observationDate: parseDate,
@@ -69,7 +69,7 @@ const defaultValues: RouteSearchUrlFlatState = makeDefaultValues(
 );
 
 function useRouteSearchRouterStateImpl() {
-  return useSearchPageRouterState<RouteSearchFilters, SortRoutesBy>(
+  return useSearchPageRouterState<RouteSearchFiltersOutput, SortRoutesBy>(
     serializers,
     deserializers,
     defaultValues,

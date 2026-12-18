@@ -1,13 +1,17 @@
 import compact from 'lodash/compact';
 import { StopPlaceInfoSpots } from '../../../../../types';
 import { normalizeZoneLabel } from '../../../Types';
-import { InfoSpotState, ItemSizeState, SizedDbItem } from '../Types';
+import {
+  InfoSpotOutputState,
+  ItemSizeOutputState,
+  SizedDbItem,
+} from '../Types';
 import { mapStringToPurpose } from './infoSpotPurposeUtils';
 
 function determineItemSize({
   width = null,
   height = null,
-}: SizedDbItem): ItemSizeState {
+}: SizedDbItem): ItemSizeOutputState {
   if (width !== null && height !== null) {
     return { uiState: 'EXISTING', width, height };
   }
@@ -17,7 +21,7 @@ function determineItemSize({
 
 export function mapInfoSpotDataToFormState(
   infoSpot: StopPlaceInfoSpots,
-): InfoSpotState {
+): InfoSpotOutputState {
   return {
     infoSpotId: infoSpot.id ?? null,
     backlight: infoSpot.backlight ?? null,

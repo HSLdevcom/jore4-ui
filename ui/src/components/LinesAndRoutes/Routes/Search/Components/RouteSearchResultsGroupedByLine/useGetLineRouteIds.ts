@@ -8,7 +8,7 @@ import {
   ResolveLineRouteIdsForSearchQueryVariables,
 } from '../../../../../../generated/graphql';
 import { convertArrayTypeForHasura, log } from '../../../../../../utils';
-import { RouteSearchFilters, WithId } from '../../Types';
+import { RouteSearchFiltersOutput, WithId } from '../../Types';
 import { routeSearchFiltersToDBArgs } from '../../Utils';
 import { RoutesGroupedByLine } from './useGroupRoutesByLine';
 
@@ -59,7 +59,7 @@ function updateLineRouteListings(
 
 async function fetchAndProcessIds(
   apollo: ApolloClient,
-  filters: RouteSearchFilters,
+  filters: RouteSearchFiltersOutput,
   fetchRoutesForLines: ReadonlyArray<UUID>,
 ): Promise<LineRouteListings | null> {
   if (fetchRoutesForLines.length === 0) {
@@ -93,7 +93,7 @@ async function fetchAndProcessIds(
 }
 
 function useFetchMissingRouteIds(
-  filters: RouteSearchFilters,
+  filters: RouteSearchFiltersOutput,
   lineRouteListings: LineRouteListings,
   setLineRouteListings: Dispatch<SetStateAction<LineRouteListings>>,
 ) {
@@ -130,7 +130,7 @@ function useFetchMissingRouteIds(
 }
 
 export function useGetLineRouteIds(
-  filters: RouteSearchFilters,
+  filters: RouteSearchFiltersOutput,
   routesByLines: ReadonlyArray<RoutesGroupedByLine>,
 ): GetLineRouteIdsFn {
   const [lineRouteListings, setLineRouteListings] = useState<LineRouteListings>(

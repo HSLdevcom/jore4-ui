@@ -13,14 +13,15 @@ import { ReusableComponentsVehicleModeEnum } from '../../../../../generated/grap
 import { mapToShortDate } from '../../../../../utils/time';
 import { comboboxStyles } from '../../../../common/Dropdowns';
 import {
-  StopModalStopAreaFormSchema,
+  StopModalStopAreaFormInputState,
+  StopModalStopAreaFormOutputState,
   useFindStopAreas,
 } from '../../Common/StopForm';
 
 type StopAreaSearchComboboxProps = {
   readonly vehicleMode: ReusableComponentsVehicleModeEnum | null | undefined;
-  readonly value: StopModalStopAreaFormSchema | null;
-  readonly onChange: (value: StopModalStopAreaFormSchema | null) => void;
+  readonly value: StopModalStopAreaFormOutputState | null;
+  readonly onChange: (value: StopModalStopAreaFormOutputState | null) => void;
   readonly disabled: boolean;
   readonly inputTestId: string;
   readonly optionTestId: (code: string) => string;
@@ -71,7 +72,7 @@ export const StopAreaSearchCombobox: FC<StopAreaSearchComboboxProps> = ({
       disabled={disabled}
     >
       <div className="flex h-(--input-height)">
-        <ComboboxInput<StopModalStopAreaFormSchema>
+        <ComboboxInput<StopModalStopAreaFormInputState>
           className={comboboxStyles.input(
             'grow border-r-0 outline-0 ui-not-open:rounded-tr-none ui-not-open:rounded-br-none',
             'ui-open:rounded-bl-none',

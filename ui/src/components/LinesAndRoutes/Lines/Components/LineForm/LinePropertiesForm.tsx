@@ -28,7 +28,8 @@ export const schema = z.object({
   typeOfLine: z.nativeEnum(RouteTypeOfLineEnum),
 });
 
-export type FormState = z.infer<typeof schema>;
+export type FormInputState = z.input<typeof schema>;
+export type FormOutputState = z.output<typeof schema>;
 
 const testIds = {
   form: 'LinePropertiesForm',
@@ -55,7 +56,7 @@ export const LinePropertiesForm: FC<LinePropertiesFormProps> = ({
   editing,
 }) => {
   const { t } = useTranslation();
-  const { getValues, watch } = useFormContext<FormState>();
+  const { getValues, watch } = useFormContext<FormInputState>();
 
   // Open the "name versions" section by default when any non-primary name is missing.
   const [showNameVersions, setShowNameVersions] = useState<boolean>(
@@ -74,7 +75,7 @@ export const LinePropertiesForm: FC<LinePropertiesFormProps> = ({
       </Row>
       <FormColumn>
         <FormRow mdColumns={3}>
-          <InputField<FormState>
+          <InputField<FormInputState>
             type="text"
             translationPrefix="lines"
             fieldPath="label"
@@ -84,7 +85,7 @@ export const LinePropertiesForm: FC<LinePropertiesFormProps> = ({
           />
         </FormRow>
         <FormRow mdColumns={3}>
-          <InputField<FormState>
+          <InputField<FormInputState>
             type="text"
             className="col-span-2"
             translationPrefix="lines"
@@ -114,7 +115,7 @@ export const LinePropertiesForm: FC<LinePropertiesFormProps> = ({
         {showNameVersions && (
           <FormColumn id="nameVersions">
             <FormRow mdColumns={3}>
-              <InputField<FormState>
+              <InputField<FormInputState>
                 type="text"
                 className="col-span-2"
                 translationPrefix="lines"
@@ -124,7 +125,7 @@ export const LinePropertiesForm: FC<LinePropertiesFormProps> = ({
               />
             </FormRow>
             <FormRow mdColumns={3}>
-              <InputField<FormState>
+              <InputField<FormInputState>
                 type="text"
                 className="col-span-2"
                 translationPrefix="lines"
@@ -133,7 +134,7 @@ export const LinePropertiesForm: FC<LinePropertiesFormProps> = ({
               />
             </FormRow>
             <FormRow mdColumns={3}>
-              <InputField<FormState>
+              <InputField<FormInputState>
                 type="text"
                 className="col-span-2"
                 translationPrefix="lines"
@@ -143,7 +144,7 @@ export const LinePropertiesForm: FC<LinePropertiesFormProps> = ({
               />
             </FormRow>
             <FormRow mdColumns={3}>
-              <InputField<FormState>
+              <InputField<FormInputState>
                 type="text"
                 className="col-span-2"
                 translationPrefix="lines"
@@ -153,7 +154,7 @@ export const LinePropertiesForm: FC<LinePropertiesFormProps> = ({
               />
             </FormRow>
             <FormRow mdColumns={3}>
-              <InputField<FormState>
+              <InputField<FormInputState>
                 type="text"
                 className="col-span-2"
                 translationPrefix="lines"
@@ -164,7 +165,7 @@ export const LinePropertiesForm: FC<LinePropertiesFormProps> = ({
           </FormColumn>
         )}
         <FormRow mdColumns={3}>
-          <InputField<FormState>
+          <InputField<FormInputState>
             translationPrefix="lines"
             fieldPath="transportTarget"
             testId={testIds.transportTargetDropdown}
@@ -174,7 +175,7 @@ export const LinePropertiesForm: FC<LinePropertiesFormProps> = ({
             )}
             required
           />
-          <InputField<FormState>
+          <InputField<FormInputState>
             translationPrefix="lines"
             fieldPath="primaryVehicleMode"
             testId={testIds.vehicleModeDropdown}
@@ -182,7 +183,7 @@ export const LinePropertiesForm: FC<LinePropertiesFormProps> = ({
             inputElementRenderer={(props) => <VehicleModeDropdown {...props} />}
             required
           />
-          <InputField<FormState>
+          <InputField<FormInputState>
             translationPrefix="lines"
             fieldPath="typeOfLine"
             testId={testIds.lineTypeDropdown}
@@ -197,7 +198,7 @@ export const LinePropertiesForm: FC<LinePropertiesFormProps> = ({
           />
         </FormRow>
         <FormRow mdColumns={3}>
-          <InputField<FormState>
+          <InputField<FormInputState>
             className="col-span-2"
             translationPrefix="lines"
             fieldPath="description"

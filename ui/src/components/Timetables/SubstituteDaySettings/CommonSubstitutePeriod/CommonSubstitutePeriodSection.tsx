@@ -15,7 +15,7 @@ import {
   CommonSubstitutePeriodForm,
   mapCommonSubstituteOperatingPeriodsToCommonDays,
 } from './CommonSubstitutePeriodForm';
-import { FormState } from './CommonSubstitutePeriodForm.types';
+import { FormOutputState } from './CommonSubstitutePeriodForm.types';
 
 type CommonSubstitutePeriodSectionProps = {
   readonly className?: string;
@@ -49,7 +49,7 @@ export const CommonSubstitutePeriodSection: FC<
   const editSubstituteOperatingPeriod = useEditSubstituteOperatingPeriod();
   const deleteSubstituteOperatingPeriod = useDeleteSubstituteOperatingPeriod();
 
-  const onSubmit = async (form: FormState) => {
+  const onSubmit = async (form: FormOutputState) => {
     // Filter out days that are not already in database or are not added in UI
     // Add to begin/end date for each day to match
     // occasional substitute operating periods form type

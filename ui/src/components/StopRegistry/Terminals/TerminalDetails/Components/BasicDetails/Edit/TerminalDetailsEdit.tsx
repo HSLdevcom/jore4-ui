@@ -25,10 +25,14 @@ import {
   FormRow,
 } from '../../../../../../common/LayoutComponents';
 import { AlternativeNamesEdit } from '../../../../../Components/AlternativeNames';
-import { SelectedStop } from '../../../../../Components/SelectMemberStops/common';
+import { SelectedStopOutput } from '../../../../../Components/SelectMemberStops/common';
 import { TerminalTypeDropdown } from '../../../../../Components/TerminalTypeDropdown';
 import { TerminalType } from '../../../../../Types/TerminalType';
-import { TerminalFormState, terminalFormSchema } from './schema';
+import {
+  TerminalFormInputState,
+  TerminalFormOutputState,
+  terminalFormSchema,
+} from './schema';
 import { useUpdateTerminalDetails } from './useUpdateTerminalDetails';
 
 const testIds = {
@@ -47,7 +51,7 @@ function mapQuayToSelectedStop(
   terminal: EnrichedParentStopPlace,
   stopPlace: MemberStopStopPlaceDetailsFragment,
   quay: MemberStopQuayDetailsFragment,
-): SelectedStop {
+): SelectedStopOutput {
   const validityStart = mapToISODate(
     findKeyValue(quay, KnownValueKey.ValidityStart),
   );
@@ -81,7 +85,7 @@ function extractSelectedStops(terminal: EnrichedParentStopPlace) {
 
 export function mapTerminalDataToFormState(
   terminal: EnrichedParentStopPlace,
-): TerminalFormState {
+): TerminalFormInputState {
   const { latitude, longitude } = mapLngLatToPoint(
     terminal.geometry?.coordinates ?? [],
   );
@@ -134,7 +138,7 @@ const TerminalDetailsEditImpl: ForwardRefRenderFunction<
   const { updateTerminalDetails, defaultErrorHandler } =
     useUpdateTerminalDetails();
   const { setIsLoading } = useLoader(Operation.ModifyTerminal);
-  const onSubmit = async (state: TerminalFormState) => {
+  const onSubmit = async (state: TerminalFormOutputState) => {
     setIsLoading(true);
     try {
       await updateTerminalDetails({ terminal, state });
@@ -151,7 +155,7 @@ const TerminalDetailsEditImpl: ForwardRefRenderFunction<
     () => mapTerminalDataToFormState(terminal),
     [terminal],
   );
-  const methods = useForm<TerminalFormState>({
+  const methods = useForm<TerminalFormInputState>({
     defaultValues,
     resolver: zodResolver(terminalFormSchema),
   });
@@ -164,7 +168,7 @@ const TerminalDetailsEditImpl: ForwardRefRenderFunction<
         <FormColumn>
           <FormRow lgColumns={3} mdColumns={2}>
             <Column>
-              <InputField<TerminalFormState>
+              <InputField<TerminalFormInputState>
                 type="text"
                 translationPrefix="terminalDetails.basicDetails"
                 fieldPath="privateCode"
@@ -173,7 +177,7 @@ const TerminalDetailsEditImpl: ForwardRefRenderFunction<
               />
             </Column>
             <Column>
-              <InputField<TerminalFormState>
+              <InputField<TerminalFormInputState>
                 type="text"
                 translationPrefix="terminalDetails.basicDetails"
                 fieldPath="name"
@@ -182,7 +186,7 @@ const TerminalDetailsEditImpl: ForwardRefRenderFunction<
               />
             </Column>
             <Column>
-              <InputField<TerminalFormState>
+              <InputField<TerminalFormInputState>
                 type="text"
                 translationPrefix="terminalDetails.basicDetails"
                 fieldPath="nameSwe"
@@ -192,7 +196,7 @@ const TerminalDetailsEditImpl: ForwardRefRenderFunction<
           </FormRow>
           <FormRow mdColumns={1}>
             <Column>
-              <InputField<TerminalFormState>
+              <InputField<TerminalFormInputState>
                 type="text"
                 translationPrefix="stopDetails"
                 fieldPath="description.value"
@@ -204,7 +208,7 @@ const TerminalDetailsEditImpl: ForwardRefRenderFunction<
           <AlternativeNamesEdit />
           <FormRow lgColumns={5} mdColumns={2}>
             <Column>
-              <InputField<TerminalFormState>
+              <InputField<TerminalFormInputState>
                 translationPrefix="terminalDetails.basicDetails"
                 fieldPath="terminalType"
                 testId={testIds.terminalType}
@@ -215,7 +219,7 @@ const TerminalDetailsEditImpl: ForwardRefRenderFunction<
               />
             </Column>
             <Column>
-              <InputField<TerminalFormState>
+              <InputField<TerminalFormInputState>
                 type="text"
                 translationPrefix="terminalDetails.basicDetails"
                 fieldPath="departurePlatforms"
@@ -223,7 +227,7 @@ const TerminalDetailsEditImpl: ForwardRefRenderFunction<
               />
             </Column>
             <Column>
-              <InputField<TerminalFormState>
+              <InputField<TerminalFormInputState>
                 type="text"
                 translationPrefix="terminalDetails.basicDetails"
                 fieldPath="arrivalPlatforms"
@@ -231,7 +235,7 @@ const TerminalDetailsEditImpl: ForwardRefRenderFunction<
               />
             </Column>
             <Column>
-              <InputField<TerminalFormState>
+              <InputField<TerminalFormInputState>
                 type="text"
                 translationPrefix="terminalDetails.basicDetails"
                 fieldPath="loadingPlatforms"
@@ -239,7 +243,7 @@ const TerminalDetailsEditImpl: ForwardRefRenderFunction<
               />
             </Column>
             <Column>
-              <InputField<TerminalFormState>
+              <InputField<TerminalFormInputState>
                 type="text"
                 translationPrefix="terminalDetails.basicDetails"
                 fieldPath="electricCharging"

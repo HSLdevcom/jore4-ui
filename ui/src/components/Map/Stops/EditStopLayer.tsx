@@ -30,8 +30,8 @@ import {
   mapStopToCommonConflictItem,
 } from '../../LinesAndRoutes/Common/ConflictResolverModal';
 import {
-  StopFormState,
-  StopModalStopAreaFormSchema,
+  StopFormInputState,
+  StopModalStopAreaFormOutputState,
 } from '../../StopRegistry/Stops/Common/StopForm';
 import { EditStoplayerRef } from '../refTypes';
 import { useMapDataLayerLoader } from '../Utils/useMapDataLayerLoader';
@@ -52,7 +52,7 @@ import {
 
 function enrichedStopAreaToStopModalStopAreaFormSchema(
   editedStopAreaData: EnrichedStopPlace,
-): StopModalStopAreaFormSchema | null {
+): StopModalStopAreaFormOutputState | null {
   if (
     !editedStopAreaData.id ||
     !editedStopAreaData.privateCode?.value ||
@@ -86,7 +86,7 @@ function useDefaultValues(
   draftLocation: Point | null,
   draftVehicleMode: ReusableComponentsVehicleModeEnum | null,
   stopInfo: StopInfoForEditingOnMap | null,
-): Partial<StopFormState> | null {
+): Partial<StopFormInputState> | null {
   const editedStopAreaData = useAppSelector(selectEditedStopAreaData);
 
   return useMemo(() => {

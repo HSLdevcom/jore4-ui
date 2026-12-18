@@ -5,6 +5,9 @@ export const terminalAddStopsFormSchema = z.object({
   selectedStops: z.array(selectedStopSchema).default([]),
 });
 
-export type TerminalAddStopsFormState = z.infer<
+export type TerminalAddStopsFormInputState = z.input<
+  typeof terminalAddStopsFormSchema
+>;
+export type TerminalAddStopsFormOutputState = z.output<
   typeof terminalAddStopsFormSchema
 >;

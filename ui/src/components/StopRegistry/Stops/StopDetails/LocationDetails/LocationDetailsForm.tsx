@@ -19,7 +19,11 @@ import {
   Row,
 } from '../../../../common/LayoutComponents';
 import { LocationTerminalDetails } from './LocationTerminalDetails';
-import { LocationDetailsFormState, locationDetailsFormSchema } from './schema';
+import {
+  LocationDetailsFormInputState,
+  LocationDetailsFormOutputState,
+  locationDetailsFormSchema,
+} from './schema';
 import { LocationSignContentType } from './types';
 
 const testIds = {
@@ -37,8 +41,8 @@ const testIds = {
 
 type LocationDetailsFormComponentProps = {
   readonly className?: string;
-  readonly defaultValues: Partial<LocationDetailsFormState>;
-  readonly onSubmit: (state: LocationDetailsFormState) => void;
+  readonly defaultValues: Partial<LocationDetailsFormInputState>;
+  readonly onSubmit: (state: LocationDetailsFormOutputState) => void;
   readonly stop: StopWithDetails;
   readonly onCancel: () => void;
   readonly testIdPrefix: string;
@@ -53,7 +57,7 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
 ) => {
   const { t } = useTranslation();
 
-  const methods = useForm<LocationDetailsFormState>({
+  const methods = useForm<LocationDetailsFormOutputState>({
     defaultValues,
     resolver: zodResolver(locationDetailsFormSchema),
   });
@@ -66,13 +70,13 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
         <LocationTerminalDetails stop={stop} />
         <FormColumn>
           <Row className="mt-5 flex-wrap gap-4">
-            <InputField<LocationDetailsFormState>
+            <InputField<LocationDetailsFormOutputState>
               type="text"
               translationPrefix="stopDetails.location"
               fieldPath="streetAddress"
               testId={testIds.streetAddress}
             />
-            <InputField<LocationDetailsFormState>
+            <InputField<LocationDetailsFormOutputState>
               type="text"
               inputClassName="w-24"
               translationPrefix="stopDetails.location"
@@ -123,7 +127,7 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
             </Column>
           </Row>
           <Row className="flex-wrap gap-4">
-            <InputField<LocationDetailsFormState>
+            <InputField<LocationDetailsFormOutputState>
               type="number"
               inputClassName="w-36"
               translationPrefix="stopDetails.location"
@@ -132,7 +136,7 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
               fieldPath="latitude"
               testId={testIds.latitude}
             />
-            <InputField<LocationDetailsFormState>
+            <InputField<LocationDetailsFormOutputState>
               type="number"
               inputClassName="w-36"
               translationPrefix="stopDetails.location"
@@ -140,7 +144,7 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
               fieldPath="longitude"
               testId={testIds.longitude}
             />
-            <InputField<LocationDetailsFormState>
+            <InputField<LocationDetailsFormOutputState>
               type="number"
               inputClassName="w-32"
               translationPrefix="stopDetails.location"
@@ -148,7 +152,7 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
               fieldPath="altitude"
               testId={testIds.altitude}
             />
-            <InputField<LocationDetailsFormState>
+            <InputField<LocationDetailsFormOutputState>
               type="number"
               inputClassName="w-32"
               translationPrefix="stopDetails.location.input"
@@ -159,13 +163,13 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
           </Row>
           <HorizontalSeparator />
           <Row className="flex-wrap gap-4">
-            <InputField<LocationDetailsFormState>
+            <InputField<LocationDetailsFormOutputState>
               type="text"
               translationPrefix="stopDetails.location"
               fieldPath="platformNumber"
               testId={testIds.platformNumber}
             />
-            <InputField<LocationDetailsFormState>
+            <InputField<LocationDetailsFormOutputState>
               translationPrefix="stopDetails.location"
               fieldPath="signContentType"
               testId={testIds.signContentType}

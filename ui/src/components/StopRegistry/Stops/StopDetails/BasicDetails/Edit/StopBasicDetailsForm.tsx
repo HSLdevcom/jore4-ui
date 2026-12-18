@@ -20,15 +20,19 @@ import {
 } from '../../../../../common/LayoutComponents';
 import { CreateTimingPlaceModal } from '../../../Common';
 import { StopAreaDetailsSection } from '../BasicDetailsStopAreaFields';
-import { StopBasicDetailsFormState, schema } from './schema';
+import {
+  StopBasicDetailsFormInputState,
+  StopBasicDetailsFormOutputState,
+  schema,
+} from './schema';
 import { StopLabelAndLocationFormRow } from './StopLabelAndLocationFormRow';
 import { StopOtherDetailsFormRow } from './StopOtherDetailsFormRow';
 import { StopTypesFormRow } from './StopTypesFormRow';
 
 type StopBasicDetailsFormComponentProps = {
   readonly className?: string;
-  readonly defaultValues: Partial<StopBasicDetailsFormState>;
-  readonly onSubmit: (state: StopBasicDetailsFormState) => void;
+  readonly defaultValues: Partial<StopBasicDetailsFormInputState>;
+  readonly onSubmit: (state: StopBasicDetailsFormOutputState) => void;
   readonly stop: StopWithDetails;
   readonly isHybrid?: boolean;
   readonly onCancel: () => void;
@@ -53,7 +57,7 @@ const StopBasicDetailsFormComponent: ForwardRefRenderFunction<
   const dispatch = useDispatch();
   const isTimingPlaceModalOpen = useAppSelector(selectIsTimingPlaceModalOpen);
 
-  const methods = useForm<StopBasicDetailsFormState>({
+  const methods = useForm<StopBasicDetailsFormInputState>({
     defaultValues,
     resolver: zodResolver(schema),
   });

@@ -12,7 +12,7 @@ import {
   CREATE_NEW_ORGANISATION_OPTION,
   ChooseOrganisationDropdown,
 } from './OrganisationDropdown';
-import { MaintenanceDetailsFormState } from './schema';
+import { MaintenanceDetailsFormInputState } from './schema';
 
 const testIds = {
   maintainerDropdown: 'MaintainerFormFields::maintainerDropdown',
@@ -39,7 +39,7 @@ export const MaintainerFormFields: FC<MaintainerFormFieldsProps> = ({
 }) => {
   const { t } = useTranslation();
   const { setValue, resetField, watch } =
-    useFormContext<MaintenanceDetailsFormState>();
+    useFormContext<MaintenanceDetailsFormInputState>();
   const selectedMaintainerId = watch(`maintainers.${maintainerType}`);
   const selectedMaintainer = organisations.find(
     (o) => o?.id === selectedMaintainerId,
@@ -73,7 +73,7 @@ export const MaintainerFormFields: FC<MaintainerFormFieldsProps> = ({
   return (
     <div data-testid={testId} className="grid gap-4">
       <div className="lg:row-span-1 lg:row-start-1">
-        <InputField<MaintenanceDetailsFormState>
+        <InputField<MaintenanceDetailsFormInputState>
           translationPrefix="stopDetails.maintenance"
           fieldPath={`maintainers.${maintainerType}`}
           testId={testIds.maintainerDropdown}

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { EnumDropdown } from '../../../../../common/Dropdowns';
 import { InputLabel } from '../../../../../common/Inputs';
 import { Column } from '../../../../../common/LayoutComponents';
-import { RouteSearchFilters, SearchFor } from '../../Types';
+import { RouteSearchFiltersInput, SearchFor } from '../../Types';
 
 const testIds = { searchFor: 'RouteSearch::BasicFilters::SearchFor' };
 
@@ -31,7 +31,7 @@ export const SearchForDropdown: FC<SearchForDropdownProps> = ({
 
   const {
     field: { onChange, ...controls },
-  } = useController<RouteSearchFilters, 'searchFor'>({
+  } = useController<RouteSearchFiltersInput, 'searchFor'>({
     name: 'searchFor',
   });
 

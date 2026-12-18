@@ -10,4 +10,7 @@ export const mirroredQuayFormSchema = z
   })
   .merge(reasonForChangeFormSchema);
 
-export type MirroredQuayFormState = z.infer<typeof mirroredQuayFormSchema>;
+export type MirroredQuayFormInputState = z.input<typeof mirroredQuayFormSchema>;
+export type MirroredQuayFormOutputState = z.output<
+  typeof mirroredQuayFormSchema
+>;

@@ -10,7 +10,7 @@ import {
   useResultSelection,
 } from '../../../../common/Search/ResultSelection';
 import {
-  RouteSearchFilters,
+  RouteSearchFiltersOutput,
   RouteSearchResult,
   SortRoutesBy,
   SortingInfo,
@@ -30,7 +30,7 @@ const groupIfSortedBy = [SortRoutesBy.LABEL, SortRoutesBy.NAME];
 
 type ResultListImplProps = {
   readonly className?: string;
-  readonly filters: RouteSearchFilters;
+  readonly filters: RouteSearchFiltersOutput;
   readonly onBatchUpdateSelection: BatchUpdateSelection;
   readonly onToggleSelection: (id: string) => void;
   readonly resultSelection: ResultSelection;

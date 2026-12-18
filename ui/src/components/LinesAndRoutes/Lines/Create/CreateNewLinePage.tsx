@@ -15,7 +15,7 @@ import {
   ConflictResolverModal,
   mapLineToCommonConflictItem,
 } from '../../Common/ConflictResolverModal';
-import { FormState, LineForm } from '../Components';
+import { FormOutputState, LineForm } from '../Components';
 import { useCreateLine } from './useCreateLine';
 
 export const CreateNewLinePage: FC = () => {
@@ -32,7 +32,7 @@ export const CreateNewLinePage: FC = () => {
     priority: Priority.Draft,
   };
 
-  const onSubmit = async (form: FormState) => {
+  const onSubmit = async (form: FormOutputState) => {
     try {
       const changes = await prepareCreate({ form });
       if (changes.conflicts?.length) {

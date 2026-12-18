@@ -6,16 +6,16 @@ import {
 import { EnrichedParentStopPlace } from '../../../../../../types';
 import { showDangerToastWithError } from '../../../../../../utils';
 import {
-  ExternalLinksFormState,
-  ExternalLinksState,
+  ExternalLinksFormOutputState,
+  ExternalLinksOutputState,
 } from '../../../../Components/ExternalLinks/schema';
 
 type EditTiamatParams = {
-  readonly state: ExternalLinksFormState;
+  readonly state: ExternalLinksFormOutputState;
   readonly terminal: EnrichedParentStopPlace;
 };
 
-function mapExternalLinkFormToInput(externalLink: ExternalLinksState) {
+function mapExternalLinkFormToInput(externalLink: ExternalLinksOutputState) {
   return {
     name: externalLink.name,
     location: externalLink.location,
@@ -69,7 +69,7 @@ export function useEditTerminalExternalLinks() {
     state,
     terminal,
   }: {
-    state: ExternalLinksFormState;
+    state: ExternalLinksFormOutputState;
     terminal: EnrichedParentStopPlace;
   }) => {
     await updateTiamatStopPlace({

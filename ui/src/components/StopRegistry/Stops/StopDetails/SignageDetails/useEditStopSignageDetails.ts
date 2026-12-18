@@ -5,10 +5,10 @@ import { StopWithDetails } from '../../../../../types';
 import { showDangerToast } from '../../../../../utils';
 import { omitTypeName } from '../../../Utils';
 import { getQuayIdsFromStopExcept } from '../../Queries';
-import { SignageDetailsFormState } from './schema';
+import { SignageDetailsFormOutputState } from './schema';
 
 type EditTiamatParams = {
-  readonly state: SignageDetailsFormState;
+  readonly state: SignageDetailsFormOutputState;
   readonly stop: StopWithDetails;
 };
 

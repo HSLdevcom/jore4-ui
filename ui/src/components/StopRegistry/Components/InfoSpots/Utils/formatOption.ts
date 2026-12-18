@@ -1,6 +1,6 @@
 import { TFunction } from 'i18next';
 import {
-  ItemSizeState,
+  ItemSizeOutputState,
   PosterSize,
   SizedDbItem,
   allKnownPosterSizes,
@@ -20,7 +20,7 @@ function formatSize(size: PosterSize): string {
 }
 
 function assertValidSize(
-  option: ItemSizeState | PosterSize,
+  option: ItemSizeOutputState | PosterSize,
 ): asserts option is PosterSize {
   if (typeof option.width !== 'number' || typeof option.height !== 'number') {
     throw new TypeError(
@@ -42,7 +42,7 @@ export function formatPosterSizeOption(option: PosterSize): string {
 
 export function formatItemSizeOption(
   t: TFunction,
-  option: ItemSizeState,
+  option: ItemSizeOutputState,
 ): string {
   if (option.uiState === 'UNKNOWN') {
     return t(($) => $.stopDetails.infoSpots.sizes.unknown);

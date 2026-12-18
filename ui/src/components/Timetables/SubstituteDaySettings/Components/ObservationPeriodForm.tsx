@@ -74,7 +74,7 @@ const observationPeriodSchema = z
     }
   });
 
-type ObservationPeriodSchema = z.infer<typeof observationPeriodSchema>;
+type ObservationPeriodInputState = z.input<typeof observationPeriodSchema>;
 
 function toDefaultValues(dateRange: DateRange) {
   return {
@@ -101,7 +101,7 @@ export const ObservationPeriodForm: FC<ObservationPeriodFormProps> = ({
     },
   } = useAppSelector(selectTimetable);
 
-  const form = useForm<ObservationPeriodSchema>({
+  const form = useForm<ObservationPeriodInputState>({
     defaultValues: toDefaultValues(dateRange),
     resolver: zodResolver(observationPeriodSchema),
   });
@@ -131,7 +131,7 @@ export const ObservationPeriodForm: FC<ObservationPeriodFormProps> = ({
         <div className="grid grid-flow-row">
           <div className="row grid w-full grid-flow-col grid-cols-3 self-center">
             <div className="col col-span-3 flex items-start gap-8">
-              <InputField<ObservationPeriodSchema>
+              <InputField<ObservationPeriodInputState>
                 type="date"
                 translationPrefix="timetables.observationPeriodForm"
                 fieldPath="startDate"
@@ -139,7 +139,7 @@ export const ObservationPeriodForm: FC<ObservationPeriodFormProps> = ({
                 disabled={formDisabled}
                 required
               />
-              <InputField<ObservationPeriodSchema>
+              <InputField<ObservationPeriodInputState>
                 type="date"
                 translationPrefix="timetables.observationPeriodForm"
                 fieldPath="endDate"

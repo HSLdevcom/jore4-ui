@@ -1,13 +1,13 @@
 import { FC } from 'react';
 import { JoreComboboxButton } from '../../../../common/Dropdowns';
-import { SelectedStop } from './schema';
+import { SelectedStopOutput } from './schema';
 
 const testIds = {
   button: 'SelectMemberStopsDropdownButton',
 };
 
 type SelectMemberStopsDropdownButtonProps = {
-  readonly selected: ReadonlyArray<SelectedStop>;
+  readonly selected: ReadonlyArray<SelectedStopOutput>;
 };
 
 export const SelectMemberStopsDropdownButton: FC<

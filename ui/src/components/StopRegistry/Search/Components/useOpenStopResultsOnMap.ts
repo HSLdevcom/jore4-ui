@@ -42,7 +42,7 @@ import {
 } from '../../../Map/Types';
 import { StopSearchRow } from '../../Components';
 import { filtersAndResultSelectionToQueryVariables } from '../Common';
-import { StopSearchFilters } from '../Types';
+import { StopSearchFiltersOutput } from '../Types';
 
 const GQL_GET_STOP_SEARCH_RESULT_LOCATIONS = gql`
   query GetStopSearchResultDetailsForMap(
@@ -198,7 +198,7 @@ function useResolveAllResultDetailsForMap() {
 
   return useCallback(
     async (
-      filters: StopSearchFilters,
+      filters: StopSearchFiltersOutput,
       resultSelection: ResultSelection,
     ): Promise<Array<IdAndCentroid> | null> => {
       const result = await apollo.query<
@@ -235,7 +235,7 @@ type ByStopResultParams = {
 };
 
 export type OpenStopResultsOnMapParams = {
-  readonly filters: StopSearchFilters;
+  readonly filters: StopSearchFiltersOutput;
   readonly resultSelection: ResultSelection;
 } & (
   ByStopResultParams | { readonly [key in keyof ByStopResultParams]?: never }

@@ -1,6 +1,6 @@
 import { FC, Fragment } from 'react';
 import { useGroupedResultSelection } from '../../../common/Search/ResultSelection';
-import { PgIdType, StopSearchHistoryState } from '../Types';
+import { PgIdTypeOutput, StopSearchHistoryState } from '../Types';
 import { useStopSearchRouterState } from '../Utils';
 import { ActiveLineHeader } from './ActiveLineHeader';
 import { LineRoutesListing } from './LineRoutesListing';
@@ -25,7 +25,7 @@ export const StopsByLineSearchGroupedStopsResults: FC<
   } = useStopSearchRouterState();
 
   const { onBatchUpdateSelection, onToggleSelectAll } =
-    useGroupedResultSelection<StopSearchHistoryState, PgIdType>(
+    useGroupedResultSelection<StopSearchHistoryState, PgIdTypeOutput>(
       setHistoryState,
     );
 

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StopWithDetails } from '../../../../../types';
 import { showSuccessToast } from '../../../../../utils';
 import { ExternalLinks } from '../../../Components/ExternalLinks/ExternalLinks';
-import { ExternalLinksFormState } from '../../../Components/ExternalLinks/schema';
+import { ExternalLinksFormOutputState } from '../../../Components/ExternalLinks/schema';
 import { useEditStopExternalLinks } from './useEditExternalLinks';
 
 type ExternalLinksProps = {
@@ -17,7 +17,7 @@ export const StopExternalLinks: FC<ExternalLinksProps> = ({ stop }) => {
   const { saveStopPlaceExternalLinks, defaultErrorHandler } =
     useEditStopExternalLinks();
 
-  const onSubmit = async (state: ExternalLinksFormState) => {
+  const onSubmit = async (state: ExternalLinksFormOutputState) => {
     try {
       await saveStopPlaceExternalLinks({ state, stop });
 

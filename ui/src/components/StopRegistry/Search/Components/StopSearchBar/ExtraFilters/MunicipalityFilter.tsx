@@ -6,7 +6,7 @@ import { InputLabel, ValidationErrorList } from '../../../../../common/Inputs';
 import { Column } from '../../../../../common/LayoutComponents';
 import { EnumFilter } from '../../../../../common/Search/SearchBar';
 import {
-  StopSearchFilters,
+  StopSearchFiltersInput,
   StringMunicipality,
   knownMunicipalities,
 } from '../../../Types';
@@ -36,14 +36,14 @@ export const MunicipalityFilter: FC<DisableableFilterProps> = ({
 }) => {
   const {
     field: { onBlur, onChange, value },
-  } = useController<StopSearchFilters, 'municipalities'>({
+  } = useController<StopSearchFiltersInput, 'municipalities'>({
     name: 'municipalities',
     disabled,
   });
 
   return (
     <Column className={className}>
-      <InputLabel<StopSearchFilters>
+      <InputLabel<StopSearchFiltersInput>
         fieldPath="municipalities"
         translationPrefix="stopRegistrySearch.fieldLabels"
       />
@@ -59,7 +59,7 @@ export const MunicipalityFilter: FC<DisableableFilterProps> = ({
         value={value}
       />
 
-      <ValidationErrorList<StopSearchFilters> fieldPath="municipalities" />
+      <ValidationErrorList<StopSearchFiltersInput> fieldPath="municipalities" />
     </Column>
   );
 };

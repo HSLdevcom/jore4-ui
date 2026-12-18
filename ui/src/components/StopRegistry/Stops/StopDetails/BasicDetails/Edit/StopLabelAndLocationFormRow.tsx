@@ -4,7 +4,7 @@ import { mapStopPlaceStateToUiName } from '../../../../../../utils/i18n';
 import { EnumDropdown } from '../../../../../common/Dropdowns';
 import { InputField } from '../../../../../common/Inputs';
 import { Column, FormRow } from '../../../../../common/LayoutComponents';
-import { StopBasicDetailsFormState } from './schema';
+import { StopBasicDetailsFormInputState } from './schema';
 
 const testIds = {
   label: 'StopBasicDetailsForm::label',
@@ -22,7 +22,7 @@ export const StopLabelAndLocationFormRow = () => {
       <h3>{t(($) => $.stopDetails.basicDetails.stopInformation)}</h3>
       <FormRow mdColumns={5}>
         <Column>
-          <InputField<StopBasicDetailsFormState>
+          <InputField<StopBasicDetailsFormInputState>
             type="text"
             translationPrefix="stopDetails.basicDetails"
             fieldPath="label"
@@ -33,7 +33,7 @@ export const StopLabelAndLocationFormRow = () => {
           />
         </Column>
         <Column>
-          <InputField<StopBasicDetailsFormState>
+          <InputField<StopBasicDetailsFormInputState>
             type="text"
             translationPrefix="stopDetails.basicDetails"
             fieldPath="privateCode"
@@ -41,7 +41,7 @@ export const StopLabelAndLocationFormRow = () => {
           />
         </Column>
         <Column>
-          <InputField<StopBasicDetailsFormState>
+          <InputField<StopBasicDetailsFormInputState>
             type="text"
             translationPrefix="stopDetails.basicDetails"
             fieldPath="locationFin"
@@ -49,7 +49,7 @@ export const StopLabelAndLocationFormRow = () => {
           />
         </Column>
         <Column>
-          <InputField<StopBasicDetailsFormState>
+          <InputField<StopBasicDetailsFormInputState>
             type="text"
             translationPrefix="stopDetails.basicDetails"
             fieldPath="locationSwe"
@@ -57,7 +57,7 @@ export const StopLabelAndLocationFormRow = () => {
           />
         </Column>
         <Column>
-          <InputField<StopBasicDetailsFormState>
+          <InputField<StopBasicDetailsFormInputState>
             translationPrefix="stopDetails.basicDetails"
             fieldPath="stopState"
             testId={testIds.stopPlaceState}
