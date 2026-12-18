@@ -11,7 +11,10 @@ import { stopInfoContainerColors } from '../Common/stopInfoContainerColors';
 import { LocationDetailsForm } from './LocationDetailsForm';
 import { LocationDetailsViewCard } from './LocationDetailsViewCard';
 import { LocationTerminalDetails } from './LocationTerminalDetails';
-import { LocationDetailsFormState } from './schema';
+import {
+  LocationDetailsFormInputState,
+  LocationDetailsFormOutputState,
+} from './schema';
 import { useEditStopLocationDetails } from './useEditStopLocationDetails';
 
 type LocationDetailsSectionProps = {
@@ -20,7 +23,7 @@ type LocationDetailsSectionProps = {
 
 function mapLocationDetailsToFormState(
   stop: StopWithDetails,
-): Partial<LocationDetailsFormState> {
+): Partial<LocationDetailsFormInputState> {
   return {
     streetAddress: stop.quay?.streetAddress,
     postalCode: stop.quay?.postalCode,
@@ -52,7 +55,7 @@ export const LocationDetailsSection: FC<LocationDetailsSectionProps> = ({
     onSave: () => submitFormByRef(formRef),
   });
 
-  const onSubmit = async (state: LocationDetailsFormState) => {
+  const onSubmit = async (state: LocationDetailsFormOutputState) => {
     try {
       await saveStopPlaceLocationDetails({ state, stop });
 

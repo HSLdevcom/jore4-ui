@@ -6,7 +6,7 @@ import { mapStopRegistryShelterTypeEnumToUiName } from '../../../../../../utils/
 import { InputLabel, ValidationErrorList } from '../../../../../common/Inputs';
 import { Column } from '../../../../../common/LayoutComponents';
 import { EnumFilter } from '../../../../../common/Search/SearchBar';
-import { StopSearchFilters } from '../../../Types';
+import { StopSearchFiltersInput } from '../../../Types';
 import { stopSearchBarTestIds } from '../stopSearchBarTestIds';
 import { DisableableFilterProps } from '../Types/DisableableFilterProps';
 
@@ -34,14 +34,14 @@ export const ShelterFilter: FC<DisableableFilterProps> = ({
 }) => {
   const {
     field: { onChange, onBlur, value },
-  } = useController<StopSearchFilters, 'shelter'>({
+  } = useController<StopSearchFiltersInput, 'shelter'>({
     name: 'shelter',
     disabled,
   });
 
   return (
     <Column className={className}>
-      <InputLabel<StopSearchFilters>
+      <InputLabel<StopSearchFiltersInput>
         fieldPath="shelter"
         translationPrefix="stopRegistrySearch.fieldLabels"
       />

@@ -1,6 +1,9 @@
 import { FC, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StopFormState } from '../../../StopRegistry/Stops/Common/StopForm';
+import {
+  StopFormInputState,
+  StopFormOutputState,
+} from '../../../StopRegistry/Stops/Common/StopForm';
 import { CustomOverlay } from '../../CustomOverlay';
 import { MapModal } from '../../MapModal';
 import { StopForm } from '../EditStopModal/Components/StopForm';
@@ -12,10 +15,13 @@ const testIds = {
 };
 
 type CopyStopModalProps = {
-  readonly defaultValues: Partial<StopFormState>;
+  readonly defaultValues: Partial<StopFormInputState>;
   readonly onCancel: () => void;
   readonly onClose: () => void;
-  readonly onSubmit: (changes: CreateChanges, state: StopFormState) => void;
+  readonly onSubmit: (
+    changes: CreateChanges,
+    state: StopFormOutputState,
+  ) => void;
 };
 
 export const CopyStopModal: FC<CopyStopModalProps> = ({
@@ -30,7 +36,7 @@ export const CopyStopModal: FC<CopyStopModalProps> = ({
 
   const onStopFormSubmit = (
     changes: CreateChanges | EditChanges,
-    state: StopFormState,
+    state: StopFormOutputState,
   ) => {
     if (isCreateChanges(changes)) {
       onSubmit(changes, state);

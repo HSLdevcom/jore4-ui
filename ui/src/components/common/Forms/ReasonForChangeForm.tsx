@@ -10,7 +10,10 @@ export const reasonForChangeFormSchema = z.object({
   reasonForChange: z.string().max(254).nullable().optional(),
 });
 
-export type ReasonForChangeFormState = z.infer<
+export type ReasonForChangeFormInputState = z.input<
+  typeof reasonForChangeFormSchema
+>;
+export type ReasonForChangeFormOutputState = z.output<
   typeof reasonForChangeFormSchema
 >;
 
@@ -27,7 +30,7 @@ export const ReasonForChangeForm: FC<ReasonForChangeFormProps> = ({
   className,
 }) => {
   const { t } = useTranslation();
-  const { watch } = useFormContext<ReasonForChangeFormState>();
+  const { watch } = useFormContext<ReasonForChangeFormInputState>();
 
   const translationPrefix = 'reasonForChangeForm';
   const fieldPath = 'reasonForChange';

@@ -10,7 +10,7 @@ import {
   useLoader,
 } from '../../../redux';
 import { showSuccessToast } from '../../../utils';
-import { TerminalFormState } from '../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
+import { TerminalFormOutputState } from '../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
 import { useEnsureMapEntityTypeVisible } from '../Utils/useEnsureMapEntityTypeVisible';
 import { useSetMapObservationDate } from '../Utils/useSetObservationDate';
 import { useCreateTerminal } from './useCreateTerminal';
@@ -29,7 +29,7 @@ export function useTerminalCreation() {
   const setMapObservationDate = useSetMapObservationDate();
   const ensureMapEntityTypeVisible = useEnsureMapEntityTypeVisible();
 
-  const doCreateTerminal = async (state: TerminalFormState) => {
+  const doCreateTerminal = async (state: TerminalFormOutputState) => {
     setIsLoading(true);
 
     try {

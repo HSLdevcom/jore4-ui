@@ -14,7 +14,7 @@ import {
   CREATE_NEW_ORGANISATION_OPTION,
   ChooseOrganisationDropdown,
 } from '../../../../Stops/StopDetails/Maintenance/OrganisationDropdown';
-import { TerminalOwnerFormState } from './terminalOwnerSchema';
+import { TerminalOwnerFormInputState } from './terminalOwnerSchema';
 
 const testIds = {
   ownerDropdown: 'OwnerOrganizationFields::ownerDropdown',
@@ -39,7 +39,7 @@ export const OwnerOrganizationFields: FC<MaintainerFormFieldsProps> = ({
   );
 
   const { setValue, resetField, watch } =
-    useFormContext<TerminalOwnerFormState>();
+    useFormContext<TerminalOwnerFormInputState>();
 
   const selectedOwnerRef = watch('ownerRef') ?? null;
   const selectedOwner =
@@ -98,7 +98,7 @@ export const OwnerOrganizationFields: FC<MaintainerFormFieldsProps> = ({
   return (
     <>
       <Column data-testid={testId}>
-        <InputField<TerminalOwnerFormState>
+        <InputField<TerminalOwnerFormInputState>
           translationPrefix="terminalDetails.owner"
           customTitlePath="terminalDetails.owner.owner"
           fieldPath="ownerRef"

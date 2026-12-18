@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { RouteDirection } from '../../../types/RouteDirection';
 import {
-  ChangeValidityFormState,
+  ChangeValidityFormInputState,
+  ChangeValidityFormOutputState,
   changeValidityFormSchema,
   localizedStringRequired,
   nullablePositiveNumber,
@@ -32,5 +33,7 @@ export const routeFormSchema = z
   .merge(changeValidityFormSchema)
   .superRefine(refineValidityPeriodSchema);
 
-export type RouteFormState = z.infer<typeof routeFormSchema> &
-  ChangeValidityFormState;
+export type RouteFormInputState = z.input<typeof routeFormSchema> &
+  ChangeValidityFormInputState;
+export type RouteFormOutputState = z.output<typeof routeFormSchema> &
+  ChangeValidityFormOutputState;

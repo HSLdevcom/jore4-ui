@@ -53,8 +53,10 @@ export const schema = z.object({
   commonDays: commonDay.array(),
 });
 
-export type CommonDayType = z.infer<typeof commonDay>;
+export type CommonDayTypeInput = z.input<typeof commonDay>;
+export type CommonDayTypeOutput = z.output<typeof commonDay>;
 
-export type FormState = z.infer<typeof schema>;
+export type FormInputState = z.input<typeof schema>;
+export type FormOutputState = z.output<typeof schema>;
 
 export type UpdateField = 'created' | 'toBeDeleted';

@@ -31,20 +31,21 @@ export const destinationSchema = z.object({
   isDestinationPoint: z.boolean(),
 });
 
-export type DestinationFormState = z.infer<typeof destinationSchema>;
+export type DestinationFormInputState = z.input<typeof destinationSchema>;
+export type DestinationFormOutputState = z.output<typeof destinationSchema>;
 
 type DestinationFormProps = {
-  readonly defaultValues: DestinationFormState;
+  readonly defaultValues: DestinationFormInputState;
   readonly className?: string;
   readonly isSaving: boolean;
-  readonly onSubmit: (state: DestinationFormState) => Promise<void>;
+  readonly onSubmit: (state: DestinationFormOutputState) => Promise<void>;
   readonly onRemove: () => void;
   readonly onCancel: () => void;
 };
 
 export function mapStopJourneyPatternToFormState(
   stopInfo: ScheduledStopPointInJourneyPatternAllFieldsFragment,
-): DestinationFormState {
+): DestinationFormInputState {
   return {
     isDestinationPoint: stopInfo.is_destination_point,
     name: defaultLocalizedString(stopInfo.destination_point_name_i18n),
@@ -64,7 +65,7 @@ export const DestinationForm: FC<DestinationFormProps> = ({
 }) => {
   const { t } = useTranslation();
   const formRef = useRef<HTMLFormElement>(null);
-  const methods = useForm<DestinationFormState>({
+  const methods = useForm<DestinationFormInputState>({
     defaultValues,
     resolver: zodResolver(destinationSchema),
   });
@@ -80,7 +81,7 @@ export const DestinationForm: FC<DestinationFormProps> = ({
       >
         <fieldset disabled={isSaving}>
           <Row className="mb-5">
-            <InputField<DestinationFormState>
+            <InputField<DestinationFormInputState>
               className="flex-1"
               type="text"
               translationPrefix="destinationModal"
@@ -90,7 +91,7 @@ export const DestinationForm: FC<DestinationFormProps> = ({
             />
           </Row>
           <Row className="mb-5">
-            <InputField<DestinationFormState>
+            <InputField<DestinationFormInputState>
               className="flex-1"
               type="text"
               translationPrefix="destinationModal"
@@ -100,7 +101,7 @@ export const DestinationForm: FC<DestinationFormProps> = ({
             />
           </Row>
           <Row className="mb-5">
-            <InputField<DestinationFormState>
+            <InputField<DestinationFormInputState>
               className="flex-1"
               type="text"
               translationPrefix="destinationModal"
@@ -110,7 +111,7 @@ export const DestinationForm: FC<DestinationFormProps> = ({
             />
           </Row>
           <Row className="mb-5">
-            <InputField<DestinationFormState>
+            <InputField<DestinationFormInputState>
               className="flex-1"
               type="text"
               translationPrefix="destinationModal"
@@ -120,7 +121,7 @@ export const DestinationForm: FC<DestinationFormProps> = ({
             />
           </Row>
           <Row className="mb-5">
-            <InputField<DestinationFormState>
+            <InputField<DestinationFormInputState>
               className="flex-1"
               type="text"
               translationPrefix="destinationModal"
@@ -129,7 +130,7 @@ export const DestinationForm: FC<DestinationFormProps> = ({
             />
           </Row>
           <Row className="mb-5">
-            <InputField<DestinationFormState>
+            <InputField<DestinationFormInputState>
               className="flex-1"
               type="text"
               translationPrefix="destinationModal"

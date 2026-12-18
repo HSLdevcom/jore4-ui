@@ -21,9 +21,12 @@ export const routeSearchFiltersSchema = z.object({
   typesOfLines: zEnumArrayWithAll(RouteTypeOfLineEnum),
 });
 
-export type RouteSearchFilters = z.infer<typeof routeSearchFiltersSchema>;
+export type RouteSearchFiltersInput = z.input<typeof routeSearchFiltersSchema>;
+export type RouteSearchFiltersOutput = z.output<
+  typeof routeSearchFiltersSchema
+>;
 
-export const defaultFilters: RouteSearchFilters = {
+export const defaultFilters: RouteSearchFiltersOutput = {
   query: '',
   searchFor: SearchFor.Routes,
   observationDate: today(),
@@ -32,11 +35,11 @@ export const defaultFilters: RouteSearchFilters = {
   typesOfLines: [AllOptionEnum.All],
 };
 
-export function pickMeaningfulFilters(filters: RouteSearchFilters) {
+export function pickMeaningfulFilters(filters: RouteSearchFiltersOutput) {
   return omit(filters, ['observationDate', 'searchFor']);
 }
 
 export const emptyMeaningfulFilters = pickMeaningfulFilters(defaultFilters);
-export function hasMeaningfulFilters(filters: RouteSearchFilters) {
+export function hasMeaningfulFilters(filters: RouteSearchFiltersOutput) {
   return !areEqual(emptyMeaningfulFilters, pickMeaningfulFilters(filters));
 }

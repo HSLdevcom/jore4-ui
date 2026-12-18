@@ -15,7 +15,7 @@ import { useWrapInContextNavigation } from '../../common/Forms/NavigationBlocker
 import { Modal, ModalBody, ModalHeader } from '../../common/Modals';
 import {
   ChangeTimetablesValidityForm,
-  FormState,
+  FormOutputState,
 } from './ChangeTimetablesValidityForm';
 import { useVehicleScheduleFrameValidity } from './useVehicleScheduleFrameValidity';
 
@@ -43,7 +43,7 @@ export const ChangeTimetablesValidityModal: FC<
       changeTimetableValidityModalState.vehicleScheduleFrameId,
     );
 
-  const onSave = async (state: FormState) => {
+  const onSave = async (state: FormOutputState) => {
     try {
       const { vehicleScheduleFrameId } = changeTimetableValidityModalState;
       await updateValidity(state.validityStart, state.validityEnd);

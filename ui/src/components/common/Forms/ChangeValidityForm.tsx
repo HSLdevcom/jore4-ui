@@ -5,7 +5,7 @@ import { TranslationKey } from '../../../i18n';
 import { Priority } from '../../../types/enums';
 import { InputField } from '../Inputs';
 import { FormRow, Row } from '../LayoutComponents';
-import { ChangeValidityFormState } from './ChangeValidityForm.schema';
+import { ChangeValidityFormOutputState } from './ChangeValidityForm.schema';
 import { PriorityForm } from './PriorityForm';
 import { ValidityPeriodForm } from './ValidityPeriodForm';
 
@@ -32,7 +32,7 @@ type ChangeValidityFormProps = {
  * Can be merged with other forms.
  */
 export const ChangeValidityForm = <
-  TFormState extends FieldValues = ChangeValidityFormState,
+  TFormState extends FieldValues = ChangeValidityFormOutputState,
 >({
   className,
   hiddenPriorities,

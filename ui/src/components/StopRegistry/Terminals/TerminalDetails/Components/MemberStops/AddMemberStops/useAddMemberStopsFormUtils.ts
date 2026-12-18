@@ -17,10 +17,11 @@ import {
 } from '../../../../../../../utils';
 import { mapToISODate } from '../../../../../../../utils/time';
 import { useDirtyFormBlockNavigation } from '../../../../../../common/Forms/NavigationBlocker';
-import { SelectedStop } from '../../../../../Components/SelectMemberStops/common';
+import { SelectedStopOutput } from '../../../../../Components/SelectMemberStops/common';
 import { useEditMembersOfTerminal } from '../../../../Common';
 import {
-  TerminalAddStopsFormState,
+  TerminalAddStopsFormInputState,
+  TerminalAddStopsFormOutputState,
   terminalAddStopsFormSchema,
 } from './schema';
 
@@ -28,7 +29,7 @@ function mapQuayToSelectedStop(
   terminal: EnrichedParentStopPlace,
   stopPlace: MemberStopStopPlaceDetailsFragment,
   quay: MemberStopQuayDetailsFragment,
-): SelectedStop {
+): SelectedStopOutput {
   const validityStart = mapToISODate(
     findKeyValue(quay, KnownValueKey.ValidityStart),
   );
@@ -50,7 +51,7 @@ function mapQuayToSelectedStop(
 
 function mapTerminalDataToFormState(
   terminal: EnrichedParentStopPlace,
-): TerminalAddStopsFormState {
+): TerminalAddStopsFormInputState {
   return {
     selectedStops:
       terminal.children
@@ -76,7 +77,7 @@ export function useAddMemberStopsFormUtils(terminal: EnrichedParentStopPlace) {
     [terminal],
   );
 
-  const methods = useForm<TerminalAddStopsFormState>({
+  const methods = useForm<TerminalAddStopsFormOutputState>({
     defaultValues,
     resolver: zodResolver(terminalAddStopsFormSchema),
   });
@@ -84,7 +85,7 @@ export function useAddMemberStopsFormUtils(terminal: EnrichedParentStopPlace) {
   useDirtyFormBlockNavigation(methods.formState, 'TerminalMemberStopsForm');
 
   const onFormSubmit = async (
-    state: TerminalAddStopsFormState,
+    state: TerminalAddStopsFormOutputState,
     onSuccess: () => void,
     onError: () => void,
   ) => {

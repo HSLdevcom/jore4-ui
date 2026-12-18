@@ -5,7 +5,7 @@ import { Operation, useLoader } from '../../../../../redux';
 import { showSuccessToast } from '../../../../../utils';
 import { MapDepotStop } from '../../../Types';
 import { useDefaultErrorHandler } from '../../utils';
-import { DepotStopFormState } from '../DepotStopFormSchema';
+import { DepotStopFormOutputState } from '../DepotStopFormSchema';
 import { useEditDepotStop } from '../useEditDepotStop';
 
 type NewDepotStopLocation = {
@@ -72,7 +72,7 @@ export function useMoveDepotStopUtils(
 
   const onConfirmMove = async () => {
     const { depotStop: movedDepotStop, newLocation } = moveChanges;
-    const state: DepotStopFormState = {
+    const state: DepotStopFormOutputState = {
       label: movedDepotStop.label,
       validityStart: movedDepotStop.validityStart,
       validityEnd: movedDepotStop.validityEnd,

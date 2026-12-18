@@ -8,7 +8,7 @@ import {
   LoadingStopsErrorRow,
   SelectableStopSearchResultStopsTable,
 } from '../Components';
-import { PgIdType, StopSearchHistoryState } from '../Types';
+import { PgIdTypeOutput, StopSearchHistoryState } from '../Types';
 import { useStopSearchRouterState } from '../Utils';
 import { StopsByLineCountAndSortingRow } from './StopsByLineCountAndSortingRow';
 import { FindStopByLineInfo } from './useFindLinesByStopSearch';
@@ -49,7 +49,7 @@ export const StopsByLineNongroupedStopsResults: FC<
 
   const { onToggleSelectAll, onToggleSelection } = useGroupedResultSelection<
     StopSearchHistoryState,
-    PgIdType
+    PgIdTypeOutput
   >(setHistoryState);
 
   const { observationDate } = filters;

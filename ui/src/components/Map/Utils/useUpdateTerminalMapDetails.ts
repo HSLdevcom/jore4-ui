@@ -11,17 +11,17 @@ import {
   patchAlternativeNames,
   patchKeyValues,
 } from '../../../utils';
-import { SelectedStop } from '../../StopRegistry/Components/SelectMemberStops/common/schema';
+import { SelectedStopOutput } from '../../StopRegistry/Components/SelectMemberStops/common/schema';
 import {
   useEditMembersOfTerminal,
   useUpdateTerminal,
 } from '../../StopRegistry/Terminals/Common';
-import { TerminalFormState } from '../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
+import { TerminalFormOutputState } from '../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
 
 type UpdateTerminalInputs = {
   readonly terminal: EnrichedParentStopPlace;
-  readonly state: TerminalFormState;
-  readonly selectedStops?: ReadonlyArray<SelectedStop>;
+  readonly state: TerminalFormOutputState;
+  readonly selectedStops?: ReadonlyArray<SelectedStopOutput>;
 };
 
 function mapFormStateToInput({

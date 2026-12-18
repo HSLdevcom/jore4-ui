@@ -14,7 +14,7 @@ import { TerminalSearchResults } from './ForTerminals/TerminalSearchResults';
 import {
   SearchBy,
   SearchFor,
-  StopSearchFilters,
+  StopSearchFiltersOutput,
   defaultFilters,
   defaultSortingInfo,
 } from './Types';
@@ -68,7 +68,9 @@ const ActiveFiltersHeader: FC<ActiveFiltersHeaderProps> = ({
   );
 };
 
-const Results: FC<{ readonly filters: StopSearchFilters }> = ({ filters }) => {
+const Results: FC<{ readonly filters: StopSearchFiltersOutput }> = ({
+  filters,
+}) => {
   if (filters.searchBy === SearchBy.Line) {
     return <StopsByLineSearchResults />;
   }
@@ -84,7 +86,7 @@ const Results: FC<{ readonly filters: StopSearchFilters }> = ({ filters }) => {
   return <StopSearchByStopResults />;
 };
 
-function resultWillBeGrouped(filters: StopSearchFilters): boolean {
+function resultWillBeGrouped(filters: StopSearchFiltersOutput): boolean {
   return (
     filters.searchFor !== SearchFor.Stops || filters.searchBy === SearchBy.Line
   );
@@ -100,7 +102,7 @@ const StopSearchResultPageImpl: FC = () => {
 
   const hasActiveFilters = !areEqual(defaultFilters, filters);
 
-  const onSubmitFilters = (nextFilters: StopSearchFilters) => {
+  const onSubmitFilters = (nextFilters: StopSearchFiltersOutput) => {
     setSearchState({
       ...defaultFilters,
       ...nextFilters,

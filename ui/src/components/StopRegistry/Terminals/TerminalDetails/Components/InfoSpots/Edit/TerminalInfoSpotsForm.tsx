@@ -5,7 +5,11 @@ import { InfoSpotDetailsFragment } from '../../../../../../../generated/graphql'
 import { EnrichedParentStopPlace } from '../../../../../../../types';
 import { FormActionButtons } from '../../../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../../../common/Forms/NavigationBlocker';
-import { TerminalInfoSpotFormState, terminalInfoSpotSchema } from '../Types';
+import {
+  TerminalInfoSpotFormInputState,
+  TerminalInfoSpotFormOutputState,
+  terminalInfoSpotSchema,
+} from '../Types';
 import { TerminalInfoSpotFormFields } from './TerminalInfoSpotsFormFields';
 
 const testIds = {
@@ -14,9 +18,9 @@ const testIds = {
 
 type TerminalInfoSpotsFormProps = {
   readonly className?: string;
-  readonly defaultValues: TerminalInfoSpotFormState;
+  readonly defaultValues: TerminalInfoSpotFormInputState;
   readonly infoSpot?: InfoSpotDetailsFragment;
-  readonly onSubmit: (state: TerminalInfoSpotFormState) => void;
+  readonly onSubmit: (state: TerminalInfoSpotFormOutputState) => void;
   readonly terminal: EnrichedParentStopPlace;
   readonly onCancel: () => void;
   readonly testIdPrefix: string;
@@ -39,7 +43,7 @@ const TerminalInfoSpotsFormComponent: ForwardRefRenderFunction<
   },
   ref,
 ) => {
-  const methods = useForm<TerminalInfoSpotFormState>({
+  const methods = useForm<TerminalInfoSpotFormOutputState>({
     defaultValues,
     resolver: zodResolver(terminalInfoSpotSchema),
   });

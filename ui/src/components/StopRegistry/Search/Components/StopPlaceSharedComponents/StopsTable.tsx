@@ -7,7 +7,7 @@ import {
   BatchUpdateSelection,
   ResultSelection,
 } from '../../../../common/Search/ResultSelection';
-import { PgIdType } from '../../Types';
+import { PgIdTypeOutput } from '../../Types';
 import { LoadingStopsErrorRow } from '../LoadingStopsErrorRow';
 import { SelectableStopSearchResultStopsTable } from '../StopSearchResultStopsTable';
 import { StopPlaceHeaderPublicPropsProps } from './StopPlaceHeader';
@@ -24,7 +24,7 @@ type StopsTableProps = {
   readonly onBatchUpdateSelection: BatchUpdateSelection;
   readonly onToggleSelection: (rowId: string) => void;
   readonly onRegisterNewGroup: (
-    stopPlaceId: PgIdType,
+    stopPlaceId: PgIdTypeOutput,
     ids: ReadonlyArray<string>,
   ) => void;
   readonly selection: ResultSelection;

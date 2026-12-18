@@ -2,16 +2,16 @@ import { Listbox, ListboxOption, ListboxOptions } from '@headlessui/react';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { JoreListboxButton, listboxStyles } from '../../../../common/Dropdowns';
-import { ItemSizeState, PosterSizeSubMenu } from '../Types';
+import { ItemSizeOutputState, PosterSizeSubMenu } from '../Types';
 import { formatItemSizeOption } from '../Utils';
 
 type SizeSelectorProps = {
   readonly className?: string;
   readonly disabled?: boolean;
   readonly id: string;
-  readonly onChange: (selectedSize: ItemSizeState) => void;
+  readonly onChange: (selectedSize: ItemSizeOutputState) => void;
   readonly subMenus: ReadonlyArray<PosterSizeSubMenu>;
-  readonly selectedItem: ItemSizeState;
+  readonly selectedItem: ItemSizeOutputState;
   readonly testId: string;
 };
 

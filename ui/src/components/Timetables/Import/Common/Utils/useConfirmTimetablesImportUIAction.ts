@@ -8,7 +8,7 @@ import {
 } from '../../../../../redux';
 import { TimetablePriority } from '../../../../../types/enums';
 import { showSuccessToast } from '../../../../../utils';
-import { TimetableImportStrategy } from '../TimetableImportStrategyForm';
+import { TimetableImportStrategyOutput } from '../TimetableImportStrategyForm';
 import {
   TimetablesApiErrorType,
   extractErrorType,
@@ -80,7 +80,7 @@ export function useConfirmTimetablesImportUIAction() {
   const onConfirmTimetablesImport = async (
     stagingVehicleScheduleFrameIds: ReadonlyArray<UUID>,
     priority: TimetablePriority,
-    importStrategy: TimetableImportStrategy,
+    importStrategy: TimetableImportStrategyOutput,
   ) => {
     setIsLoading(true);
 

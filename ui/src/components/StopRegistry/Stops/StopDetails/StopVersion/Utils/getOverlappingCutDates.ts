@@ -1,11 +1,11 @@
 import { OverlappingStopVersionsDataFragment } from '../../../../../../generated/graphql';
 import { parseDate } from '../../../../../../utils/time';
 import { UnableToCutOverlappingStopVersion } from '../Errors/UnableToCutOverlappingStopVersion';
-import { StopVersionFormState } from '../Types';
+import { StopVersionFormOutputState } from '../Types';
 import { OverlappingCutDatesResult } from '../Types/OverLappingCutDatesResult';
 
 export function getOverlapCutDates(
-  state: StopVersionFormState,
+  state: StopVersionFormOutputState,
   version: Readonly<OverlappingStopVersionsDataFragment>,
 ): OverlappingCutDatesResult {
   const versionStart = version.validity_start as Temporal.PlainDate;

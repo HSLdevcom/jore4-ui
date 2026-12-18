@@ -6,7 +6,7 @@ import {
   mapTransportModeToVehicleMode,
   queryToLike,
 } from '../../../../../utils';
-import { RouteSearchFilters } from '../Types';
+import { RouteSearchFiltersOutput } from '../Types';
 
 // = Omit<RouteSearchForRoutesArgs, 'onLineIds'>
 export type SharedRouteSearchArgs = RouteSearchForLinesArgs;
@@ -40,7 +40,7 @@ function toSqlArrayArg(arr: ReadonlyArray<unknown>): string | undefined {
 }
 
 export function routeSearchFiltersToDBArgs(
-  filters: RouteSearchFilters,
+  filters: RouteSearchFiltersOutput,
 ): SharedRouteSearchArgs {
   return {
     query: queryToLike(`${filters.query}*`),

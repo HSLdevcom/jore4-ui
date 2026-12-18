@@ -8,11 +8,11 @@ import {
 import { EnrichedParentStopPlace } from '../../../../../../types';
 import { KnownValueKey, patchKeyValues } from '../../../../../../utils';
 import { useUpdateTerminal } from '../../../Common';
-import { TerminalOwnerFormState } from './terminalOwnerSchema';
+import { TerminalOwnerFormOutputState } from './terminalOwnerSchema';
 
 type UpdateTerminalOwnerInputs = {
   readonly terminal: EnrichedParentStopPlace;
-  readonly state: TerminalOwnerFormState;
+  readonly state: TerminalOwnerFormOutputState;
 };
 
 function mapFormStateToInput({

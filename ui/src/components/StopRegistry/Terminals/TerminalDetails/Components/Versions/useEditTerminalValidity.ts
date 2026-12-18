@@ -6,11 +6,11 @@ import { KnownValueKey, patchKeyValues } from '../../../../../../utils';
 import { parseDate } from '../../../../../../utils/time';
 import { useUpdateTerminal } from '../../../Common';
 import { EditTerminalValidityResult } from '../../Types';
-import { TerminalValidityFormState } from './TerminalValidityFormState';
+import { TerminalValidityFormOutputState } from './TerminalValidityFormState';
 
 type EditTerminalValidityInputs = {
   readonly terminal: EnrichedParentStopPlace;
-  readonly state: TerminalValidityFormState;
+  readonly state: TerminalValidityFormOutputState;
 };
 
 function mapFormStateToInput({

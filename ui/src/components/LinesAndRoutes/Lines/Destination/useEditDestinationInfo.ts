@@ -2,7 +2,7 @@ import { gql } from '@apollo/client';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { usePatchScheduledStopPointDestinationInfoMutation } from '../../../../generated/graphql';
-import { DestinationFormState } from './DestinationForm';
+import { DestinationFormOutputState } from './DestinationForm';
 
 const GQL_PATCH_SCHEDULED_STOP_POINT_DESTINATION_INFO = gql`
   mutation PatchScheduledStopPointDestinationInfo(
@@ -26,7 +26,7 @@ const GQL_PATCH_SCHEDULED_STOP_POINT_DESTINATION_INFO = gql`
 `;
 
 type EditParams = {
-  readonly form: DestinationFormState;
+  readonly form: DestinationFormOutputState;
   readonly journeyPatternId: UUID;
   readonly stopLabel: string;
 };

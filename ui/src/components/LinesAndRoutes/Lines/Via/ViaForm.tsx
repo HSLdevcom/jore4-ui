@@ -20,12 +20,13 @@ export const schema = z.object({
   isViaPoint: z.boolean(),
 });
 
-export type FormState = z.infer<typeof schema>;
+export type FormInputState = z.input<typeof schema>;
+export type FormOutputState = z.output<typeof schema>;
 
 type ViaFormProps = {
-  readonly defaultValues?: Partial<FormState>;
+  readonly defaultValues?: Partial<FormInputState>;
   readonly className?: string;
-  readonly onSubmit: (state: FormState) => void;
+  readonly onSubmit: (state: FormOutputState) => void;
   readonly onRemove: () => void;
   readonly onCancel: () => void;
 };
@@ -63,7 +64,7 @@ export const ViaForm: FC<ViaFormProps> = ({
   const { t } = useTranslation();
   const formRef = useRef<ExplicitAny>(null);
 
-  const methods = useForm<FormState>({
+  const methods = useForm<FormInputState>({
     defaultValues,
     resolver: zodResolver(schema),
   });
@@ -83,7 +84,7 @@ export const ViaForm: FC<ViaFormProps> = ({
         className={className}
       >
         <Row className="mb-5">
-          <InputField<FormState>
+          <InputField<FormInputState>
             className="flex-1"
             type="text"
             translationPrefix="viaModal"
@@ -93,7 +94,7 @@ export const ViaForm: FC<ViaFormProps> = ({
           />
         </Row>
         <Row className="mb-5">
-          <InputField<FormState>
+          <InputField<FormInputState>
             className="flex-1"
             type="text"
             translationPrefix="viaModal"
@@ -103,7 +104,7 @@ export const ViaForm: FC<ViaFormProps> = ({
           />
         </Row>
         <Row className="mb-5">
-          <InputField<FormState>
+          <InputField<FormInputState>
             className="flex-1"
             type="text"
             translationPrefix="viaModal"
@@ -113,7 +114,7 @@ export const ViaForm: FC<ViaFormProps> = ({
           />
         </Row>
         <Row className="mb-5">
-          <InputField<FormState>
+          <InputField<FormInputState>
             className="flex-1"
             type="text"
             translationPrefix="viaModal"
@@ -123,7 +124,7 @@ export const ViaForm: FC<ViaFormProps> = ({
           />
         </Row>
         <Row className="mb-5">
-          <InputField<FormState>
+          <InputField<FormInputState>
             className="flex-1"
             type="text"
             translationPrefix="viaModal"
@@ -132,7 +133,7 @@ export const ViaForm: FC<ViaFormProps> = ({
           />
         </Row>
         <Row className="mb-5">
-          <InputField<FormState>
+          <InputField<FormInputState>
             className="flex-1"
             type="text"
             translationPrefix="viaModal"

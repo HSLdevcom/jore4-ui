@@ -6,7 +6,7 @@ import { mapStopPlaceStateToUiName } from '../../../../../../utils/i18n';
 import { InputLabel, ValidationErrorList } from '../../../../../common/Inputs';
 import { Column } from '../../../../../common/LayoutComponents';
 import { EnumFilter } from '../../../../../common/Search/SearchBar';
-import { StopSearchFilters } from '../../../Types';
+import { StopSearchFiltersInput } from '../../../Types';
 import { stopSearchBarTestIds } from '../stopSearchBarTestIds';
 import { DisableableFilterProps } from '../Types/DisableableFilterProps';
 
@@ -29,14 +29,14 @@ export const StopStateFilter: FC<DisableableFilterProps> = ({
 }) => {
   const {
     field: { onChange, onBlur, value },
-  } = useController<StopSearchFilters, 'stopState'>({
+  } = useController<StopSearchFiltersInput, 'stopState'>({
     name: 'stopState',
     disabled,
   });
 
   return (
     <Column className={className}>
-      <InputLabel<StopSearchFilters>
+      <InputLabel<StopSearchFiltersInput>
         fieldPath="stopState"
         translationPrefix="stopRegistrySearch.fieldLabels"
       />

@@ -2,7 +2,10 @@ import { FC, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EnrichedStopPlace } from '../../../../types';
 import { getGeometryPoint, mapPointToGeoJSON } from '../../../../utils';
-import { StopAreaFormState } from '../../../StopRegistry/StopAreas/Common';
+import {
+  StopAreaFormInputState,
+  StopAreaFormOutputState,
+} from '../../../StopRegistry/StopAreas/Common';
 import { CustomOverlay } from '../../CustomOverlay';
 import { MapModal } from '../../MapModal';
 import { useGetNextPrivateCode } from '../../Utils/useGetNextPrivateCode';
@@ -15,7 +18,7 @@ const testIds = {
 
 function useGetDefaultValues(
   editedArea: EnrichedStopPlace,
-): () => Promise<StopAreaFormState> {
+): () => Promise<StopAreaFormInputState> {
   const getNextPrivateCode = useGetNextPrivateCode();
 
   return useMemo(() => {
@@ -36,7 +39,7 @@ type EditStopAreaModalProps = {
   readonly editedArea: EnrichedStopPlace;
   readonly onCancel: () => void;
   readonly onClose: () => void;
-  readonly onSubmit: (changes: StopAreaFormState) => void;
+  readonly onSubmit: (changes: StopAreaFormOutputState) => void;
 };
 
 export const EditStopAreaModal: FC<EditStopAreaModalProps> = ({

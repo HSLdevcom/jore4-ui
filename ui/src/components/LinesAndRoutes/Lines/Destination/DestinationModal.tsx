@@ -22,7 +22,7 @@ import {
 } from '../../../common/Modals';
 import {
   DestinationForm,
-  DestinationFormState,
+  DestinationFormOutputState,
   mapStopJourneyPatternToFormState,
 } from './DestinationForm';
 import { useEditDestinationInfo } from './useEditDestinationInfo';
@@ -80,7 +80,7 @@ export const DestinationModal: FC<DestinationModalProps> = ({ className }) => {
   const onCancel = () => dispatch(closeDestinationModalAction());
   const onClose = wrapInContextNavigation(onCancel);
 
-  const onSubmit = async (form: DestinationFormState) => {
+  const onSubmit = async (form: DestinationFormOutputState) => {
     setIsSaving(true);
     try {
       await editDestinationInfo({ form, journeyPatternId, stopLabel });

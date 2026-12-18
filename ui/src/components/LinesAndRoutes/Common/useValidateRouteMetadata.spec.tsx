@@ -7,7 +7,7 @@ import {
   RouteDirectionEnum,
 } from '../../../generated/graphql';
 import { today } from '../../../utils/time';
-import { RouteFormState } from './RoutePropertiesForm.types';
+import { RouteFormOutputState } from './RoutePropertiesForm.types';
 import {
   assertRouteValidityIsInsideLineValidity,
   assertRouteValidityStartIsBeforeEnd,
@@ -71,7 +71,7 @@ const defaultRouteParams = {
   priority: 10,
   variant: 1,
   accountingDistance: null,
-} as const satisfies Partial<RouteFormState>;
+} as const satisfies Partial<RouteFormOutputState>;
 
 describe('useValidateRouteMetadata', () => {
   beforeEach(() => mockedGetLineDetailsByIdLazyQuery.mockClear());
@@ -232,7 +232,7 @@ describe('useValidateRouteMetadata', () => {
     }
 
     test('should validate metadata with line validity period', async () => {
-      const routeMetadata: RouteFormState = {
+      const routeMetadata: RouteFormOutputState = {
         ...defaultRouteParams,
         onLineId: lineId,
         validityStart: today().toString(),
@@ -252,7 +252,7 @@ describe('useValidateRouteMetadata', () => {
     });
 
     test('should throw an error if route metadata is outside line validity period', async () => {
-      const routeMetadata: RouteFormState = {
+      const routeMetadata: RouteFormOutputState = {
         ...defaultRouteParams,
         onLineId: lineId,
         validityStart: today().add({ days: 2 }).toString(),

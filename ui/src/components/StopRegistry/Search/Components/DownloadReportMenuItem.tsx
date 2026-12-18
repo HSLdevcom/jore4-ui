@@ -4,12 +4,12 @@ import {
   GenerateReport,
   ReportDownloadMenuItem,
 } from '../../Stops/Common/Report';
-import { StopSearchFilters } from '../Types';
+import { StopSearchFiltersOutput } from '../Types';
 
 type DownloadReportMenuItemProps = {
   readonly className?: string;
   readonly disabled?: boolean;
-  readonly filters: StopSearchFilters;
+  readonly filters: StopSearchFiltersOutput;
   readonly generateReport: GenerateReport;
   readonly genFilename: () => string;
   readonly selection: ResultSelection;

@@ -9,6 +9,9 @@ export const terminalLocationDetailsFormSchema = z.object({
   selectedStops: z.array(selectedStopSchema).default([]),
 });
 
-export type TerminalLocationDetailsFormState = z.infer<
+export type TerminalLocationDetailsFormInputState = z.input<
+  typeof terminalLocationDetailsFormSchema
+>;
+export type TerminalLocationDetailsFormOutputState = z.output<
   typeof terminalLocationDetailsFormSchema
 >;

@@ -2,7 +2,7 @@ import { ApolloError } from '@apollo/client';
 import { renderHook } from '@testing-library/react';
 import { useTranslation } from 'react-i18next';
 import { showDangerToast } from '../../../../../utils';
-import { StopAreaFormState } from '../index';
+import { StopAreaFormOutputState } from '../index';
 import { useStopAreaDetailsApolloErrorHandler } from './stopAreaDetailsErrorHandler';
 
 const { keyFromSelector } = jest.requireActual('i18next');
@@ -61,7 +61,7 @@ describe('useStopAreaDetailsApolloErrorHandler', () => {
     const tryHandle = renderHook(() => useStopAreaDetailsApolloErrorHandler())
       .result.current;
 
-    const details: StopAreaFormState = {
+    const details: StopAreaFormOutputState = {
       ...mockStateDefaults,
       privateCode: 'Testlabel1',
       name: 'Testname1',

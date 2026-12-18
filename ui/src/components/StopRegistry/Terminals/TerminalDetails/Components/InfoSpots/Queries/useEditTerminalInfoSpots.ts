@@ -11,7 +11,7 @@ import {
   showDangerToastWithError,
 } from '../../../../../../../utils';
 import { mapPurposeToString } from '../../../../../Components/InfoSpots';
-import { TerminalInfoSpotFormState } from '../Types';
+import { TerminalInfoSpotFormOutputState } from '../Types';
 
 function mapNullEnumOption<T>(
   value: T | NullOptionEnum | null | undefined,
@@ -24,7 +24,7 @@ function mapNullEnumOption<T>(
 }
 
 function mapPosterInput(
-  poster: TerminalInfoSpotFormState['poster'],
+  poster: TerminalInfoSpotFormOutputState['poster'],
 ): Array<StopRegistryPosterInput> | null {
   if (!poster?.length) {
     return null;
@@ -48,7 +48,7 @@ function mapPosterInput(
 }
 
 function mapTerminalInfoSpotFormToInput(
-  infoSpot: TerminalInfoSpotFormState,
+  infoSpot: TerminalInfoSpotFormOutputState,
 ): StopRegistryInfoSpotInput {
   return {
     id: infoSpot.infoSpotId,
@@ -74,8 +74,8 @@ function mapTerminalInfoSpotFormToInput(
 }
 
 function handleDeletions(
-  infoSpot: TerminalInfoSpotFormState,
-): TerminalInfoSpotFormState {
+  infoSpot: TerminalInfoSpotFormOutputState,
+): TerminalInfoSpotFormOutputState {
   return {
     ...infoSpot,
     poster:
@@ -96,7 +96,7 @@ export function useEditTerminalInfoSpots() {
   });
 
   const saveTerminalInfoSpots = async (params: {
-    state: TerminalInfoSpotFormState;
+    state: TerminalInfoSpotFormOutputState;
   }): Promise<string | undefined> => {
     const response = await updateInfoSpotMutation({
       variables: {

@@ -16,4 +16,5 @@ export const depotStopFormSchema = z
   .merge(validityPeriodFormSchema)
   .superRefine(refineValidityPeriodSchema);
 
-export type DepotStopFormState = z.infer<typeof depotStopFormSchema>;
+export type DepotStopFormInputState = z.input<typeof depotStopFormSchema>;
+export type DepotStopFormOutputState = z.output<typeof depotStopFormSchema>;

@@ -10,4 +10,9 @@ export const alternativeNamesFormSchema = z.object({
   nameEng: z.string().optional(),
 });
 
-export type AlternativeNamesSchema = z.infer<typeof alternativeNamesFormSchema>;
+export type AlternativeNamesInputState = z.input<
+  typeof alternativeNamesFormSchema
+>;
+export type AlternativeNamesOutputState = z.output<
+  typeof alternativeNamesFormSchema
+>;

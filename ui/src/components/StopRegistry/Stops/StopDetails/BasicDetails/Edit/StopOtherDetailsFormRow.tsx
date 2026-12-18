@@ -8,7 +8,7 @@ import { EnumDropdown } from '../../../../../common/Dropdowns';
 import { InputField } from '../../../../../common/Inputs';
 import { Column, FormRow, Row } from '../../../../../common/LayoutComponents';
 import { ChooseTimingPlaceDropdown } from '../../../Common';
-import { StopBasicDetailsFormState } from './schema';
+import { StopBasicDetailsFormInputState } from './schema';
 
 const testIds = {
   timingPlaceDropdown: 'StopBasicDetailsForm::timingPlaceDropdown',
@@ -36,7 +36,7 @@ export const StopOtherDetailsFormRow: FC<StopOtherDetailsFormRowProps> = ({
       <Column>
         {/* Currently we can only have one transportMode, so use dropdown for it.
                Later we need checkboxes here for the transportModes */}
-        <InputField<StopBasicDetailsFormState>
+        <InputField<StopBasicDetailsFormInputState>
           translationPrefix="stopDetails.basicDetails"
           fieldPath="transportMode"
           testId={testIds.transportMode}
@@ -57,7 +57,7 @@ export const StopOtherDetailsFormRow: FC<StopOtherDetailsFormRowProps> = ({
         />
       </Column>
       <Column>
-        <InputField<StopBasicDetailsFormState>
+        <InputField<StopBasicDetailsFormInputState>
           type="text"
           translationPrefix="stopDetails.basicDetails"
           fieldPath="elyNumber"

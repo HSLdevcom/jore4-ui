@@ -6,7 +6,7 @@ import {
   useFindStopPlacesQuery,
 } from '../../../../../generated/graphql';
 import { AllOptionEnum, queryToLike } from '../../../../../utils';
-import { StopSearchFilters } from '../../Types';
+import { StopSearchFiltersOutput } from '../../Types';
 import { useNumericSortingCollator } from '../../Utils';
 
 const GQL_FIND_STOP_PLACE_INFO_FRAGMENT = gql`
@@ -51,7 +51,7 @@ function toTiamatDBEnumCase(str: string) {
 
 function observationDateFilter({
   observationDate,
-}: StopSearchFilters): StopPlaceNewestVersionWhereConditions {
+}: StopSearchFiltersOutput): StopPlaceNewestVersionWhereConditions {
   // The validity columns are YYYY-MM-DD text, which orders chronologically.
   const validOn = observationDate.toString();
 
@@ -68,7 +68,7 @@ function observationDateFilter({
 
 function queryFilter({
   query,
-}: StopSearchFilters): StopPlaceNewestVersionWhereConditions {
+}: StopSearchFiltersOutput): StopPlaceNewestVersionWhereConditions {
   const like = queryToLike(query);
 
   if (like === null) {
@@ -90,7 +90,7 @@ function queryFilter({
 
 function transportationModeFilter({
   transportationMode,
-}: StopSearchFilters): StopPlaceNewestVersionWhereConditions {
+}: StopSearchFiltersOutput): StopPlaceNewestVersionWhereConditions {
   if (transportationMode.includes(AllOptionEnum.All)) {
     return [];
   }
@@ -104,7 +104,7 @@ function transportationModeFilter({
 
 function municipalityFilter({
   municipalities,
-}: StopSearchFilters): StopPlaceNewestVersionWhereConditions {
+}: StopSearchFiltersOutput): StopPlaceNewestVersionWhereConditions {
   if (municipalities.includes(AllOptionEnum.All)) {
     return [];
   }
@@ -121,7 +121,7 @@ const isTerminal: StopPlaceNewestVersionWhereConditions = {
 };
 
 function filtersToWhere(
-  filters: StopSearchFilters,
+  filters: StopSearchFiltersOutput,
   placeType: PlaceType,
 ): StopsDatabaseStopPlaceNewestVersionBoolExp {
   return {
@@ -136,7 +136,7 @@ function filtersToWhere(
 }
 
 export function useFindStopPlaces(
-  filters: StopSearchFilters,
+  filters: StopSearchFiltersOutput,
   placeType: PlaceType,
 ) {
   const labelSortCollator = useNumericSortingCollator();

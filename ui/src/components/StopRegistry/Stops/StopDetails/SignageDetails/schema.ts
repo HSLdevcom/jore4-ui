@@ -9,4 +9,9 @@ export const signageDetailsFormSchema = z.object({
   signageInstructionExceptions: z.string().optional().nullable(),
 });
 
-export type SignageDetailsFormState = z.infer<typeof signageDetailsFormSchema>;
+export type SignageDetailsFormInputState = z.input<
+  typeof signageDetailsFormSchema
+>;
+export type SignageDetailsFormOutputState = z.output<
+  typeof signageDetailsFormSchema
+>;

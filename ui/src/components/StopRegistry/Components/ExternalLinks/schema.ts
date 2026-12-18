@@ -16,13 +16,19 @@ export const externalLinksFormSchema = z.object({
   externalLinks: z.array(externalLinksSchema),
 });
 
-export type ExternalLinksState = z.infer<typeof externalLinksSchema>;
-export type ExternalLinksFormState = z.infer<typeof externalLinksFormSchema>;
+export type ExternalLinksInputState = z.input<typeof externalLinksSchema>;
+export type ExternalLinksOutputState = z.output<typeof externalLinksSchema>;
+export type ExternalLinksFormInputState = z.input<
+  typeof externalLinksFormSchema
+>;
+export type ExternalLinksFormOutputState = z.output<
+  typeof externalLinksFormSchema
+>;
 
 export function mapExternalLinkDataToFormState(
   externalLink:
     ExternalLinksDetailsFragment | TerminalExternalLinksDetailsFragment,
-): ExternalLinksState {
+): ExternalLinksInputState {
   return {
     name: externalLink.name ?? '',
     location: externalLink.location ?? '',

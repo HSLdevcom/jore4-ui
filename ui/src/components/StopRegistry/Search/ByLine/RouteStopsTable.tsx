@@ -10,7 +10,7 @@ import {
   LoadingStopsErrorRow,
   SelectableStopSearchResultStopsTable,
 } from '../Components';
-import { PgIdType, SortingInfo, StopSearchHistoryState } from '../Types';
+import { PgIdTypeOutput, SortingInfo, StopSearchHistoryState } from '../Types';
 import { useStopSearchRouterState } from '../Utils';
 import { RouteInfoRow } from './RouteInfoRow';
 import { FindStopByLineRouteInfo } from './useFindLinesByStopSearch';
@@ -49,7 +49,7 @@ export const RouteStopsTable: FC<RouteStopsTableProps> = ({
 
   const { setHistoryState } = useStopSearchRouterState();
   const { onRegisterNewGroup, onBatchUpdateSelection, onToggleSelection } =
-    useGroupedResultSelection<StopSearchHistoryState, PgIdType>(
+    useGroupedResultSelection<StopSearchHistoryState, PgIdTypeOutput>(
       setHistoryState,
     );
 

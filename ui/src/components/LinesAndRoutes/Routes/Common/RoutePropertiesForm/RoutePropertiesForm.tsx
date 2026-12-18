@@ -33,7 +33,8 @@ import { InputField } from '../../../../common/Inputs';
 import { Switch, SwitchLabel } from '../../../../common/Jore';
 import { FormColumn, FormRow, Row } from '../../../../common/LayoutComponents';
 import {
-  RouteFormState,
+  RouteFormInputState,
+  RouteFormOutputState,
   mapRouteToFormState,
   routeFormSchema,
 } from '../../../Common';
@@ -47,8 +48,8 @@ export type RoutePropertiesFormProps = {
   readonly id?: string;
   readonly routeLabel?: string | null;
   readonly className?: string;
-  readonly defaultValues: Partial<RouteFormState>;
-  readonly onSubmit: (state: RouteFormState) => void;
+  readonly defaultValues: Partial<RouteFormInputState>;
+  readonly onSubmit: (state: RouteFormOutputState) => void;
   readonly onCancel: () => void;
   readonly testIdPrefix: string;
   readonly onDelete?: () => void;
@@ -109,7 +110,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
   );
   const hasDraftRouteGeometry = useAppSelector(selectHasDraftRouteGeometry);
 
-  const methods = useForm<RouteFormState>({
+  const methods = useForm<RouteFormOutputState>({
     defaultValues,
     resolver: zodResolver(routeFormSchema),
   });
@@ -233,7 +234,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
               mdColumns={5}
               smColumns={4}
             >
-              <InputField<RouteFormState>
+              <InputField<RouteFormOutputState>
                 type="text"
                 translationPrefix="routes"
                 fieldPath="finnishName"
@@ -241,7 +242,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
                 className="sm:col-span-3"
                 required
               />
-              <InputField<RouteFormState>
+              <InputField<RouteFormOutputState>
                 type="text"
                 translationPrefix="routes"
                 fieldPath="label"
@@ -249,7 +250,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
                 className="col-span-1"
                 required
               />
-              <InputField<RouteFormState>
+              <InputField<RouteFormOutputState>
                 type="number"
                 translationPrefix="routes"
                 fieldPath="variant"
@@ -257,7 +258,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
                 className="col-span-1"
                 min={0}
               />
-              <InputField<RouteFormState>
+              <InputField<RouteFormOutputState>
                 translationPrefix="routes"
                 fieldPath="direction"
                 testId={testIds.directionDropdown}
@@ -268,7 +269,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
                 className="col-span-2"
                 required
               />
-              <InputField<RouteFormState, string | null>
+              <InputField<RouteFormOutputState, string | null>
                 translationPrefix="routes"
                 fieldPath="onLineId"
                 testId={testIds.lineChoiceDropdown}
@@ -282,7 +283,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
                 className="sm:col-span-3"
                 required
               />
-              <InputField<RouteFormState>
+              <InputField<RouteFormOutputState>
                 className="col-span-2"
                 type="number"
                 translationPrefix="routes"
@@ -303,7 +304,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
           </FormColumn>
           <TerminusNameInputs />
           <FormRow className="border-t border-light-grey p-4">
-            <ChangeValidityForm<RouteFormState>
+            <ChangeValidityForm<RouteFormOutputState>
               dateInputRowClassName="sm:gap-x-4 md:gap-x-4 lg:gap-x-4"
               modalLayout={modalLayout}
               title={t(($) => $.routes.routeValidityPeriod)}

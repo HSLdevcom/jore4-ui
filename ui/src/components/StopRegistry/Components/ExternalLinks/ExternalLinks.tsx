@@ -8,7 +8,7 @@ import { EditButton } from '../../../common/Buttons';
 import { Row } from '../../../common/LayoutComponents';
 import { ExternalLinksForm } from './ExternalLinksForm';
 import { ExternalLinksList } from './ExternalLinksList';
-import { ExternalLinksFormState } from './schema';
+import { ExternalLinksFormOutputState } from './schema';
 
 const testIds = {
   title: 'ExternalLinks::title',
@@ -24,7 +24,7 @@ type ExternalLinksProps = {
   readonly externalLinks: ReadonlyArray<
     ExternalLinksDetailsFragment | TerminalExternalLinksDetailsFragment
   >;
-  readonly onSubmit: (state: ExternalLinksFormState) => void;
+  readonly onSubmit: (state: ExternalLinksFormOutputState) => void;
 };
 
 export const ExternalLinks: FC<ExternalLinksProps> = ({

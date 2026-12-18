@@ -6,7 +6,7 @@ import {
   useFindStopAreasByNamesQuery,
 } from '../../../../../../generated/graphql';
 import { parseVehicleMode } from '../../../../../../utils';
-import { StopModalStopAreaFormSchema } from '../Types';
+import { StopModalStopAreaFormOutputState } from '../Types';
 import { parseStopFormStopAreaInfo } from './parseStopFormStopAreaInfo';
 
 const GQL_STOP_FORM_STOP_AREA_INFO = gql`
@@ -54,7 +54,7 @@ const GQL_FIND_STOP_AREA_BY_NAMES = gql`
   }
 `;
 
-const emptyList: ReadonlyArray<StopModalStopAreaFormSchema> = [];
+const emptyList: ReadonlyArray<StopModalStopAreaFormOutputState> = [];
 
 export function useFindStopAreas(
   rawQuery: string,
@@ -68,7 +68,7 @@ export function useFindStopAreas(
 
   const rawAreas = data?.stops_database?.areas;
 
-  const areas: ReadonlyArray<StopModalStopAreaFormSchema> = useMemo(
+  const areas: ReadonlyArray<StopModalStopAreaFormOutputState> = useMemo(
     () =>
       compact(
         (rawAreas ?? [])

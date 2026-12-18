@@ -15,7 +15,11 @@ import { useDirtyFormBlockNavigation } from '../../../../../common/Forms/Navigat
 import { InputElement, InputField } from '../../../../../common/Inputs';
 import { FormColumn, FormRow } from '../../../../../common/LayoutComponents';
 import { StopAreaDetailsSection } from '../../BasicDetails/BasicDetailsStopAreaFields';
-import { MirroredQuayFormState, mirroredQuayFormSchema } from './schema';
+import {
+  MirroredQuayFormInputState,
+  MirroredQuayFormOutputState,
+  mirroredQuayFormSchema,
+} from './schema';
 
 const testIds = {
   stopPlaceState: 'MirroredQuayForm::stopPlaceState',
@@ -24,8 +28,8 @@ const testIds = {
 };
 
 type MirroredQuayBasicDetailsFormProps = {
-  readonly defaultValues: Partial<MirroredQuayFormState>;
-  readonly onSubmit: (state: MirroredQuayFormState) => void;
+  readonly defaultValues: Partial<MirroredQuayFormInputState>;
+  readonly onSubmit: (state: MirroredQuayFormOutputState) => void;
   readonly onCancel: () => void;
   readonly onRemove: () => void;
   readonly stop: StopWithDetails;
@@ -50,7 +54,7 @@ const MirroredQuayBasicDetailsFormComponent: ForwardRefRenderFunction<
 ) => {
   const { t } = useTranslation();
 
-  const methods = useForm<MirroredQuayFormState>({
+  const methods = useForm<MirroredQuayFormInputState>({
     defaultValues,
     resolver: zodResolver(mirroredQuayFormSchema),
   });
@@ -67,7 +71,7 @@ const MirroredQuayBasicDetailsFormComponent: ForwardRefRenderFunction<
           <StopAreaDetailsSection stop={stop} />
           <FormRow mdColumns={4}>
             <FormColumn>
-              <InputField<MirroredQuayFormState>
+              <InputField<MirroredQuayFormInputState>
                 translationPrefix="stopDetails.basicDetails"
                 fieldPath="stopState"
                 testId={testIds.stopPlaceState}
@@ -90,7 +94,7 @@ const MirroredQuayBasicDetailsFormComponent: ForwardRefRenderFunction<
                 htmlFor="trunkLineStop"
                 className="inline-flex font-normal"
               >
-                <InputElement<MirroredQuayFormState>
+                <InputElement<MirroredQuayFormInputState>
                   type="checkbox"
                   id="trunkLineStop"
                   fieldPath="trunkLineStop"
@@ -107,7 +111,7 @@ const MirroredQuayBasicDetailsFormComponent: ForwardRefRenderFunction<
                 htmlFor="speedTramStop"
                 className="inline-flex font-normal"
               >
-                <InputElement<MirroredQuayFormState>
+                <InputElement<MirroredQuayFormInputState>
                   type="checkbox"
                   id="speedTramStop"
                   fieldPath="speedTramStop"

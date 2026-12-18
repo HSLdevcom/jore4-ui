@@ -10,7 +10,7 @@ import { AllOptionEnum } from '../../../utils';
 import { DateLike, mapToISODate, parseDate, today } from '../../../utils/time';
 import {
   CommonSubstitutePeriodType,
-  PeriodType,
+  PeriodTypeOutput,
 } from './OccasionalSubstitutePeriod/OccasionalSubstitutePeriodForm.types';
 
 function mapSubstituteDayOfWeekToNumber(
@@ -69,7 +69,7 @@ export function mapPeriodsToDayByLineTypes({
   substituteDayOfWeek,
   periodId,
 }:
-  | PeriodType
+  | PeriodTypeOutput
   | CommonSubstitutePeriodType): TimetablesServiceCalendarSubstituteOperatingDayByLineTypeInsertInput[] {
   const actualLineTypes = lineTypes.includes(AllOptionEnum.All)
     ? Object.values(RouteTypeOfLineEnum)

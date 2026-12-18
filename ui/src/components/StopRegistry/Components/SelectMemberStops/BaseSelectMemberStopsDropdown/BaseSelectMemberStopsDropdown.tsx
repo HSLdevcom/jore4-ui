@@ -7,7 +7,7 @@ import {
   MemberStopOptions,
   SelectMemberStopQueryStatus,
   SelectedMemberStops,
-  SelectedStop,
+  SelectedStopOutput,
   useFindQuaysByQuery,
 } from '../common';
 import { SelectMemberStopsDropdownButton } from '../common/SelectMemberStopsDropdownButton';
@@ -16,28 +16,28 @@ const testIds = {
   input: 'BaseSelectMemberStopsDropdown::input',
 };
 
-function compareMembersById(a: SelectedStop, b: SelectedStop) {
+function compareMembersById(a: SelectedStopOutput, b: SelectedStopOutput) {
   return a.stopPlaceId === b.stopPlaceId && a.quayId === b.quayId;
 }
 
 export function sortByPublicCode(
-  stops: ReadonlyArray<SelectedStop>,
-): SelectedStop[] {
+  stops: ReadonlyArray<SelectedStopOutput>,
+): SelectedStopOutput[] {
   return stops.toSorted((a, b) => a.publicCode.localeCompare(b.publicCode));
 }
 
 export type SelectMemberStopsDropdownProps = {
   readonly className?: string;
   readonly disabled?: boolean;
-  readonly value: SelectedStop[] | undefined;
+  readonly value: SelectedStopOutput[] | undefined;
   readonly testId?: string;
 };
 
 type BaseSelectMemberStopsDropdownProps = SelectMemberStopsDropdownProps & {
   readonly onSelectionChange: (
-    newValue: readonly SelectedStop[],
-    currentValue: SelectedStop[],
-    allQueryResults: SelectedStop[],
+    newValue: readonly SelectedStopOutput[],
+    currentValue: SelectedStopOutput[],
+    allQueryResults: SelectedStopOutput[],
   ) => void;
   readonly renderWarning?: () => ReactNode;
   readonly inputAriaLabel?: string;
@@ -68,7 +68,7 @@ export const BaseSelectMemberStopsDropdown: FC<
     return options.filter((stop) => !selectedIds.includes(stop.stopPlaceId));
   }, [value, options]);
 
-  const handleSelectionChange = (newValue: readonly SelectedStop[]) => {
+  const handleSelectionChange = (newValue: readonly SelectedStopOutput[]) => {
     if (newValue.includes(FETCH_MORE_OPTION)) {
       fetchNextPage().catch((error) =>
         log.error('Failed to fetch next page:', error),

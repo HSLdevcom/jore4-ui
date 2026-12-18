@@ -25,13 +25,15 @@ export const schema = z.object({
   periods: periodSchema.array(),
 });
 
-export type PeriodType = z.infer<typeof periodSchema>;
+export type PeriodTypeInput = z.input<typeof periodSchema>;
+export type PeriodTypeOutput = z.output<typeof periodSchema>;
 export type CommonSubstitutePeriodType = Omit<
-  PeriodType,
+  PeriodTypeOutput,
   'beginTime' | 'endTime'
 > & {
   beginTime?: never;
   endTime?: never;
 };
 
-export type FormState = z.infer<typeof schema>;
+export type FormInputState = z.input<typeof schema>;
+export type FormOutputState = z.output<typeof schema>;

@@ -5,4 +5,5 @@ export const priorityFormSchema = z.object({
   priority: z.nativeEnum(Priority),
 });
 
-export type PriorityFormState = z.infer<typeof priorityFormSchema>;
+export type PriorityFormInputState = z.input<typeof priorityFormSchema>;
+export type PriorityFormOutputState = z.output<typeof priorityFormSchema>;

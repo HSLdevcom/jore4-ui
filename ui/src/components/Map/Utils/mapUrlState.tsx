@@ -29,7 +29,7 @@ import {
   useTypedUrlState,
 } from '../../common/Utils/typedRouterState';
 import {
-  StopSearchFilters,
+  StopSearchFiltersOutput,
   defaultFilters,
 } from '../../StopRegistry/Search/Common';
 import {
@@ -46,7 +46,7 @@ import {
 } from '../Types';
 
 type MapUrlFlatState = DisplayedRouteParams &
-  StopSearchFilters &
+  StopSearchFiltersOutput &
   ResultSelection &
   ViewPortParams;
 

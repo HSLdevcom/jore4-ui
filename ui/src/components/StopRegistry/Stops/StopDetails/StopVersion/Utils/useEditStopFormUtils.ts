@@ -19,7 +19,11 @@ import { FailedToCutOverlappingStopVersion } from '../Errors/FailedToCutOverlapp
 import { QuayKeyValuesEditFailed } from '../Errors/QuayKeyValuesEditFailed';
 import { ScheduledStopPointEditFailed } from '../Errors/ScheduledStopPointEditFailed';
 import { UnableToCutOverlappingStopVersion } from '../Errors/UnableToCutOverlappingStopVersion';
-import { StopVersionFormState, stopVersionSchema } from '../Types';
+import {
+  StopVersionFormInputState,
+  StopVersionFormOutputState,
+  stopVersionSchema,
+} from '../Types';
 import { EditStopVersionResult } from '../Types/EditStopVersionResult';
 import { OverlappingCutDatesResult } from '../Types/OverLappingCutDatesResult';
 import { getOverlapCutDates } from './getOverlappingCutDates';
@@ -28,7 +32,7 @@ import { useGetOverlappingStopVersions } from './useGetOverlappingStopVersions';
 
 function useDefaultValues(
   originalStop: StopWithDetails,
-): Omit<StopVersionFormState, 'priority'> {
+): Omit<StopVersionFormInputState, 'priority'> {
   return useMemo(() => {
     const validityStart = originalStop.validity_start;
     const validityEnd = originalStop.validity_end;
@@ -127,7 +131,7 @@ export function useEditStopFormUtils(
 
   const defaultValues = useDefaultValues(originalStop);
 
-  const methods = useForm<StopVersionFormState>({
+  const methods = useForm<StopVersionFormInputState>({
     defaultValues,
     resolver: zodResolver(stopVersionSchema),
     mode: 'all',
@@ -146,7 +150,7 @@ export function useEditStopFormUtils(
   };
 
   const openDialogForNextOverlap = async (
-    state: StopVersionFormState,
+    state: StopVersionFormOutputState,
     overlap: OverlappingCutDatesResult,
   ) => {
     const formatDate = (date?: Temporal.PlainDate) =>
@@ -179,7 +183,7 @@ export function useEditStopFormUtils(
     }
   };
 
-  const onFormSubmit = async (state: StopVersionFormState) => {
+  const onFormSubmit = async (state: StopVersionFormOutputState) => {
     setIsLoading(true);
 
     const overlappingStopVersions = await getOverlappingStopVersions({
@@ -221,7 +225,7 @@ export function useEditStopFormUtils(
     setIsLoading(false);
   };
 
-  const onCutConfirmationSubmit = async (state: StopVersionFormState) => {
+  const onCutConfirmationSubmit = async (state: StopVersionFormOutputState) => {
     setIsLoading(true);
 
     dispatch(closeCutStopVersionValidityModalAction());

@@ -3,11 +3,11 @@ import {
   RawAlternativeName,
   findRawAlternativeName,
 } from '../../../../../../utils';
-import { StopModalStopAreaFormSchema } from '../Types';
+import { StopModalStopAreaFormOutputState } from '../Types';
 
 export function parseStopFormStopAreaInfo(
   rawArea: StopFormStopAreaInfoFragment | null | undefined,
-): StopModalStopAreaFormSchema | null {
+): StopModalStopAreaFormOutputState | null {
   if (
     !rawArea ||
     !rawArea.netexId ||

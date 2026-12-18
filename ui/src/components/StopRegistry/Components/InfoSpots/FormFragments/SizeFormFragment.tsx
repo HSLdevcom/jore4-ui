@@ -13,7 +13,8 @@ import { InputField, InputLabel } from '../../../../common/Inputs';
 import { Column } from '../../../../common/LayoutComponents';
 import { useGetInfoSpotSizes } from '../Queries';
 import {
-  ItemSizeState,
+  ItemSizeInputState,
+  ItemSizeOutputState,
   NewMenuItem,
   PosterSizeSubMenu,
   UnknownMenuItem,
@@ -53,7 +54,7 @@ function usePosterSizeMenu() {
                 standardPosterSizes,
               ),
             )
-            .map((size): ItemSizeState => ({
+            .map((size): ItemSizeOutputState => ({
               uiState: 'EXISTING',
               ...size,
             })),
@@ -69,8 +70,8 @@ function usePosterSizeMenu() {
 
 function getSelectedOption(
   menu: ReadonlyArray<PosterSizeSubMenu>,
-  state: ItemSizeState,
-): ItemSizeState {
+  state: ItemSizeOutputState,
+): ItemSizeOutputState {
   const allMenuOptions = menu.flatMap((subMenu) => subMenu.options);
   const selectedOption = allMenuOptions.find((option) =>
     areEqual(option, state),
@@ -83,7 +84,7 @@ function getSelectedOption(
 
 // Generic props so the fragment can be reused in terminal forms as well.
 type SizeFormFragmentProps<FormState extends FieldValues> = {
-  readonly sizeStatePath: FieldPathByValue<FormState, ItemSizeState>;
+  readonly sizeStatePath: FieldPathByValue<FormState, ItemSizeInputState>;
   readonly titlePath: TranslationKey;
   readonly disabled?: boolean; // Optional external disable (e.g. poster marked for deletion)
 };
@@ -99,7 +100,7 @@ export const SizeFormFragment = <FormState extends FieldValues>({
   const numberInputsDisabled = state.uiState !== 'NEW';
 
   const onSizeChanged = useCallback(
-    (selectedOption: ItemSizeState) => {
+    (selectedOption: ItemSizeOutputState) => {
       if (
         selectedOption.uiState === 'EXISTING' ||
         selectedOption.uiState === 'UNKNOWN'

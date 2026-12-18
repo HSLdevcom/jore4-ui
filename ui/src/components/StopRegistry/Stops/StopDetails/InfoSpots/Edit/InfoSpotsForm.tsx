@@ -11,8 +11,9 @@ import { InfoSpotDetailsFragment } from '../../../../../../generated/graphql';
 import { FormActionButtons } from '../../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../../common/Forms/NavigationBlocker';
 import {
+  InfoSpotsFormInputState,
+  InfoSpotsFormOutputState,
   InfoSpotsFormSchema,
-  InfoSpotsFormState,
   defaultInfoSpotValues,
   getInfoSpotLabel,
   mapInfoSpotDataToFormState,
@@ -28,10 +29,10 @@ const testIds = {
 type InfoSpotsFormProps = {
   readonly className?: string;
   readonly stopLabel: string;
-  readonly defaultValues: InfoSpotsFormState;
+  readonly defaultValues: InfoSpotsFormInputState;
   readonly infoSpotsData: ReadonlyArray<InfoSpotDetailsFragment>;
   readonly formRef: RefObject<HTMLFormElement>;
-  readonly onSubmit: (state: InfoSpotsFormState) => void;
+  readonly onSubmit: (state: InfoSpotsFormOutputState) => void;
   readonly infoSpotLocations: (string | null)[];
   readonly onCancel: () => void;
   readonly testIdPrefix: string;
@@ -62,7 +63,7 @@ const InfoSpotsFormComponent: ForwardRefRenderFunction<
 ) => {
   const formElementRef = useRef<HTMLFormElement | null>(null);
 
-  const methods = useForm<InfoSpotsFormState>({
+  const methods = useForm<InfoSpotsFormOutputState>({
     defaultValues,
     resolver: zodResolver(InfoSpotsFormSchema),
   });

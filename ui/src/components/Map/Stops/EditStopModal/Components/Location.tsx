@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { InputField } from '../../../../common/Inputs';
 import { FormColumn, FormRow } from '../../../../common/LayoutComponents';
-import { StopFormState } from '../../../../StopRegistry/Stops/Common/StopForm';
+import { StopFormInputState } from '../../../../StopRegistry/Stops/Common/StopForm';
 import { TimingPlace } from './TimingPlace';
 
 const testIds = {
@@ -17,13 +17,13 @@ export const Location: FC<LocationProps> = ({ className }) => {
   return (
     <FormColumn className={className}>
       <FormRow className="sm:gap-x-4 md:gap-x-4 lg:gap-x-4" mdColumns={2}>
-        <InputField<StopFormState>
+        <InputField<StopFormInputState>
           type="text"
           translationPrefix="stopDetails.basicDetails"
           fieldPath="locationFin"
           testId={testIds.locationFin}
         />
-        <InputField<StopFormState>
+        <InputField<StopFormInputState>
           type="text"
           translationPrefix="stopDetails.basicDetails"
           fieldPath="locationSwe"
@@ -32,7 +32,7 @@ export const Location: FC<LocationProps> = ({ className }) => {
       </FormRow>
 
       <FormRow className="sm:gap-x-4 md:gap-x-4 lg:gap-x-4" mdColumns={2}>
-        <InputField<StopFormState>
+        <InputField<StopFormInputState>
           type="number"
           translationPrefix="map"
           fieldPath="latitude"
@@ -40,7 +40,7 @@ export const Location: FC<LocationProps> = ({ className }) => {
           step="any"
           required
         />
-        <InputField<StopFormState>
+        <InputField<StopFormInputState>
           type="number"
           translationPrefix="map"
           fieldPath="longitude"

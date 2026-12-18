@@ -5,12 +5,16 @@ import { useTranslation } from 'react-i18next';
 import { EnumDropdown } from '../../../../../common/Dropdowns';
 import { InputLabel } from '../../../../../common/Inputs';
 import { Column } from '../../../../../common/LayoutComponents';
-import { SearchFor, StopSearchFilters, defaultFilters } from '../../../Types';
+import {
+  SearchFor,
+  StopSearchFiltersInput,
+  defaultFilters,
+} from '../../../Types';
 import { trSearchFor } from '../../../Utils';
 import { stopSearchBarTestIds } from '../stopSearchBarTestIds';
 
 function useResetAndSetSearchFor() {
-  const { getValues, reset } = useFormContext<StopSearchFilters>();
+  const { getValues, reset } = useFormContext<StopSearchFiltersInput>();
 
   return (searchFor: SearchFor) =>
     reset({
@@ -31,7 +35,7 @@ export const SearchForDropdown: FC<SearchForDropdownProps> = ({
   const {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     field: { onChange: _unusedOnChange, ...controls },
-  } = useController<StopSearchFilters, 'searchFor'>({
+  } = useController<StopSearchFiltersInput, 'searchFor'>({
     name: 'searchFor',
   });
 

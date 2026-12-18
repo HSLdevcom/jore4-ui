@@ -24,13 +24,14 @@ import {
 import { LoadingState } from '../../../../types';
 import { stopInJourneyPatternFieldsToRemove } from '../../../../utils';
 import {
-  RouteFormState,
+  RouteFormInputState,
+  RouteFormOutputState,
   getRouteMeasuredLength,
   routeFormSchema,
 } from '../../../LinesAndRoutes/Common';
 import { EditRouteModal } from './EditRouteModal';
 
-function areFormValuesValid(formData?: Partial<RouteFormState>) {
+function areFormValuesValid(formData?: Partial<RouteFormInputState>) {
   return routeFormSchema.safeParse(formData).success;
 }
 
@@ -61,7 +62,7 @@ export const EditRouteMetadataLayer: FC = () => {
     }
   };
 
-  const onSuccess = async (formData: RouteFormState) => {
+  const onSuccess = async (formData: RouteFormOutputState) => {
     // Keep map loader visible from modal save until DrawRouteLayer confirms draw is ready.
     setRouteDrawLoadingState(LoadingState.HighPriority);
 
@@ -117,7 +118,7 @@ export const EditRouteMetadataLayer: FC = () => {
 
   // In can we already have some route metadata, fill it in. Also fill in the line id if we already
   // have it
-  const defaultValues: Partial<RouteFormState> = {
+  const defaultValues: Partial<RouteFormInputState> = {
     ...editedRouteMetadata,
     onLineId: editedRouteLineInfo?.line_id,
   };

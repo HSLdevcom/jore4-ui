@@ -16,13 +16,16 @@ import {
   LineTypeMultiSelectDropdown,
   SubstituteDayOfWeekDropdown,
 } from '../Components';
-import { FormState, PeriodType } from './OccasionalSubstitutePeriodForm.types';
+import {
+  FormInputState,
+  PeriodTypeOutput,
+} from './OccasionalSubstitutePeriodForm.types';
 
 type OccasionalSubstitutePeriodRowProps = {
   readonly index: number;
   readonly field: FieldArrayWithId<
     {
-      periods: ReadonlyArray<PeriodType>;
+      periods: ReadonlyArray<PeriodTypeOutput>;
     },
     'periods',
     'id'
@@ -48,7 +51,7 @@ export const OccasionalSubstitutePeriodRow: FC<
   OccasionalSubstitutePeriodRowProps
 > = ({ index, field, remove, update }) => {
   const { t } = useTranslation();
-  const { register, watch } = useFormContext<FormState>();
+  const { register, watch } = useFormContext<FormInputState>();
   const tobeDeleted = watch(`periods.${index}.toBeDeleted`);
   return (
     <FormRow
@@ -58,7 +61,7 @@ export const OccasionalSubstitutePeriodRow: FC<
       testId={testIds.row}
     >
       <FormColumn className="col-span-3">
-        <InputField<FormState>
+        <InputField<FormInputState>
           type="text"
           fieldPath={`periods.${index}.periodName`}
           translationPrefix="timetables.settings"
@@ -67,7 +70,7 @@ export const OccasionalSubstitutePeriodRow: FC<
         />
       </FormColumn>
       <div className="col-span-2 flex">
-        <InputField<FormState>
+        <InputField<FormInputState>
           className="w-3/5"
           type="date"
           fieldPath={`periods.${index}.beginDate`}
@@ -75,7 +78,7 @@ export const OccasionalSubstitutePeriodRow: FC<
           testId={testIds.beginDate}
           disabled={tobeDeleted}
         />
-        <InputField<FormState>
+        <InputField<FormInputState>
           className="ml-2 h-9 w-1/3"
           type="text"
           fieldPath={`periods.${index}.beginTime`}
@@ -85,7 +88,7 @@ export const OccasionalSubstitutePeriodRow: FC<
         />
       </div>
       <div className="col-span-2 flex">
-        <InputField<FormState>
+        <InputField<FormInputState>
           className="w-3/5"
           type="date"
           fieldPath={`periods.${index}.endDate`}
@@ -93,7 +96,7 @@ export const OccasionalSubstitutePeriodRow: FC<
           testId={testIds.endDate}
           disabled={tobeDeleted}
         />
-        <InputField<FormState>
+        <InputField<FormInputState>
           className="ml-2 w-1/3"
           type="text"
           fieldPath={`periods.${index}.endTime`}
@@ -102,7 +105,7 @@ export const OccasionalSubstitutePeriodRow: FC<
           disabled={tobeDeleted}
         />
       </div>
-      <InputField<FormState>
+      <InputField<FormInputState>
         translationPrefix="timetables.settings"
         className="col-span-2"
         testId={testIds.substituteDayOfWeekDropdown}
@@ -112,7 +115,10 @@ export const OccasionalSubstitutePeriodRow: FC<
           <SubstituteDayOfWeekDropdown disabled={tobeDeleted} {...props} />
         )}
       />
-      <InputField<FormState, ReadonlyArray<RouteTypeOfLineEnum | AllOptionEnum>>
+      <InputField<
+        FormInputState,
+        ReadonlyArray<RouteTypeOfLineEnum | AllOptionEnum>
+      >
         className="col-span-2"
         translationPrefix="timetables.settings"
         testId={testIds.lineTypesDropdown}

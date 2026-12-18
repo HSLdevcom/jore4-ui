@@ -1,6 +1,9 @@
 import { FC, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RouteFormState } from '../../../LinesAndRoutes/Common';
+import {
+  RouteFormInputState,
+  RouteFormOutputState,
+} from '../../../LinesAndRoutes/Common';
 import { RoutePropertiesForm } from '../../../LinesAndRoutes/Routes/Common';
 import { CustomOverlay } from '../../CustomOverlay';
 import { MapModal } from '../../MapModal';
@@ -10,9 +13,9 @@ const testIds = {
 };
 
 type EditRouteModalProps = {
-  readonly defaultValues: Partial<RouteFormState>;
+  readonly defaultValues: Partial<RouteFormInputState>;
   readonly measuredDistance?: number | null;
-  readonly onSuccess: (data: RouteFormState) => void;
+  readonly onSuccess: (data: RouteFormOutputState) => void;
   readonly onCancel: () => void;
   readonly onClose: () => void;
 };

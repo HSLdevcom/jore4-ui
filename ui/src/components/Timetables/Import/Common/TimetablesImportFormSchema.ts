@@ -5,9 +5,10 @@ import { timetablesImportPriorityFormSchema } from './TimetablesImportPriorityFo
 
 export const timetablesImportFormSchema =
   timetablesImportPriorityFormSchema.merge(timetableImportStrategyFormSchema);
-export type FormState = z.infer<typeof timetablesImportFormSchema>;
+export type FormInputState = z.input<typeof timetablesImportFormSchema>;
+export type FormOutputState = z.output<typeof timetablesImportFormSchema>;
 
-const defaultValues: Partial<FormState> = {
+const defaultValues: Partial<FormInputState> = {
   timetableImportStrategy: 'replace',
   // No default for priority, this is on purpose: design decision.
 };
@@ -15,7 +16,7 @@ export function getDefaultValues({
   importingSomeSpecialDays,
 }: {
   importingSomeSpecialDays: boolean;
-}): Partial<FormState> {
+}): Partial<FormInputState> {
   if (importingSomeSpecialDays) {
     return {
       ...defaultValues,

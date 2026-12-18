@@ -28,7 +28,7 @@ import {
 import { ConfirmationDialog } from '../../common/Modals';
 import {
   DeleteStopArea,
-  StopAreaFormState,
+  StopAreaFormOutputState,
   useStopAreaDeletion,
   useUpsertStopArea,
 } from '../../StopRegistry/StopAreas/Common';
@@ -71,7 +71,7 @@ export const EditStopAreaLayer = forwardRef<
     latitude: number;
   } | null>(null);
   const [stopAreaEditChanges, setStopAreaEditChanges] =
-    useState<StopAreaFormState | null>(null);
+    useState<StopAreaFormOutputState | null>(null);
 
   const { upsertStopArea, defaultErrorHandler } = useUpsertStopArea();
 
@@ -125,7 +125,7 @@ export const EditStopAreaLayer = forwardRef<
     setMapStopAreaViewState(MapEntityEditorViewState.POPUP);
   };
 
-  const doUpsertStopArea = async (state: StopAreaFormState) => {
+  const doUpsertStopArea = async (state: StopAreaFormOutputState) => {
     setIsLoading(true);
     try {
       const updatedStopArea = await upsertStopArea({ stop: editedArea, state });
@@ -148,7 +148,7 @@ export const EditStopAreaLayer = forwardRef<
     setIsLoading(false);
   };
 
-  const onEditStopArea = async (state: StopAreaFormState) => {
+  const onEditStopArea = async (state: StopAreaFormOutputState) => {
     // Confirm if editing an existing area, but submit new area creation without confirmation.
     if (editedArea.id) {
       setStopAreaEditChanges(state);
@@ -188,7 +188,9 @@ export const EditStopAreaLayer = forwardRef<
       geometry,
     });
     // An existing stop area, so all required properties have already been persisted -> safe to cast.
-    await doUpsertStopArea(stopAreaFormState as Required<StopAreaFormState>);
+    await doUpsertStopArea(
+      stopAreaFormState as Required<StopAreaFormOutputState>,
+    );
     setIsConfirmMoveDialogOpen(false);
     setNewStopAreaLocation(null);
   };

@@ -19,7 +19,7 @@ import {
 } from '../../../redux';
 import { ResultSelection } from '../../common/Search/ResultSelection';
 import {
-  StopSearchFilters,
+  StopSearchFiltersOutput,
   filtersAndResultSelectionToQueryVariables,
 } from '../../StopRegistry/Search/Common';
 import { DisplayedRouteParams } from '../Types';
@@ -104,7 +104,7 @@ const whereNoRoute: RouteRouteBoolExp = {
 
 function getResolveStopSelectionWhereConditions(
   displayedRoute: DisplayedRouteParams,
-  filters: StopSearchFilters,
+  filters: StopSearchFiltersOutput,
   resultSelection: ResultSelection,
   routeFilters: RouteRouteBoolExp,
 ): GetStopSelectionInfoQueryVariables {

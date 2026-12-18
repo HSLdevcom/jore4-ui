@@ -10,7 +10,7 @@ import {
   FETCH_MORE_OPTION,
   MemberStopOptions,
   SelectMemberStopQueryStatus,
-  SelectedStop,
+  SelectedStopOutput,
   useFindQuaysByQuery,
 } from '../common';
 
@@ -21,8 +21,8 @@ const testIds = {
 };
 
 function compareMembersById(
-  a: SelectedStop | null | undefined,
-  b: SelectedStop | null | undefined,
+  a: SelectedStopOutput | null | undefined,
+  b: SelectedStopOutput | null | undefined,
 ): boolean {
   if (!a || !b) {
     return a === b;
@@ -33,11 +33,11 @@ function compareMembersById(
 type SelectStopDropdown = {
   readonly className?: string;
   readonly disabled?: boolean;
-  readonly value: SelectedStop | null;
+  readonly value: SelectedStopOutput | null;
   readonly onSelectionChange: (
-    newValue: SelectedStop | null,
-    currentValue: SelectedStop | null,
-    options: SelectedStop[],
+    newValue: SelectedStopOutput | null,
+    currentValue: SelectedStopOutput | null,
+    options: SelectedStopOutput[],
   ) => void;
   readonly testId?: string;
   readonly inputAriaLabel?: string;
@@ -66,7 +66,7 @@ export const SelectStopDropdown: FC<SelectStopDropdown> = ({
     );
   }, [options, value?.quayId, areaId]);
 
-  const handleSelectionChange = (newValue: SelectedStop | null) => {
+  const handleSelectionChange = (newValue: SelectedStopOutput | null) => {
     if (newValue === FETCH_MORE_OPTION) {
       fetchNextPage().catch((error) =>
         log.error('Failed to fetch next page:', error),

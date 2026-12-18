@@ -6,7 +6,7 @@ import {
   ObservationDateFilter,
   SearchQueryFilter,
 } from '../../../../../common/Search/SearchBar';
-import { StopSearchFilters } from '../../../Types';
+import { StopSearchFiltersOutput } from '../../../Types';
 import { stopSearchBarTestIds } from '../stopSearchBarTestIds';
 import { SearchCriteriaRadioButtons } from './SearchCriteriaRadioButtons';
 import { SearchForDropdown } from './SearchForDropdown';
@@ -37,7 +37,7 @@ export const BasicFilters: FC<BasicFilterProps> = ({
           testId={stopSearchBarTestIds.observationDateInput}
         />
         <SearchForDropdown className="min-w-40 xl:w-1/6" />
-        <SearchQueryFilter<StopSearchFilters>
+        <SearchQueryFilter<StopSearchFiltersOutput>
           testIdPrefix={stopSearchBarTestIds.prefix}
           fieldPath="query"
           translationPrefix="stopRegistrySearch.fieldLabels"

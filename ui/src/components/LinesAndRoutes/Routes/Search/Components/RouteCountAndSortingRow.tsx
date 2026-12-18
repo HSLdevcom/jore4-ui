@@ -2,7 +2,7 @@ import { Dispatch, FC, SetStateAction } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { SelectAllCheckbox, SelectedCount } from '../../../../common/Search';
 import { ResultSelection } from '../../../../common/Search/ResultSelection';
-import { RouteSearchFilters, SortingInfo } from '../Types';
+import { RouteSearchFiltersOutput, SortingInfo } from '../Types';
 import { ExportRoutesToHastusButton } from './ExportRoutesToHastusButton';
 import { ResultCountHeader } from './ResultCountHeader';
 import { SortRouteResultsBy } from './SortRouteResultsBy';
@@ -14,7 +14,7 @@ const testIds = {
 type RouteCountAndSortingRowProps = {
   readonly allSelected: boolean;
   readonly className?: string;
-  readonly filters: RouteSearchFilters;
+  readonly filters: RouteSearchFiltersOutput;
   readonly onToggleSelectAll: () => void;
   readonly resultCount: number;
   readonly resultSelection: ResultSelection;

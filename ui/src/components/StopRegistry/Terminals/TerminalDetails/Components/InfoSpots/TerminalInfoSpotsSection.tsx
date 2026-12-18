@@ -13,7 +13,7 @@ import { useEditTerminalInfoSpots } from './Queries';
 import { TerminalInfoSpotsHeaderButtons } from './TerminalInfoSpotsHeaderButtons';
 import { TerminalInfoSpotsViewList } from './TerminalInfoSpotsViewList';
 import {
-  TerminalInfoSpotFormState,
+  TerminalInfoSpotFormOutputState,
   TerminalInfoSpotsSectionProps,
 } from './Types';
 import {
@@ -66,7 +66,7 @@ export const TerminalInfoSpotsSection: FC<TerminalInfoSpotsSectionProps> = ({
 
   const [latestAdded, setLatestAdded] = useState<string | undefined>();
 
-  const onSubmit = async (state: TerminalInfoSpotFormState) => {
+  const onSubmit = async (state: TerminalInfoSpotFormOutputState) => {
     try {
       const createdInfoSpotId = await saveTerminalInfoSpots({ state });
       setLatestAdded(createdInfoSpotId);

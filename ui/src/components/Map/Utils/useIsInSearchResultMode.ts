@@ -1,7 +1,7 @@
 import omit from 'lodash/omit';
 import { areEqual } from '../../../utils';
 import {
-  StopSearchFilters,
+  StopSearchFiltersOutput,
   defaultFilters,
 } from '../../StopRegistry/Search/Common';
 import { useMapUrlStateContext } from './mapUrlState';
@@ -20,7 +20,7 @@ const defaultFiltersWithoutObservationDate = omit(
  *
  * @param filters
  */
-export function hasSearchFilters(filters: StopSearchFilters) {
+export function hasSearchFilters(filters: StopSearchFiltersOutput) {
   return !areEqual(
     defaultFiltersWithoutObservationDate,
     omit(filters, 'observationDate'),

@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { InputField } from '../../../common/Inputs';
 import { Column, FormRow } from '../../../common/LayoutComponents';
-import { AlternativeNamesSchema } from './schema';
+import { AlternativeNamesInputState } from './schema';
 
 const testIds = {
   nameEng: 'AlternativeNamesEdit::nameEng',
@@ -18,7 +18,7 @@ export const AlternativeNamesEdit: FC = () => {
     <>
       <FormRow lgColumns={4} mdColumns={2}>
         <Column>
-          <InputField<AlternativeNamesSchema>
+          <InputField<AlternativeNamesInputState>
             type="text"
             translationPrefix="stopDetails.alternativeNames"
             fieldPath="nameLongFin"
@@ -26,7 +26,7 @@ export const AlternativeNamesEdit: FC = () => {
           />
         </Column>
         <Column>
-          <InputField<AlternativeNamesSchema>
+          <InputField<AlternativeNamesInputState>
             type="text"
             translationPrefix="stopDetails.alternativeNames"
             fieldPath="nameLongSwe"
@@ -34,7 +34,7 @@ export const AlternativeNamesEdit: FC = () => {
           />
         </Column>
         <Column>
-          <InputField<AlternativeNamesSchema>
+          <InputField<AlternativeNamesInputState>
             type="text"
             translationPrefix="stopDetails.alternativeNames"
             fieldPath="abbreviationFin"
@@ -42,7 +42,7 @@ export const AlternativeNamesEdit: FC = () => {
           />
         </Column>
         <Column>
-          <InputField<AlternativeNamesSchema>
+          <InputField<AlternativeNamesInputState>
             type="text"
             translationPrefix="stopDetails.alternativeNames"
             fieldPath="abbreviationSwe"
@@ -52,7 +52,7 @@ export const AlternativeNamesEdit: FC = () => {
       </FormRow>
       <FormRow lgColumns={4} mdColumns={2}>
         <Column>
-          <InputField<AlternativeNamesSchema>
+          <InputField<AlternativeNamesInputState>
             type="text"
             translationPrefix="stopDetails.alternativeNames"
             fieldPath="nameEng"
@@ -60,7 +60,7 @@ export const AlternativeNamesEdit: FC = () => {
           />
         </Column>
         <Column>
-          <InputField<AlternativeNamesSchema>
+          <InputField<AlternativeNamesInputState>
             type="text"
             translationPrefix="stopDetails.alternativeNames"
             fieldPath="nameLongEng"
@@ -68,7 +68,7 @@ export const AlternativeNamesEdit: FC = () => {
           />
         </Column>
         <Column>
-          <InputField<AlternativeNamesSchema>
+          <InputField<AlternativeNamesInputState>
             type="text"
             translationPrefix="stopDetails.alternativeNames"
             fieldPath="abbreviationEng"

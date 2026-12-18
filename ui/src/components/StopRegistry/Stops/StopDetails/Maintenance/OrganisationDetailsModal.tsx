@@ -5,7 +5,8 @@ import { useWrapInContextNavigation } from '../../../../common/Forms/NavigationB
 import { Modal, ModalBody, ModalHeader } from '../../../../common/Modals';
 import {
   OrganisationDetailsForm,
-  OrganisationDetailsFormState,
+  OrganisationDetailsFormInputState,
+  OrganisationDetailsFormOutputState,
 } from './OrganisationDetailsForm';
 import { useUpsertOrganisation } from './useUpsertOrganisation';
 
@@ -25,7 +26,7 @@ type OrganisationDetailsModalProps = {
 
 function mapOrganisationToFormState(
   organisation: StopPlaceOrganisationFieldsFragment | undefined | null,
-): Partial<OrganisationDetailsFormState> {
+): Partial<OrganisationDetailsFormInputState> {
   return {
     id: organisation?.id ?? undefined,
     name: organisation?.name ?? undefined,
@@ -49,7 +50,7 @@ export const OrganisationDetailsModal: FC<OrganisationDetailsModalProps> = ({
 
   const { upsertOrganisation, defaultErrorHandler } = useUpsertOrganisation();
 
-  const onConfirm = async (state: OrganisationDetailsFormState) => {
+  const onConfirm = async (state: OrganisationDetailsFormOutputState) => {
     try {
       const result = await upsertOrganisation(state);
       if (result?.id) {

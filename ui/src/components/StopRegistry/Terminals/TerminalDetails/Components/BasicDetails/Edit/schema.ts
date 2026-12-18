@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
-  ValidityPeriodFormState,
+  ValidityPeriodFormInputState,
+  ValidityPeriodFormOutputState,
   refineValidityPeriodSchema,
   requiredNumber,
   requiredString,
@@ -37,5 +38,7 @@ export const terminalFormSchema = z
   .merge(validityPeriodFormSchema)
   .superRefine(refineValidityPeriodSchema);
 
-export type TerminalFormState = z.infer<typeof terminalFormSchema> &
-  ValidityPeriodFormState;
+export type TerminalFormInputState = z.input<typeof terminalFormSchema> &
+  ValidityPeriodFormInputState;
+export type TerminalFormOutputState = z.output<typeof terminalFormSchema> &
+  ValidityPeriodFormOutputState;

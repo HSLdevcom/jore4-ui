@@ -11,7 +11,7 @@ import {
   useInfoContainerControls,
 } from '../../../../common/InfoContainer';
 import {
-  InfoSpotsFormState,
+  InfoSpotsFormOutputState,
   defaultInfoSpotValues,
   getInfoSpotLabel,
   mapInfoSpotDataToFormState,
@@ -119,7 +119,7 @@ export const InfoSpotsSection: FC<InfoSpotsSectionProps> = ({
 
   const infoSpotCount = infoSpots.length + (isInEditMode ? 1 : 0);
 
-  const onSubmit = async (state: InfoSpotsFormState) => {
+  const onSubmit = async (state: InfoSpotsFormOutputState) => {
     try {
       await saveStopPlaceInfoSpots({ state, infoSpots });
 

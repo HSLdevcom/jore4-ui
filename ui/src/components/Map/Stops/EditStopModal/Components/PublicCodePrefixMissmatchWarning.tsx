@@ -4,15 +4,15 @@ import { useTranslation } from 'react-i18next';
 import { ValidationError } from '../../../../common/Inputs';
 import { Column } from '../../../../common/LayoutComponents';
 import {
-  StopFormState,
-  StopPublicCodeState,
+  StopFormInputState,
+  StopPublicCodeOutputState,
 } from '../../../../StopRegistry/Stops/Common/StopForm';
 
 function selectedCodeHasValidPrefix({
   value,
   expectedPrefix,
   municipality,
-}: StopPublicCodeState): boolean {
+}: StopPublicCodeOutputState): boolean {
   if (!expectedPrefix || !municipality || !value) {
     return true;
   }
@@ -27,7 +27,7 @@ export const PublicCodePrefixMissmatchWarning: FC<
 > = ({ className }) => {
   const { t } = useTranslation();
 
-  const publicCode = useFormContext<StopFormState>().watch<'publicCode'>(
+  const publicCode = useFormContext<StopFormInputState>().watch<'publicCode'>(
     'publicCode',
     {
       value: '',

@@ -2,7 +2,7 @@ import { FC, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { twMerge } from 'tailwind-merge';
-import { SearchBy, SearchFor, StopSearchFilters } from '../../../Types';
+import { SearchBy, SearchFor, StopSearchFiltersInput } from '../../../Types';
 
 function useOptions() {
   const { t } = useTranslation();
@@ -33,7 +33,7 @@ type SearchCriteriaRadioButtonsProps = {
 export const SearchCriteriaRadioButtons: FC<
   SearchCriteriaRadioButtonsProps
 > = ({ className }) => {
-  const { register, watch } = useFormContext<StopSearchFilters>();
+  const { register, watch } = useFormContext<StopSearchFiltersInput>();
   const disabled = watch('searchFor') !== SearchFor.Stops;
 
   const searchByOptions = useOptions();

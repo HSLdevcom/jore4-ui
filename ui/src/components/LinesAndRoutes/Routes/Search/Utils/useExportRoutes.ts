@@ -33,7 +33,7 @@ import {
   mapPriorityToUiName,
 } from '../../../../../utils/i18n';
 import { ResultSelection } from '../../../../common/Search/ResultSelection';
-import { RouteSearchFilters } from '../Types';
+import { RouteSearchFiltersOutput } from '../Types';
 import { routeSearchFiltersToDBArgs } from './routeSearchFiltersToDBArgs';
 
 const GQL_RESOLVE_ALL_SEARCH_RESULT_ROUTE_IDS = gql`
@@ -124,7 +124,7 @@ function assertRoutesAreExportable(
 
 async function resolveAllSearchResultRouteIds(
   apollo: ApolloClient,
-  filters: RouteSearchFilters,
+  filters: RouteSearchFiltersOutput,
 ) {
   const result = await apollo.query<
     ResolveAllSearchResultRouteIdsQuery,
@@ -140,7 +140,7 @@ async function resolveAllSearchResultRouteIds(
 async function resolveExportedRouteIds(
   apollo: ApolloClient,
   { selectionState, included, excluded }: ResultSelection,
-  filters: RouteSearchFilters,
+  filters: RouteSearchFiltersOutput,
 ): Promise<Array<UUID>> {
   if (selectionState === 'NONE_SELECTED') {
     return [];
@@ -163,7 +163,7 @@ async function resolveExportedRouteIds(
 async function resolveRouteDetailsForExport(
   apollo: ApolloClient,
   resultSelection: ResultSelection,
-  filters: RouteSearchFilters,
+  filters: RouteSearchFiltersOutput,
 ) {
   const routeIds = await resolveExportedRouteIds(
     apollo,
@@ -236,7 +236,7 @@ export function useExportRoutes() {
 
   return async (
     resultSelection: ResultSelection,
-    filters: RouteSearchFilters,
+    filters: RouteSearchFiltersOutput,
   ) => {
     try {
       setIsLoading(true);

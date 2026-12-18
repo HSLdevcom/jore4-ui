@@ -34,4 +34,5 @@ export const schema = z
   })
   .merge(reasonForChangeFormSchema);
 
-export type StopBasicDetailsFormState = z.infer<typeof schema>;
+export type StopBasicDetailsFormInputState = z.input<typeof schema>;
+export type StopBasicDetailsFormOutputState = z.output<typeof schema>;

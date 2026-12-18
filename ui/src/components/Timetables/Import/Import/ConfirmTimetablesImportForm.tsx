@@ -10,19 +10,20 @@ import { CombineSameContractWarning } from '../Common/CombineSameContractWarning
 import { SpecialDayMixedPrioritiesWarning } from '../Common/SpecialDayMixedPrioritiesWarning';
 import { TimetableImportStrategyForm } from '../Common/TimetableImportStrategyForm';
 import {
-  FormState,
+  FormInputState,
+  FormOutputState,
   timetablesImportFormSchema,
 } from '../Common/TimetablesImportFormSchema';
 import { TimetablesImportPriorityForm } from '../Common/TimetablesImportPriorityForm';
 
 type ConfirmTimetablesImportFormProps = {
-  readonly defaultValues?: Partial<FormState>;
+  readonly defaultValues?: Partial<FormInputState>;
   readonly className?: string;
   readonly combiningSameContractTimetables: boolean;
   readonly inconsistentSpecialDayPrioritiesStaged: boolean;
   readonly fetchStagingAndTargetFramesForCombine: (priority: number) => void;
   readonly clearStagingAndTargetFramesForCombine: () => void;
-  readonly onSubmit: (state: FormState) => void;
+  readonly onSubmit: (state: FormOutputState) => void;
   readonly onCancel: () => void;
 };
 
@@ -47,7 +48,7 @@ export const ConfirmTimetablesImportForm: FC<
   const { t } = useTranslation();
   const formRef = useRef<ExplicitAny>(null);
 
-  const methods = useForm<FormState>({
+  const methods = useForm<FormInputState>({
     defaultValues,
     resolver: zodResolver(timetablesImportFormSchema),
   });

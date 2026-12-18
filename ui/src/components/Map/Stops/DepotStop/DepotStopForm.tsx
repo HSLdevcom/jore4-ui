@@ -19,7 +19,11 @@ import { FormColumn, FormRow, Visible } from '../../../common/LayoutComponents';
 import { CreateTimingPlaceModal } from '../../../StopRegistry/Stops/Common';
 import { TimingPlace } from '../EditStopModal/Components/TimingPlace';
 import { useDefaultErrorHandler } from '../utils';
-import { DepotStopFormState, depotStopFormSchema } from './DepotStopFormSchema';
+import {
+  DepotStopFormInputState,
+  DepotStopFormOutputState,
+  depotStopFormSchema,
+} from './DepotStopFormSchema';
 import { useCreateDepotStop } from './useCreateDepotStop';
 import { useEditDepotStop } from './useEditDepotStop';
 
@@ -33,7 +37,7 @@ type DepotStopFormProps = {
   readonly className?: string;
   readonly editing?: boolean;
   readonly depotStopId?: string;
-  readonly defaultValues?: Partial<DepotStopFormState>;
+  readonly defaultValues?: Partial<DepotStopFormInputState>;
   readonly onCancel: () => void;
   readonly onCreated: () => void;
 };
@@ -53,7 +57,7 @@ export const DepotStopForm: FC<DepotStopFormProps> = ({
   const defaultErrorHandler = useDefaultErrorHandler();
   const isTimingPlaceModalOpen = useAppSelector(selectIsTimingPlaceModalOpen);
 
-  const methods = useForm<DepotStopFormState>({
+  const methods = useForm<DepotStopFormInputState>({
     defaultValues: { label: '', ...defaultValues },
     resolver: zodResolver(depotStopFormSchema),
   });
@@ -64,7 +68,7 @@ export const DepotStopForm: FC<DepotStopFormProps> = ({
     setValue('timingPlaceId', timingPlaceId, { shouldDirty: true });
   };
 
-  const onFormSubmit = async (state: DepotStopFormState) => {
+  const onFormSubmit = async (state: DepotStopFormOutputState) => {
     setIsLoading(true);
 
     try {
@@ -100,7 +104,7 @@ export const DepotStopForm: FC<DepotStopFormProps> = ({
         </FormColumn>
         <FormColumn className="px-4 py-2">
           <FormRow className="sm:gap-x-4 md:gap-x-4 lg:gap-x-4" mdColumns={3}>
-            <InputField<DepotStopFormState>
+            <InputField<DepotStopFormInputState>
               type="text"
               translationPrefix="map"
               customTitlePath="map.depotStopLabel"
@@ -108,7 +112,7 @@ export const DepotStopForm: FC<DepotStopFormProps> = ({
               testId={testIds.label}
               required
             />
-            <InputField<DepotStopFormState>
+            <InputField<DepotStopFormInputState>
               type="number"
               translationPrefix="map"
               fieldPath="latitude"
@@ -116,7 +120,7 @@ export const DepotStopForm: FC<DepotStopFormProps> = ({
               step="any"
               required
             />
-            <InputField<DepotStopFormState>
+            <InputField<DepotStopFormInputState>
               type="number"
               translationPrefix="map"
               fieldPath="longitude"

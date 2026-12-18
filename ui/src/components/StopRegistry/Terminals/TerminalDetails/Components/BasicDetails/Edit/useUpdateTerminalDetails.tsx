@@ -11,11 +11,11 @@ import {
   patchKeyValues,
 } from '../../../../../../../utils';
 import { useUpdateTerminal } from '../../../../Common';
-import { TerminalFormState } from './schema';
+import { TerminalFormOutputState } from './schema';
 
 type UpdateTerminalInputs = {
   readonly terminal: EnrichedParentStopPlace;
-  readonly state: TerminalFormState;
+  readonly state: TerminalFormOutputState;
 };
 
 function mapFormStateToInput({

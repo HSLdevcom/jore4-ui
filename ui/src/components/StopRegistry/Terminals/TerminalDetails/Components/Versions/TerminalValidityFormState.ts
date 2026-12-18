@@ -11,6 +11,9 @@ export const terminalValidityFormSchema = z
   .merge(validityPeriodFormSchema)
   .superRefine(refineValidityPeriodSchema);
 
-export type TerminalValidityFormState = z.infer<
+export type TerminalValidityFormInputState = z.input<
+  typeof terminalValidityFormSchema
+>;
+export type TerminalValidityFormOutputState = z.output<
   typeof terminalValidityFormSchema
 >;

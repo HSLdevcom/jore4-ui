@@ -14,8 +14,8 @@ import {
   showDangerToast,
 } from '../../../../../../utils';
 import {
-  InfoSpotState,
-  InfoSpotsFormState,
+  InfoSpotOutputState,
+  InfoSpotsFormOutputState,
   mapPurposeToString,
 } from '../../../../Components/InfoSpots';
 
@@ -40,7 +40,7 @@ function mapNullEnumOption<T>(
 }
 
 function mapPosterInput(
-  poster: InfoSpotState['poster'],
+  poster: InfoSpotOutputState['poster'],
 ): Array<StopRegistryPosterInput> | null {
   if (!poster?.length) {
     return null;
@@ -64,7 +64,7 @@ function mapPosterInput(
 }
 
 function mapInfoSpotFormToInput(
-  infoSpot: InfoSpotState,
+  infoSpot: InfoSpotOutputState,
   index: number,
   originalInfoSpot: InfoSpotDetailsFragment | undefined,
 ): StopRegistryInfoSpotInput {
@@ -94,8 +94,8 @@ function mapInfoSpotFormToInput(
 }
 
 function handleDeletions(
-  infoSpots: ReadonlyArray<InfoSpotState>,
-): ReadonlyArray<InfoSpotState> {
+  infoSpots: ReadonlyArray<InfoSpotOutputState>,
+): ReadonlyArray<InfoSpotOutputState> {
   return infoSpots.map((spot) => ({
     ...spot,
     poster: spot.poster?.filter((poster) => !poster.toBeDeletedPoster) ?? [],
@@ -114,7 +114,7 @@ export function useEditStopInfoSpots() {
   });
 
   const saveStopPlaceInfoSpots = async (params: {
-    state: InfoSpotsFormState;
+    state: InfoSpotsFormOutputState;
     infoSpots: ReadonlyArray<InfoSpotDetailsFragment>;
   }) => {
     const originalInfoSpotsById = new Map(

@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 import { useCreateSubstituteOperatingPeriodMutation } from '../../../../generated/graphql';
 import {
   CommonSubstitutePeriodType,
-  PeriodType,
+  PeriodTypeOutput,
 } from '../OccasionalSubstitutePeriod/OccasionalSubstitutePeriodForm.types';
 import { mapPeriodsToDayByLineTypes } from '../utils';
 
@@ -37,7 +37,7 @@ export function useCreateSubstituteOperatingPeriod() {
   const [mutateFunction] = useCreateSubstituteOperatingPeriodMutation();
 
   return useCallback(
-    (periods: ReadonlyArray<PeriodType | CommonSubstitutePeriodType>) => {
+    (periods: ReadonlyArray<PeriodTypeOutput | CommonSubstitutePeriodType>) => {
       const data = periods
         .filter((p) => !p.periodId)
         .map((p) => {

@@ -6,7 +6,7 @@ import { accordionClassNames } from '../../../common';
 import { ExpandButton } from '../../../common/Buttons';
 import { InputField } from '../../../common/Inputs';
 import { FormRow } from '../../../common/LayoutComponents';
-import { StopAreaFormState } from '../../../StopRegistry/StopAreas/Common';
+import { StopAreaFormInputState } from '../../../StopRegistry/StopAreas/Common';
 import { StopAreaEnglishNames } from './StopAreaEnglishNames';
 
 const ID = 'StopAreaNameSection';
@@ -28,7 +28,7 @@ export const StopAreaNames: FC = () => {
 
   const {
     formState: { errors },
-  } = useFormContext<StopAreaFormState>();
+  } = useFormContext<StopAreaFormInputState>();
 
   // Check if there are any errors in the fields that are hidden when collapsed
   const hasHiddenErrors =
@@ -70,32 +70,32 @@ export const StopAreaNames: FC = () => {
         {...accordionClassNames}
       >
         <FormRow mdColumns={3} className="sm:gap-x-4 md:gap-x-4 lg:gap-x-4">
-          <InputField<StopAreaFormState>
+          <InputField<StopAreaFormInputState>
             type="text"
             translationPrefix="stopArea"
             fieldPath="nameSwe"
             testId={testIds.nameSwe}
           />
 
-          <InputField<StopAreaFormState>
+          <InputField<StopAreaFormInputState>
             type="text"
             translationPrefix="stopDetails.basicDetails"
             fieldPath="nameLongFin"
             testId={testIds.nameLongFin}
           />
-          <InputField<StopAreaFormState>
+          <InputField<StopAreaFormInputState>
             type="text"
             translationPrefix="stopDetails.basicDetails"
             fieldPath="nameLongSwe"
             testId={testIds.nameLongSwe}
           />
-          <InputField<StopAreaFormState>
+          <InputField<StopAreaFormInputState>
             type="text"
             translationPrefix="stopDetails.basicDetails"
             fieldPath="abbreviationFin"
             testId={testIds.abbreviationFin}
           />
-          <InputField<StopAreaFormState>
+          <InputField<StopAreaFormInputState>
             type="text"
             translationPrefix="stopDetails.basicDetails"
             fieldPath="abbreviationSwe"

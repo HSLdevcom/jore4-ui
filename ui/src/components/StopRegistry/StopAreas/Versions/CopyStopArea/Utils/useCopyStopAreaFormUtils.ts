@@ -20,14 +20,15 @@ import {
   OverlappingMultipleStopAreaVersions,
   StopAreaEditWouldMakeRouteInvalidError,
   StopAreaInsertFailed,
-  StopAreaVersionFormState,
+  StopAreaVersionFormInputState,
+  StopAreaVersionFormOutputState,
   StopPlacesInsertFailed,
   stopAreaVersionSchema,
 } from '../../Types';
 import { CopyStopAreaCutConfirmationModalState } from '../types';
 import { useCopyStopArea } from './useCopyStopArea';
 
-function useDefaultValues(): StopAreaVersionFormState {
+function useDefaultValues(): StopAreaVersionFormInputState {
   const { observationDate } = useObservationDateQueryParam();
 
   return useMemo(() => {
@@ -146,7 +147,7 @@ export function useCopyStopAreaFormUtils(
 
   const defaultValues = useDefaultValues();
 
-  const methods = useForm<StopAreaVersionFormState>({
+  const methods = useForm<StopAreaVersionFormInputState>({
     defaultValues,
     resolver: zodResolver(stopAreaVersionSchema),
     mode: 'all',
@@ -164,7 +165,7 @@ export function useCopyStopAreaFormUtils(
     onCopyCreated(result);
   };
 
-  const onFormSubmit = async (state: StopAreaVersionFormState) => {
+  const onFormSubmit = async (state: StopAreaVersionFormOutputState) => {
     setIsLoading(true);
 
     try {
@@ -197,7 +198,9 @@ export function useCopyStopAreaFormUtils(
     }
   };
 
-  const onCutConfirmationSubmit = async (state: StopAreaVersionFormState) => {
+  const onCutConfirmationSubmit = async (
+    state: StopAreaVersionFormOutputState,
+  ) => {
     setIsLoading(true);
 
     try {

@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { InputField } from '../../../../../common/Inputs';
-import { StopSearchFilters } from '../../../Types';
+import { StopSearchFiltersInput } from '../../../Types';
 import { stopSearchBarTestIds } from '../stopSearchBarTestIds';
 import { DisableableFilterProps } from '../Types/DisableableFilterProps';
 
@@ -8,7 +8,7 @@ export const ElyFilter: FC<DisableableFilterProps> = ({
   className,
   disabled,
 }) => (
-  <InputField<StopSearchFilters>
+  <InputField<StopSearchFiltersInput>
     className={className}
     inputClassName="grow"
     disabled={disabled}

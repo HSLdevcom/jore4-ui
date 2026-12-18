@@ -41,7 +41,8 @@ import { Visible } from '../../../../common/LayoutComponents';
 import { CreateTimingPlaceModal } from '../../../../StopRegistry/Stops/Common';
 import {
   MISSING_ID,
-  StopFormState,
+  StopFormInputState,
+  StopFormOutputState,
   stopFormSchema,
 } from '../../../../StopRegistry/Stops/Common/StopForm';
 import { CreateChanges, CreateStopPointInput, EditChanges } from '../../Types';
@@ -63,7 +64,7 @@ type StopFormStateStopPointMappedSetInput = Omit<
 >;
 
 function mapFormStateToStopPointSetInput(
-  state: StopFormState,
+  state: StopFormOutputState,
 ): StopFormStateStopPointMappedSetInput {
   return {
     measured_location: mapPointToGeoJSON(state),
@@ -79,7 +80,7 @@ function mapFormStateToStopPointSetInput(
 }
 
 function mapFormStateToStopPointCreateInput(
-  state: StopFormState,
+  state: StopFormOutputState,
 ): CreateStopPointInput {
   const vehicleMode =
     state.vehicleMode ?? ReusableComponentsVehicleModeEnum.Bus;
@@ -97,7 +98,7 @@ function mapFormStateToStopPointCreateInput(
 }
 
 function mapFormStateToQuayKeyValues(
-  state: StopFormState,
+  state: StopFormOutputState,
 ): Array<{ key: string; values: string[] }> {
   return compact([
     {
@@ -118,7 +119,9 @@ function mapFormStateToQuayKeyValues(
   ]);
 }
 
-function mapFormStateToQuayInput(state: StopFormState): StopRegistryQuayInput {
+function mapFormStateToQuayInput(
+  state: StopFormOutputState,
+): StopRegistryQuayInput {
   return {
     geometry: mapPointToStopRegistryGeoJSON(state),
     publicCode: state.publicCode.value,
@@ -140,7 +143,7 @@ function mapFormStateToQuayInput(state: StopFormState): StopRegistryQuayInput {
 const isDirtyMap: {
   readonly [
     key in keyof ServicePatternScheduledStopPointSetInput
-  ]: ReadonlyArray<keyof StopFormState>;
+  ]: ReadonlyArray<keyof StopFormOutputState>;
 } = {
   measured_location: ['latitude', 'longitude'],
   priority: ['priority'],
@@ -153,7 +156,7 @@ const isDirtyMap: {
 // not in Tiamat.
 function pickChangedFieldsForPatch(
   input: ServicePatternScheduledStopPointSetInput,
-  dirtyFields: Partial<Readonly<FieldNamesMarkedBoolean<StopFormState>>>,
+  dirtyFields: Partial<Readonly<FieldNamesMarkedBoolean<StopFormInputState>>>,
 ): ServicePatternScheduledStopPointSetInput {
   const dirty = Object.entries(input).filter(([key]) => {
     const formKeys =
@@ -173,11 +176,13 @@ function pickChangedFieldsForPatch(
   return Object.fromEntries(dirty);
 }
 
-type DirtyFields = Partial<Readonly<FieldNamesMarkedBoolean<StopFormState>>>;
+type DirtyFields = Partial<
+  Readonly<FieldNamesMarkedBoolean<StopFormInputState>>
+>;
 
 function getGeometryPatch(
   { latitude, longitude }: DirtyFields,
-  formState: StopFormState,
+  formState: StopFormOutputState,
 ): StopRegistryQuayInput {
   if (latitude || longitude) {
     return { geometry: mapPointToStopRegistryGeoJSON(formState) };
@@ -188,7 +193,7 @@ function getGeometryPatch(
 
 function getKeyValuesPatch(
   { priority, validityStart, validityEnd, indefinite }: DirtyFields,
-  formState: StopFormState,
+  formState: StopFormOutputState,
 ): StopRegistryQuayInput {
   if (priority || validityStart || validityEnd || indefinite) {
     const filteredKeyValues = patchKeyValues(
@@ -208,7 +213,7 @@ function getKeyValuesPatch(
 
 function getLocationPatch(
   { locationFin, locationSwe }: DirtyFields,
-  formState: StopFormState,
+  formState: StopFormOutputState,
 ): StopRegistryQuayInput {
   const patchFin: StopRegistryQuayInput = {
     description: { lang: 'fin', value: formState.locationFin },
@@ -240,7 +245,7 @@ function getLocationPatch(
 
 function getReasonForChangePatch(
   { reasonForChange }: DirtyFields,
-  formState: StopFormState,
+  formState: StopFormOutputState,
 ): StopRegistryQuayInput {
   if (reasonForChange && formState.reasonForChange !== '') {
     return { versionComment: formState.reasonForChange };
@@ -250,8 +255,8 @@ function getReasonForChangePatch(
 }
 
 function pickChangedFieldsForQuayPatch(
-  dirtyFields: Partial<Readonly<FieldNamesMarkedBoolean<StopFormState>>>,
-  formState: StopFormState,
+  dirtyFields: Partial<Readonly<FieldNamesMarkedBoolean<StopFormInputState>>>,
+  formState: StopFormOutputState,
 ): StopRegistryQuayInput {
   return {
     ...getGeometryPatch(dirtyFields, formState),
@@ -264,7 +269,7 @@ function pickChangedFieldsForQuayPatch(
 type StopFormProps = {
   readonly className?: string;
   readonly editing: boolean;
-  readonly defaultValues: DefaultValues<StopFormState>;
+  readonly defaultValues: DefaultValues<StopFormInputState>;
   readonly onCancel: () => void;
   readonly testIdPrefix: string;
 } & (
@@ -275,7 +280,7 @@ type StopFormProps = {
   | {
       readonly onSubmit: (
         changes: CreateChanges | EditChanges,
-        state: StopFormState,
+        state: StopFormOutputState,
       ) => void;
       readonly submitState: true;
     }
@@ -298,7 +303,7 @@ const StopFormComponent: ForwardRefRenderFunction<
 ) => {
   const { t } = useTranslation();
 
-  const methods = useForm<StopFormState>({
+  const methods = useForm<StopFormInputState>({
     defaultValues,
     resolver: zodResolver(stopFormSchema),
   });
@@ -346,7 +351,7 @@ const StopFormComponent: ForwardRefRenderFunction<
   const { setIsLoading } = useLoader(Operation.SaveStop);
   const isTimingPlaceModalOpen = useAppSelector(selectIsTimingPlaceModalOpen);
 
-  const onEdit = async (state: StopFormState) => {
+  const onEdit = async (state: StopFormOutputState) => {
     // in case of editing, the stopId is valid
     if (!state.stopId || !state.quayId || !state.stopArea?.netexId) {
       throw new Error(
@@ -367,7 +372,7 @@ const StopFormComponent: ForwardRefRenderFunction<
     });
   };
 
-  const onCreate = async (state: StopFormState) => {
+  const onCreate = async (state: StopFormOutputState) => {
     return prepareCreate({
       stopPoint: mapFormStateToStopPointCreateInput(state),
       quay: mapFormStateToQuayInput(state),
@@ -377,7 +382,7 @@ const StopFormComponent: ForwardRefRenderFunction<
     });
   };
 
-  const onFormSubmit = async (state: StopFormState) => {
+  const onFormSubmit = async (state: StopFormOutputState) => {
     setIsLoading(true);
     try {
       const changes = state.stopId

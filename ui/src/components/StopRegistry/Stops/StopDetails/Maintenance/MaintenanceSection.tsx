@@ -13,7 +13,10 @@ import { getMaintainers } from '../../Common';
 import { stopInfoContainerColors } from '../Common/stopInfoContainerColors';
 import { MaintenanceDetailsForm } from './MaintenanceDetailsForm';
 import { MaintenanceViewCard } from './MaintenanceViewCard';
-import { MaintenanceDetailsFormState } from './schema';
+import {
+  MaintenanceDetailsFormInputState,
+  MaintenanceDetailsFormOutputState,
+} from './schema';
 import { useEditStopMaintenanceDetails } from './useEditStopMaintenanceDetails';
 
 const testIds = {
@@ -26,7 +29,7 @@ type MaintenanceSectionProps = {
 
 function mapMaintenanceDetailsToFormState(
   stop: StopWithDetails,
-): MaintenanceDetailsFormState {
+): MaintenanceDetailsFormInputState {
   const maintainers = getMaintainers(stop.quay);
 
   const maintainerIdsByType = mapValues(maintainers, (maintainer) => {
@@ -59,7 +62,7 @@ export const MaintenanceSection: FC<MaintenanceSectionProps> = ({ stop }) => {
     onSave: () => submitFormByRef(formRef),
   });
 
-  const onSubmit = async (state: MaintenanceDetailsFormState) => {
+  const onSubmit = async (state: MaintenanceDetailsFormOutputState) => {
     try {
       await saveStopMaintenanceDetails({ state, stop });
 

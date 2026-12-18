@@ -10,7 +10,7 @@ import {
   useAppSelector,
 } from '../../../redux';
 import { EnrichedParentStopPlace } from '../../../types';
-import { TerminalFormState } from '../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
+import { TerminalFormOutputState } from '../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
 import { EditTerminalLayerRef } from '../refTypes';
 import { DeleteTerminal } from './DeleteTerminal';
 import { EditTerminal } from './EditTerminal';
@@ -44,7 +44,7 @@ export const EditTerminalLayer = forwardRef<
     latitude: number;
   } | null>(null);
   const [terminalEditChanges, setTerminalEditChanges] =
-    useState<TerminalFormState | null>(null);
+    useState<TerminalFormOutputState | null>(null);
 
   const { doCreateTerminal } = useTerminalCreation();
 
@@ -56,7 +56,7 @@ export const EditTerminalLayer = forwardRef<
     setMapTerminalViewState(MapEntityEditorViewState.MOVE);
   };
 
-  const onEditTerminal = async (state: TerminalFormState) => {
+  const onEditTerminal = async (state: TerminalFormOutputState) => {
     if (editedTerminal.id) {
       setTerminalEditChanges(state);
       setIsConfirmEditDialogOpen(true);

@@ -10,8 +10,8 @@ import {
   SubstituteDayOfWeekDropdown,
 } from '../Components';
 import {
-  CommonDayType,
-  FormState,
+  CommonDayTypeOutput,
+  FormInputState,
   UpdateField,
 } from './CommonSubstitutePeriodForm.types';
 import { EditCloseButton } from './EditCloseButton';
@@ -32,7 +32,7 @@ type CommonSubstitutePeriodItemProps = {
   readonly index: number;
   readonly field: FieldArrayWithId<
     {
-      commonDays: ReadonlyArray<CommonDayType>;
+      commonDays: ReadonlyArray<CommonDayTypeOutput>;
     },
     'commonDays',
     'id'
@@ -63,7 +63,7 @@ export const CommonSubstitutePeriodItem: FC<
   CommonSubstitutePeriodItemProps
 > = ({ index, field, update }) => {
   const { t } = useTranslation();
-  const { register, watch } = useFormContext<FormState>();
+  const { register, watch } = useFormContext<FormInputState>();
   const edited = watch(`commonDays.${index}.created`);
   const toBeDeleted = watch(`commonDays.${index}.toBeDeleted`) ?? false;
   const titleEdit = t(($) => $.accessibility.timetables.substituteDayEdit, {
@@ -108,7 +108,7 @@ export const CommonSubstitutePeriodItem: FC<
         )}
       </div>
       <div className="flex basis-full gap-2">
-        <InputField<FormState>
+        <InputField<FormInputState>
           className="basis-1/2"
           translationPrefix="timetables.settings"
           testId={testIds.substituteDayOfWeek}
@@ -129,7 +129,7 @@ export const CommonSubstitutePeriodItem: FC<
           )}
         />
         <InputField<
-          FormState,
+          FormInputState,
           ReadonlyArray<RouteTypeOfLineEnum | AllOptionEnum>
         >
           className="basis-1/2"

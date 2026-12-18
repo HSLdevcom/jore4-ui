@@ -9,7 +9,7 @@ import { accordionClassNames } from '../accordionClassNames';
 import { ExpandButton } from '../Buttons';
 import { LabeledRadioButton, ValidationErrorList } from '../Inputs';
 import { Column, Row } from '../LayoutComponents';
-import { PriorityFormState } from './PriorityForm.schema';
+import { PriorityFormInputState } from './PriorityForm.schema';
 
 const testIds = {
   priorityButton: (priority: Priority) =>
@@ -34,7 +34,7 @@ export const PriorityForm: FC<PriorityFormProps> = ({
     setValue,
     watch,
     formState: { errors },
-  } = useFormContext<PriorityFormState>();
+  } = useFormContext<PriorityFormInputState>();
 
   const selectedPriority = watch('priority');
   const [expanded, setExpanded] = useState(

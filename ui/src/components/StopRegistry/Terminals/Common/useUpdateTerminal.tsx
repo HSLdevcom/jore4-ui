@@ -6,9 +6,9 @@ import {
   useUpdateTerminalMutation,
 } from '../../../../generated/graphql';
 import { showDangerToastWithError } from '../../../../utils';
-import { TerminalFormState } from '../TerminalDetails/Components/BasicDetails/Edit/schema';
-import { TerminalOwnerFormState } from '../TerminalDetails/Components/OwnerDetails/terminalOwnerSchema';
-import { TerminalValidityFormState } from '../TerminalDetails/Components/Versions/TerminalValidityFormState';
+import { TerminalFormOutputState } from '../TerminalDetails/Components/BasicDetails/Edit/schema';
+import { TerminalOwnerFormOutputState } from '../TerminalDetails/Components/OwnerDetails/terminalOwnerSchema';
+import { TerminalValidityFormOutputState } from '../TerminalDetails/Components/Versions/TerminalValidityFormState';
 import { useTerminalApolloErrorHandler } from '../TerminalDetails/Utils/terminalErrorHandler';
 import { getEnrichedParentStopPlace } from './getEnrichedParentStopPlace';
 
@@ -52,7 +52,9 @@ export function useUpdateTerminal() {
     (
       err: unknown,
       details?:
-        TerminalFormState | TerminalValidityFormState | TerminalOwnerFormState,
+        | TerminalFormOutputState
+        | TerminalValidityFormOutputState
+        | TerminalOwnerFormOutputState,
     ) => {
       if (err instanceof ApolloError) {
         const isKnownError = tryHandleApolloError(err, details);

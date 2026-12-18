@@ -12,6 +12,9 @@ export const maintenanceDetailsFormSchema = z.object({
   }),
 });
 
-export type MaintenanceDetailsFormState = z.infer<
+export type MaintenanceDetailsFormInputState = z.input<
+  typeof maintenanceDetailsFormSchema
+>;
+export type MaintenanceDetailsFormOutputState = z.output<
   typeof maintenanceDetailsFormSchema
 >;

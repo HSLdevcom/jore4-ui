@@ -16,7 +16,8 @@ import {
 } from '../../../common/LayoutComponents';
 import { ExternalLinksFormFields } from './ExternalLinksFormFields';
 import {
-  ExternalLinksFormState,
+  ExternalLinksFormInputState,
+  ExternalLinksFormOutputState,
   externalLinksFormSchema,
   mapExternalLinkDataToFormState,
 } from './schema';
@@ -35,7 +36,7 @@ type ExternalLinksFormProps = {
     ExternalLinksDetailsFragment | TerminalExternalLinksDetailsFragment
   >;
   readonly setIsEditing: (isEditing: boolean) => void;
-  readonly onSubmit: (state: ExternalLinksFormState) => void;
+  readonly onSubmit: (state: ExternalLinksFormOutputState) => void;
 };
 
 export const ExternalLinksForm: FC<ExternalLinksFormProps> = ({
@@ -46,13 +47,13 @@ export const ExternalLinksForm: FC<ExternalLinksFormProps> = ({
 }) => {
   const { t } = useTranslation();
 
-  const defaultValues: ExternalLinksFormState = {
+  const defaultValues: ExternalLinksFormInputState = {
     externalLinks: externalLinks?.length
       ? externalLinks.map(mapExternalLinkDataToFormState)
       : [mapExternalLinkDataToFormState({})],
   };
 
-  const methods = useForm<ExternalLinksFormState>({
+  const methods = useForm<ExternalLinksFormInputState>({
     defaultValues,
     resolver: zodResolver(externalLinksFormSchema),
   });
@@ -88,7 +89,7 @@ export const ExternalLinksForm: FC<ExternalLinksFormProps> = ({
     setIsEditing(false);
   };
 
-  const handleFormSubmit = (state: ExternalLinksFormState) => {
+  const handleFormSubmit = (state: ExternalLinksFormOutputState) => {
     onSubmit(state);
     setIsEditing(false);
   };

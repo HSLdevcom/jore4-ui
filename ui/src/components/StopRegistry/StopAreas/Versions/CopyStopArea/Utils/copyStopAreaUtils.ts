@@ -13,7 +13,7 @@ import { mapStopPlaceToInput } from '../../../StopAreaDetails/mapStopPlaceToInpu
 import { CutDirection } from '../../CutStopAreaValidity';
 import {
   CopyStopAreaInvalidDateRangeError,
-  StopAreaVersionFormState,
+  StopAreaVersionFormOutputState,
 } from '../../Types';
 import { StopRegistryStopAreaCopyInput } from '../types';
 
@@ -109,7 +109,7 @@ function setInputQuayValidityDates(
 
 export function mapToStopAreaCopyInput(
   stopArea: EnrichedStopPlace,
-  state: StopAreaVersionFormState,
+  state: StopAreaVersionFormOutputState,
 ): StopRegistryStopAreaCopyInput {
   const input = mapStopPlaceToInput(stopArea);
   const transportMode = stopArea.transportMode ?? input.transportMode;
@@ -157,7 +157,7 @@ function addDaysToISODate(date: string, addDays: number): string {
 
 function determineCutEndDate(
   stopArea: EnrichedStopPlace,
-  state: StopAreaVersionFormState,
+  state: StopAreaVersionFormOutputState,
 ): string | null {
   if (!stopArea.validityEnd) {
     return addDaysToISODate(state.validityStart, -1);
@@ -180,7 +180,7 @@ type CutDatesResult = {
 // Resolves current stop area validity cut dates and performs validation
 export function determineCutDatesForCurrentStopArea(
   stopArea: EnrichedStopPlace,
-  state: StopAreaVersionFormState,
+  state: StopAreaVersionFormOutputState,
 ): CutDatesResult {
   if (!stopArea.validityStart) {
     // Should not be possible

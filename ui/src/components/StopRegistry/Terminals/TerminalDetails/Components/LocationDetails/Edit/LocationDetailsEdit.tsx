@@ -23,11 +23,12 @@ import {
   FormColumn,
   Row,
 } from '../../../../../../common/LayoutComponents';
-import { SelectedStop } from '../../../../../Components/SelectMemberStops/common';
+import { SelectedStopOutput } from '../../../../../Components/SelectMemberStops/common';
 import { SelectTerminalMemberStopsDropdown } from '../../../../Common';
 import { MemberPlatforms } from '../LocationDetailsMemberPlatforms';
 import {
-  TerminalLocationDetailsFormState,
+  TerminalLocationDetailsFormInputState,
+  TerminalLocationDetailsFormOutputState,
   terminalLocationDetailsFormSchema,
 } from './schema';
 import { useUpsertTerminalLocationDetails } from './useEditTerminalLocationDetails';
@@ -46,7 +47,7 @@ function mapQuayToSelectedStop(
   terminal: EnrichedParentStopPlace,
   stopPlace: MemberStopStopPlaceDetailsFragment,
   quay: MemberStopQuayDetailsFragment,
-): SelectedStop {
+): SelectedStopOutput {
   const validityStart = mapToISODate(
     findKeyValue(quay, KnownValueKey.ValidityStart),
   );
@@ -80,7 +81,7 @@ function extractSelectedStops(terminal: EnrichedParentStopPlace) {
 
 function mapTerminalLocationDataToFormState(
   terminal: EnrichedParentStopPlace,
-): TerminalLocationDetailsFormState {
+): TerminalLocationDetailsFormInputState {
   return {
     streetAddress: terminal.streetAddress ?? '',
     postalCode: terminal.postalCode ?? '',
@@ -107,7 +108,7 @@ const TerminalLocationDetailsEditImpl: ForwardRefRenderFunction<
     useUpsertTerminalLocationDetails();
   const { setIsLoading } = useLoader(Operation.ModifyTerminal);
 
-  const onSubmit = async (state: TerminalLocationDetailsFormState) => {
+  const onSubmit = async (state: TerminalLocationDetailsFormOutputState) => {
     setIsLoading(true);
     try {
       await upsertTerminalLocationDetails({
@@ -129,7 +130,7 @@ const TerminalLocationDetailsEditImpl: ForwardRefRenderFunction<
     [terminal],
   );
 
-  const methods = useForm<TerminalLocationDetailsFormState>({
+  const methods = useForm<TerminalLocationDetailsFormOutputState>({
     defaultValues,
     resolver: zodResolver(terminalLocationDetailsFormSchema),
   });
@@ -149,13 +150,13 @@ const TerminalLocationDetailsEditImpl: ForwardRefRenderFunction<
       <form className={className} onSubmit={handleSubmit(onSubmit)} ref={ref}>
         <FormColumn>
           <Row className="flex-wrap gap-4">
-            <InputField<TerminalLocationDetailsFormState>
+            <InputField<TerminalLocationDetailsFormOutputState>
               type="text"
               translationPrefix="terminalDetails.location"
               fieldPath="streetAddress"
               testId={testIds.streetAddress}
             />
-            <InputField<TerminalLocationDetailsFormState>
+            <InputField<TerminalLocationDetailsFormOutputState>
               type="text"
               inputClassName="w-24"
               translationPrefix="terminalDetails.location"
@@ -204,7 +205,7 @@ const TerminalLocationDetailsEditImpl: ForwardRefRenderFunction<
                 <i className="icon-info mx-2 text-lg text-brand" />
               </div>
             </Column>
-            <InputField<TerminalLocationDetailsFormState>
+            <InputField<TerminalLocationDetailsFormOutputState>
               type="number"
               inputClassName="w-32"
               translationPrefix="terminalDetails.location"
@@ -213,7 +214,7 @@ const TerminalLocationDetailsEditImpl: ForwardRefRenderFunction<
               fieldPath="latitude"
               testId={testIds.latitude}
             />
-            <InputField<TerminalLocationDetailsFormState>
+            <InputField<TerminalLocationDetailsFormOutputState>
               type="number"
               inputClassName="w-32"
               translationPrefix="terminalDetails.location"

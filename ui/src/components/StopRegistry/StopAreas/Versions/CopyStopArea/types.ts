@@ -5,11 +5,11 @@ import {
 import { EnrichedStopPlace } from '../../../../../types';
 import { InfoSpotInputHelper } from '../../../Stops/StopDetails/StopVersion/Types';
 import { CutDirection } from '../CutStopAreaValidity';
-import { StopAreaVersionFormState } from '../Types';
+import { StopAreaVersionFormOutputState } from '../Types';
 
 export type CopyStopAreaInputs = {
   readonly stopArea: EnrichedStopPlace;
-  readonly state: StopAreaVersionFormState;
+  readonly state: StopAreaVersionFormOutputState;
   readonly cutConfirmed: boolean;
 };
 

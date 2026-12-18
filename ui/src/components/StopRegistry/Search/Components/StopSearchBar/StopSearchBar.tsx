@@ -1,14 +1,18 @@
 import { FC, useEffect, useId, useRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { SearchFor, StopSearchFilters } from '../../Types';
+import {
+  SearchFor,
+  StopSearchFiltersInput,
+  StopSearchFiltersOutput,
+} from '../../Types';
 import { BasicFilters } from './BasicFilters';
 import { ExtraFilters } from './ExtraFilters';
 
 type StopSearchBarProps = {
-  readonly initialFilters: StopSearchFilters;
+  readonly initialFilters: StopSearchFiltersOutput;
   readonly searchIsExpanded: boolean;
   readonly toggleSearchIsExpanded: () => void;
-  readonly onSubmit: (filters: StopSearchFilters) => void;
+  readonly onSubmit: (filters: StopSearchFiltersOutput) => void;
 };
 
 export const StopSearchBar: FC<StopSearchBarProps> = ({
@@ -21,7 +25,7 @@ export const StopSearchBar: FC<StopSearchBarProps> = ({
 
   const formRef = useRef<HTMLFormElement | null>(null);
 
-  const methods = useForm<StopSearchFilters>({
+  const methods = useForm<StopSearchFiltersInput>({
     defaultValues: initialFilters,
   });
 

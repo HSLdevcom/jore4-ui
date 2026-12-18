@@ -13,7 +13,7 @@ import {
   parseDate,
 } from '../../../../../utils/time';
 import { ValidationErrorList } from '../../../../common/Inputs';
-import { ExistingStopValidityRange, StopVersionFormState } from './Types';
+import { ExistingStopValidityRange, StopVersionFormInputState } from './Types';
 
 // ISO date strings can be compared as strings.
 // This value is used to represent indefinite end-date cases.
@@ -147,7 +147,7 @@ function useValidateValidityPeriod(
   const { t } = useTranslation();
 
   const { clearErrors, setError, watch, formState } =
-    useFormContext<StopVersionFormState>();
+    useFormContext<StopVersionFormInputState>();
 
   const validityEndTouched =
     formState.isSubmitted ||
@@ -216,7 +216,7 @@ export const ValidityRangeIsValidVirtualField: FC<
   );
 
   return (
-    <ValidationErrorList<StopVersionFormState>
+    <ValidationErrorList<StopVersionFormInputState>
       className="w-0 min-w-full"
       fieldPath="validityRangeIsValidVirtualField"
     />

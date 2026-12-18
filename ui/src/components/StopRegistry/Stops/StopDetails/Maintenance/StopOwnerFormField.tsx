@@ -4,14 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { StopOwner } from '../../../../../types/stop-registry';
 import { mapStopOwnerToUiName } from '../../../../../utils/i18n';
 import { EnumDropdown } from '../../../../common/Dropdowns';
-import { MaintenanceDetailsFormState } from './schema';
+import { MaintenanceDetailsFormInputState } from './schema';
 
 const testIds = {
   stopOwner: 'MaintenanceDetailsForm::stopOwner',
 };
 
 type StopOwnerFormFieldProps = {
-  readonly control: Control<MaintenanceDetailsFormState>;
+  readonly control: Control<MaintenanceDetailsFormInputState>;
 };
 
 export const StopOwnerFormField: FC<StopOwnerFormFieldProps> = ({
@@ -20,7 +20,7 @@ export const StopOwnerFormField: FC<StopOwnerFormFieldProps> = ({
   const { t } = useTranslation();
 
   const { field, fieldState } = useController<
-    MaintenanceDetailsFormState,
+    MaintenanceDetailsFormInputState,
     'stopOwner'
   >({
     name: 'stopOwner',

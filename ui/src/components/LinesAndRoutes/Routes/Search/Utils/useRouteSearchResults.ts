@@ -9,7 +9,7 @@ import {
 import { PagingInfo, SortOrder } from '../../../../../types';
 import { log } from '../../../../../utils';
 import {
-  RouteSearchFilters,
+  RouteSearchFiltersOutput,
   RouteSearchResult,
   SortRoutesBy,
   SortingInfo,
@@ -159,7 +159,7 @@ function getOrderBy({
 }
 
 type UseRouteSearchResultsParams = {
-  readonly filters: RouteSearchFilters;
+  readonly filters: RouteSearchFiltersOutput;
   readonly pagingInfo: PagingInfo;
   readonly skip: boolean;
   readonly sortingInfo: SortingInfo;

@@ -4,7 +4,7 @@ import { useWrapInContextNavigation } from '../../../common/Forms/NavigationBloc
 import { Visible } from '../../../common/LayoutComponents';
 import { Modal, NewModalBody, NewModalHeader } from '../../../common/Modals';
 import {
-  FormState,
+  FormOutputState,
   getDefaultValues,
 } from '../Common/TimetablesImportFormSchema';
 import {
@@ -61,7 +61,7 @@ export const ConfirmTimetablesImportModal: FC<
   // Default might be set incorrectly if data has not been fetched for the form.
   const formReadyForRender = !!vehicleScheduleFrames?.length;
 
-  const onSave = async (state: FormState) => {
+  const onSave = async (state: FormOutputState) => {
     try {
       await onConfirmTimetablesImport(
         vehicleScheduleFrames.map((vsf) => vsf.vehicle_schedule_frame_id),

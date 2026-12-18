@@ -13,7 +13,7 @@ import { Priority } from '../../../../../types/enums';
 import { buildJourneyPatternStopSequence } from '../../../../../utils';
 import { MIN_DATE, parseDate } from '../../../../../utils/time';
 import {
-  RouteFormState,
+  RouteFormOutputState,
   StopMetaTypeUpdateInfo,
   filterNeedUpdateByLineType,
   lineTypeAffectsMetatypes,
@@ -34,7 +34,7 @@ const GQL_INSERT_ROUTE = gql`
 `;
 
 type CreateParams = {
-  readonly form: RouteFormState;
+  readonly form: RouteFormOutputState;
   readonly infraLinksAlongRoute: ReadonlyArray<
     RouteInfraLink<InfrastructureLinkAllFieldsFragment>
   >;

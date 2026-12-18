@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
 import { PagingInfo } from '../../../../../types';
 import { buildSearchStopsGqlQueryVariables } from '../../Common';
-import { PgIdType, SortingInfo, defaultFilters } from '../../Types';
+import { PgIdTypeOutput, SortingInfo, defaultFilters } from '../../Types';
 import { useStopSearchResults } from '../../Utils/useStopSearchResults';
 
 export function useStopSearchByStopPlacesResults(
-  stopPlaceIds: ReadonlyArray<PgIdType>,
+  stopPlaceIds: ReadonlyArray<PgIdTypeOutput>,
   sortingInfo: SortingInfo,
   pagingInfo: PagingInfo,
 ) {

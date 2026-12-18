@@ -18,7 +18,7 @@ import {
 } from '../../../../common/Dropdowns';
 import { InputElement, InputField } from '../../../../common/Inputs';
 import { Column, Row } from '../../../../common/LayoutComponents';
-import { SheltersFormState } from './schema';
+import { SheltersFormOutputState } from './schema';
 
 const testIds = {
   shelterNumber: 'ShelterFormFields::shelterNumber',
@@ -49,13 +49,13 @@ export const ShelterFormFields: FC<ShelterFormFieldsProps> = ({
   onRemove,
   onCopy,
 }) => {
-  const { register, watch } = useFormContext<SheltersFormState>();
+  const { register, watch } = useFormContext<SheltersFormOutputState>();
   const toBeDeleted = watch(`shelters.${index}.toBeDeleted`);
 
   return (
     <Column className="gap-4">
       <Row className="flex-wrap items-end gap-4">
-        <InputField<SheltersFormState>
+        <InputField<SheltersFormOutputState>
           type="number"
           translationPrefix="stopDetails"
           min={0}
@@ -64,7 +64,7 @@ export const ShelterFormFields: FC<ShelterFormFieldsProps> = ({
           testId={testIds.shelterNumber}
           disabled={toBeDeleted}
         />
-        <InputField<SheltersFormState>
+        <InputField<SheltersFormOutputState>
           type="string"
           translationPrefix="stopDetails"
           fieldPath={`shelters.${index}.shelterExternalId`}
@@ -72,7 +72,7 @@ export const ShelterFormFields: FC<ShelterFormFieldsProps> = ({
           testId={testIds.shelterExternalId}
           disabled={toBeDeleted}
         />
-        <InputField<SheltersFormState>
+        <InputField<SheltersFormOutputState>
           translationPrefix="stopDetails"
           fieldPath={`shelters.${index}.shelterType`}
           testId={testIds.shelterType}
@@ -91,7 +91,7 @@ export const ShelterFormFields: FC<ShelterFormFieldsProps> = ({
             />
           )}
         />
-        <InputField<SheltersFormState>
+        <InputField<SheltersFormOutputState>
           translationPrefix="stopDetails"
           fieldPath={`shelters.${index}.shelterElectricity`}
           testId={testIds.shelterElectricity}
@@ -110,7 +110,7 @@ export const ShelterFormFields: FC<ShelterFormFieldsProps> = ({
             />
           )}
         />
-        <InputField<SheltersFormState, boolean | null>
+        <InputField<SheltersFormOutputState, boolean | null>
           translationPrefix="stopDetails"
           fieldPath={`shelters.${index}.shelterLighting`}
           testId={testIds.shelterLighting}
@@ -124,7 +124,7 @@ export const ShelterFormFields: FC<ShelterFormFieldsProps> = ({
             />
           )}
         />
-        <InputField<SheltersFormState>
+        <InputField<SheltersFormOutputState>
           translationPrefix="stopDetails"
           fieldPath={`shelters.${index}.shelterCondition`}
           testId={testIds.shelterCondition}
@@ -143,7 +143,7 @@ export const ShelterFormFields: FC<ShelterFormFieldsProps> = ({
             />
           )}
         />
-        <InputField<SheltersFormState>
+        <InputField<SheltersFormOutputState>
           type="number"
           translationPrefix="stopDetails"
           min={0}
@@ -158,7 +158,7 @@ export const ShelterFormFields: FC<ShelterFormFieldsProps> = ({
           htmlFor={`trashCan-${index}`}
           className="inline-flex font-normal"
         >
-          <InputElement<SheltersFormState>
+          <InputElement<SheltersFormOutputState>
             type="checkbox"
             id={`trashCan-${index}`}
             fieldPath={`shelters.${index}.trashCan`}
@@ -173,7 +173,7 @@ export const ShelterFormFields: FC<ShelterFormFieldsProps> = ({
           htmlFor={`shelterHasDisplay-${index}`}
           className="inline-flex font-normal"
         >
-          <InputElement<SheltersFormState>
+          <InputElement<SheltersFormOutputState>
             type="checkbox"
             id={`shelterHasDisplay-${index}`}
             fieldPath={`shelters.${index}.shelterHasDisplay`}
@@ -188,7 +188,7 @@ export const ShelterFormFields: FC<ShelterFormFieldsProps> = ({
           htmlFor={`bicycleParking-${index}`}
           className="inline-flex font-normal"
         >
-          <InputElement<SheltersFormState>
+          <InputElement<SheltersFormOutputState>
             type="checkbox"
             id={`bicycleParking-${index}`}
             fieldPath={`shelters.${index}.bicycleParking`}
@@ -203,7 +203,7 @@ export const ShelterFormFields: FC<ShelterFormFieldsProps> = ({
           htmlFor={`leaningRail-${index}`}
           className="inline-flex font-normal"
         >
-          <InputElement<SheltersFormState>
+          <InputElement<SheltersFormOutputState>
             type="checkbox"
             id={`leaningRail-${index}`}
             fieldPath={`shelters.${index}.leaningRail`}
@@ -218,7 +218,7 @@ export const ShelterFormFields: FC<ShelterFormFieldsProps> = ({
           htmlFor={`outsideBench-${index}`}
           className="inline-flex font-normal"
         >
-          <InputElement<SheltersFormState>
+          <InputElement<SheltersFormOutputState>
             type="checkbox"
             id={`outsideBench-${index}`}
             fieldPath={`shelters.${index}.outsideBench`}
@@ -233,7 +233,7 @@ export const ShelterFormFields: FC<ShelterFormFieldsProps> = ({
           htmlFor={`shelterFasciaBoardTaping-${index}`}
           className="inline-flex font-normal"
         >
-          <InputElement<SheltersFormState>
+          <InputElement<SheltersFormOutputState>
             type="checkbox"
             id={`shelterFasciaBoardTaping-${index}`}
             fieldPath={`shelters.${index}.shelterFasciaBoardTaping`}

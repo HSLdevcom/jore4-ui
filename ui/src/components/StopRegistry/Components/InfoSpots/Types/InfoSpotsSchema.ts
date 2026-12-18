@@ -62,19 +62,24 @@ export const InfoSpotsFormSchema = z.object({
   infoSpots: z.array(infoSpotSchema),
 });
 
-export type ItemSizeState = z.infer<typeof itemSizeSchema>;
-export type PosterState = z.infer<typeof posterSchema>;
-export type InfoSpotPurposeState = z.infer<typeof infoSpotPurposeSchema>;
-export type InfoSpotState = z.infer<typeof infoSpotSchema>;
-export type InfoSpotsFormState = z.infer<typeof InfoSpotsFormSchema>;
+export type ItemSizeInputState = z.input<typeof itemSizeSchema>;
+export type ItemSizeOutputState = z.output<typeof itemSizeSchema>;
+export type PosterInputState = z.input<typeof posterSchema>;
+export type PosterOutputState = z.output<typeof posterSchema>;
+export type InfoSpotPurposeInputState = z.input<typeof infoSpotPurposeSchema>;
+export type InfoSpotPurposeOutputState = z.output<typeof infoSpotPurposeSchema>;
+export type InfoSpotInputState = z.input<typeof infoSpotSchema>;
+export type InfoSpotOutputState = z.output<typeof infoSpotSchema>;
+export type InfoSpotsFormInputState = z.input<typeof InfoSpotsFormSchema>;
+export type InfoSpotsFormOutputState = z.output<typeof InfoSpotsFormSchema>;
 
-export const UnknownMenuItem: ItemSizeState = {
+export const UnknownMenuItem: ItemSizeOutputState = {
   uiState: 'UNKNOWN',
   width: null,
   height: null,
 };
 
-export const NewMenuItem: ItemSizeState = {
+export const NewMenuItem: ItemSizeOutputState = {
   uiState: 'NEW',
   width: null,
   height: null,

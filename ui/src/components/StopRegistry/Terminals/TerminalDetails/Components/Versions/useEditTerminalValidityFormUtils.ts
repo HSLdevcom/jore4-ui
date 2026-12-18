@@ -8,14 +8,15 @@ import { showToast } from '../../../../../../utils';
 import { useDirtyFormBlockNavigation } from '../../../../../common/Forms/NavigationBlocker';
 import { EditTerminalValidityResult } from '../../Types';
 import {
-  TerminalValidityFormState,
+  TerminalValidityFormInputState,
+  TerminalValidityFormOutputState,
   terminalValidityFormSchema,
 } from './TerminalValidityFormState';
 import { useEditTerminalValidity } from './useEditTerminalValidity';
 
 function useDefaultValues(
   originalTerminal: EnrichedParentStopPlace,
-): TerminalValidityFormState {
+): TerminalValidityFormInputState {
   return useMemo(() => {
     return {
       indefinite: !originalTerminal.validityEnd,
@@ -38,7 +39,7 @@ export function useEditTerminalValidityFormUtils(
   const { editTerminalValidity, defaultErrorHandler } =
     useEditTerminalValidity();
 
-  const methods = useForm<TerminalValidityFormState>({
+  const methods = useForm<TerminalValidityFormInputState>({
     defaultValues,
     resolver: zodResolver(terminalValidityFormSchema),
     mode: 'all',
@@ -58,7 +59,7 @@ export function useEditTerminalValidityFormUtils(
     onEditDone(result);
   };
 
-  const onFormSubmit = async (state: TerminalValidityFormState) => {
+  const onFormSubmit = async (state: TerminalValidityFormOutputState) => {
     setIsLoading(true);
 
     // Add reason for change here when implemented

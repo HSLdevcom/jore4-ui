@@ -4,9 +4,9 @@ import get from 'lodash/get';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { showDangerToast } from '../../../../../utils';
-import { TerminalFormState } from '../Components/BasicDetails/Edit/schema';
-import { TerminalOwnerFormState } from '../Components/OwnerDetails/terminalOwnerSchema';
-import { TerminalValidityFormState } from '../Components/Versions/TerminalValidityFormState';
+import { TerminalFormOutputState } from '../Components/BasicDetails/Edit/schema';
+import { TerminalOwnerFormOutputState } from '../Components/OwnerDetails/terminalOwnerSchema';
+import { TerminalValidityFormOutputState } from '../Components/Versions/TerminalValidityFormState';
 
 const ERRORS: Readonly<Record<string, SelectorParam>> = {
   STOP_PLACE_UNIQUE_NAME: ($) => $.terminalDetails.errors.terminalsUniqueName,
@@ -29,7 +29,9 @@ function mapApolloErrorToTranslationKey(
 export function useTerminalApolloErrorHandler(): (
   error: ApolloError,
   details?:
-    TerminalFormState | TerminalValidityFormState | TerminalOwnerFormState,
+    | TerminalFormOutputState
+    | TerminalValidityFormOutputState
+    | TerminalOwnerFormOutputState,
 ) => boolean {
   const { t } = useTranslation();
 
@@ -37,7 +39,9 @@ export function useTerminalApolloErrorHandler(): (
     (
       error: ApolloError,
       details?:
-        TerminalFormState | TerminalValidityFormState | TerminalOwnerFormState,
+        | TerminalFormOutputState
+        | TerminalValidityFormOutputState
+        | TerminalOwnerFormOutputState,
     ): boolean => {
       const translationKey = mapApolloErrorToTranslationKey(error);
       if (translationKey) {

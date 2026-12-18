@@ -14,7 +14,12 @@ type TimetableImportStrategyFormProps = {
 };
 
 const TimetableImportStrategy = z.enum(['combine', 'replace']);
-export type TimetableImportStrategy = z.infer<typeof TimetableImportStrategy>;
+export type TimetableImportStrategyInput = z.input<
+  typeof TimetableImportStrategy
+>;
+export type TimetableImportStrategyOutput = z.output<
+  typeof TimetableImportStrategy
+>;
 
 export const timetableImportStrategyFormSchema = z.object({
   timetableImportStrategy: TimetableImportStrategy,

@@ -26,13 +26,16 @@ const organisationDetailsFormSchema = z.object({
   }),
 });
 
-export type OrganisationDetailsFormState = z.infer<
+export type OrganisationDetailsFormInputState = z.input<
+  typeof organisationDetailsFormSchema
+>;
+export type OrganisationDetailsFormOutputState = z.output<
   typeof organisationDetailsFormSchema
 >;
 
 type OrganisationDetailsFormProps = {
-  readonly defaultValues: Partial<OrganisationDetailsFormState>;
-  readonly onSubmit: (state: OrganisationDetailsFormState) => void;
+  readonly defaultValues: Partial<OrganisationDetailsFormInputState>;
+  readonly onSubmit: (state: OrganisationDetailsFormOutputState) => void;
   readonly onCancel: () => void;
 };
 
@@ -43,7 +46,7 @@ export const OrganisationDetailsForm: FC<OrganisationDetailsFormProps> = ({
 }) => {
   const formRef = useRef<HTMLFormElement | null>(null);
 
-  const methods = useForm<OrganisationDetailsFormState>({
+  const methods = useForm<OrganisationDetailsFormInputState>({
     defaultValues,
     resolver: zodResolver(organisationDetailsFormSchema),
   });
@@ -68,7 +71,7 @@ export const OrganisationDetailsForm: FC<OrganisationDetailsFormProps> = ({
       >
         <div className="space-y-2">
           <FormRow>
-            <InputField<OrganisationDetailsFormState>
+            <InputField<OrganisationDetailsFormInputState>
               type="text"
               translationPrefix="stopDetails.maintenance.organisation"
               fieldPath="name"
@@ -77,7 +80,7 @@ export const OrganisationDetailsForm: FC<OrganisationDetailsFormProps> = ({
             />
           </FormRow>
           <FormRow>
-            <InputField<OrganisationDetailsFormState>
+            <InputField<OrganisationDetailsFormInputState>
               type="text"
               translationPrefix="stopDetails.maintenance.organisation"
               fieldPath="privateContactDetails.phone"
@@ -85,7 +88,7 @@ export const OrganisationDetailsForm: FC<OrganisationDetailsFormProps> = ({
             />
           </FormRow>
           <FormRow>
-            <InputField<OrganisationDetailsFormState>
+            <InputField<OrganisationDetailsFormInputState>
               type="text"
               translationPrefix="stopDetails.maintenance.organisation"
               fieldPath="privateContactDetails.email"

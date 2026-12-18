@@ -12,7 +12,7 @@ import {
 } from '../../../../common/InfoContainer';
 import { EmptyListHeaderButtons } from '../Common/EmptyListHeaderButtons';
 import { stopInfoContainerColors } from '../Common/stopInfoContainerColors';
-import { SheltersFormState, mapShelterDataToFormState } from './schema';
+import { SheltersFormOutputState, mapShelterDataToFormState } from './schema';
 import { SheltersForm, SheltersFormRef } from './SheltersForm';
 import { SheltersViewList } from './SheltersViewList';
 import { useEditStopShelters } from './useEditStopShelters';
@@ -61,7 +61,7 @@ export const SheltersSection: FC<SheltersSectionProps> = ({ stop }) => {
     }
   }, [isInEditMode, shelters]);
 
-  const onSubmit = async (state: SheltersFormState) => {
+  const onSubmit = async (state: SheltersFormOutputState) => {
     try {
       await saveStopPlaceShelters({ state, stop });
 

@@ -6,16 +6,16 @@ import {
 import { StopWithDetails } from '../../../../../types';
 import { showDangerToastWithError } from '../../../../../utils';
 import {
-  ExternalLinksFormState,
-  ExternalLinksState,
+  ExternalLinksFormOutputState,
+  ExternalLinksOutputState,
 } from '../../../Components/ExternalLinks/schema';
 
 type EditTiamatParams = {
-  readonly state: ExternalLinksFormState;
+  readonly state: ExternalLinksFormOutputState;
   readonly stop: StopWithDetails;
 };
 
-function mapExternalLinkFormToInput(externalLink: ExternalLinksState) {
+function mapExternalLinkFormToInput(externalLink: ExternalLinksOutputState) {
   return {
     name: externalLink.name,
     location: externalLink.location,
@@ -73,7 +73,7 @@ export function useEditStopExternalLinks() {
     state,
     stop,
   }: {
-    state: ExternalLinksFormState;
+    state: ExternalLinksFormOutputState;
     stop: StopWithDetails;
   }) => {
     await updateTiamatStopPlace({

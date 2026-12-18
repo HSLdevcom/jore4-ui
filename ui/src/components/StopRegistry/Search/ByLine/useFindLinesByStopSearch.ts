@@ -6,7 +6,7 @@ import {
   useFindLinesByStopSearchQuery,
 } from '../../../../generated/graphql';
 import { mapToSqlLikeValue } from '../../../../utils';
-import { StopSearchFilters } from '../Types';
+import { StopSearchFiltersOutput } from '../Types';
 import { useNumericSortingCollator } from '../Utils';
 
 export type FindStopByLineInfo = FindStopByLineInfoFragment;
@@ -71,7 +71,7 @@ const GQL_FIND_LINES_BY_STOP_SEARCH_QUERY = gql`
   }
 `;
 
-export function useFindLinesByStopSearch(filters: StopSearchFilters) {
+export function useFindLinesByStopSearch(filters: StopSearchFiltersOutput) {
   const labelSortCollator = useNumericSortingCollator();
 
   const { data, ...rest } = useFindLinesByStopSearchQuery({

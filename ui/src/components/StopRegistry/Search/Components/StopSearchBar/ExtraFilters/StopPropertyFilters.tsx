@@ -6,7 +6,7 @@ import {
   PriorityFilter,
   TransportationModeFilter,
 } from '../../../../../common/Search/SearchBar';
-import { StopSearchFilters } from '../../../Types';
+import { StopSearchFiltersOutput } from '../../../Types';
 import { stopSearchBarTestIds } from '../stopSearchBarTestIds';
 import { ElectricityFilter } from './ElectricityFilter';
 import { ElyFilter } from './ElyFilter';
@@ -54,13 +54,13 @@ export const StopPropertyFilters: FC<StopPropertyFilterProps> = ({
 
   return (
     <Row className={twMerge('flex-wrap justify-start gap-4', className)}>
-      <TransportationModeFilter<StopSearchFilters>
+      <TransportationModeFilter<StopSearchFiltersOutput>
         testIdPrefix={stopSearchBarTestIds.prefix}
         label={t(($) => $.stopRegistrySearch.fieldLabels.transportMode)}
         fieldPath="transportationMode"
         className={twJoin('sm:-order-2 md:order-0', genericFilterSizing)}
       />
-      <PriorityFilter<StopSearchFilters>
+      <PriorityFilter<StopSearchFiltersOutput>
         testIdPrefix={stopSearchBarTestIds.prefix}
         translationPrefix="stopRegistrySearch.fieldLabels"
         fieldPath="priorities"

@@ -1,7 +1,10 @@
 import { FC, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EnrichedParentStopPlace } from '../../../../types';
-import { TerminalFormState } from '../../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
+import {
+  TerminalFormInputState,
+  TerminalFormOutputState,
+} from '../../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
 import { mapTerminalDataToFormState } from '../../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/TerminalDetailsEdit';
 import { CustomOverlay } from '../../CustomOverlay';
 import { MapModal } from '../../MapModal';
@@ -14,7 +17,7 @@ const testIds = {
 
 function useGetDefaultValues(
   editedTerminal: EnrichedParentStopPlace,
-): () => Promise<TerminalFormState> {
+): () => Promise<TerminalFormInputState> {
   const getNextPrivateCode = useGetNextPrivateCode(true);
 
   return useMemo(() => {
@@ -25,12 +28,11 @@ function useGetDefaultValues(
       return () => promisedData;
     }
 
-    const promisedData: Promise<TerminalFormState> = getNextPrivateCode().then(
-      (privateCode) => ({
+    const promisedData: Promise<TerminalFormInputState> =
+      getNextPrivateCode().then((privateCode) => ({
         ...baseDefaultValues,
         privateCode,
-      }),
-    );
+      }));
 
     return () => promisedData;
   }, [editedTerminal, getNextPrivateCode]);
@@ -40,7 +42,7 @@ type EditTerminalModalProps = {
   readonly editedTerminal: EnrichedParentStopPlace;
   readonly onCancel: () => void;
   readonly onClose: () => void;
-  readonly onSubmit: (changes: TerminalFormState) => void;
+  readonly onSubmit: (changes: TerminalFormOutputState) => void;
 };
 
 export const EditTerminalModal: FC<EditTerminalModalProps> = ({

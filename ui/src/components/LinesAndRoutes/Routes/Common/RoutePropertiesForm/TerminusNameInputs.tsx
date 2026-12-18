@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { twMerge } from 'tailwind-merge';
 import { InputField } from '../../../../common/Inputs';
 import { FormColumn, FormRow } from '../../../../common/LayoutComponents';
-import { RouteFormState } from '../../../Common';
+import { RouteFormOutputState } from '../../../Common';
 
 const testIds = {
   originFinnishNameInput: 'TerminusNameInputs::origin::finnishNameInput',
@@ -45,41 +45,41 @@ export const TerminusNameInputs: FC<TerminusNameInputsProps> = ({
           className="items-end sm:gap-x-4 md:gap-x-4 lg:gap-x-4"
           mdColumns={2}
         >
-          <InputField<RouteFormState>
+          <InputField<RouteFormOutputState>
             type="text"
             translationPrefix="routes"
             fieldPath="origin.name.fi_FI"
             testId={testIds.originFinnishNameInput}
             required
           />
-          <InputField<RouteFormState>
+          <InputField<RouteFormOutputState>
             type="text"
             translationPrefix="routes"
             fieldPath="origin.shortName.fi_FI"
             testId={testIds.originFinnishShortNameInput}
             required
           />
-          <InputField<RouteFormState>
+          <InputField<RouteFormOutputState>
             type="text"
             translationPrefix="routes"
             fieldPath="origin.name.sv_FI"
             testId={testIds.originSwedishNameInput}
             required
           />
-          <InputField<RouteFormState>
+          <InputField<RouteFormOutputState>
             type="text"
             translationPrefix="routes"
             fieldPath="origin.shortName.sv_FI"
             testId={testIds.originSwedishShortNameInput}
             required
           />
-          <InputField<RouteFormState>
+          <InputField<RouteFormOutputState>
             type="text"
             translationPrefix="routes"
             fieldPath="origin.name.en_US"
             testId={testIds.originEnglishNameInput}
           />
-          <InputField<RouteFormState>
+          <InputField<RouteFormOutputState>
             type="text"
             translationPrefix="routes"
             fieldPath="origin.shortName.en_US"
@@ -95,41 +95,41 @@ export const TerminusNameInputs: FC<TerminusNameInputsProps> = ({
           className="items-end sm:gap-x-4 md:gap-x-4 lg:gap-x-4"
           mdColumns={2}
         >
-          <InputField<RouteFormState>
+          <InputField<RouteFormOutputState>
             type="text"
             translationPrefix="routes"
             fieldPath="destination.name.fi_FI"
             testId={testIds.destinationFinnishNameInput}
             required
           />
-          <InputField<RouteFormState>
+          <InputField<RouteFormOutputState>
             type="text"
             translationPrefix="routes"
             fieldPath="destination.shortName.fi_FI"
             testId={testIds.destinationFinnishShortNameInput}
             required
           />
-          <InputField<RouteFormState>
+          <InputField<RouteFormOutputState>
             type="text"
             translationPrefix="routes"
             fieldPath="destination.name.sv_FI"
             testId={testIds.destinationSwedishNameInput}
             required
           />
-          <InputField<RouteFormState>
+          <InputField<RouteFormOutputState>
             type="text"
             translationPrefix="routes"
             fieldPath="destination.shortName.sv_FI"
             testId={testIds.destinationSwedishShortNameInput}
             required
           />
-          <InputField<RouteFormState>
+          <InputField<RouteFormOutputState>
             type="text"
             translationPrefix="routes"
             fieldPath="destination.name.en_US"
             testId={testIds.destinationEnglishNameInput}
           />
-          <InputField<RouteFormState>
+          <InputField<RouteFormOutputState>
             type="text"
             translationPrefix="routes"
             fieldPath="destination.shortName.en_US"

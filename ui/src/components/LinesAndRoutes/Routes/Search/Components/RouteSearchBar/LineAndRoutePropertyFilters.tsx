@@ -6,7 +6,7 @@ import {
   PriorityFilter,
   TransportationModeFilter,
 } from '../../../../../common/Search/SearchBar';
-import { RouteSearchFilters } from '../../Types';
+import { RouteSearchFiltersOutput } from '../../Types';
 import { TypesOfLinesFilter } from './TypesOfLinesFilter';
 
 const testIds = { prefix: 'RouteSearch::ExtraFilters' };
@@ -48,13 +48,13 @@ export const LineAndRoutePropertyFilters: FC<
 
   return (
     <Row className={twMerge('flex-wrap justify-start gap-4', className)}>
-      <TransportationModeFilter<RouteSearchFilters>
+      <TransportationModeFilter<RouteSearchFiltersOutput>
         testIdPrefix={testIds.prefix}
         label={t(($) => $.routeSearch.fieldLabels.transportModes)}
         fieldPath="transportationModes"
         className={twJoin('sm:-order-2 md:order-0', genericFilterSizing)}
       />
-      <PriorityFilter<RouteSearchFilters>
+      <PriorityFilter<RouteSearchFiltersOutput>
         testIdPrefix={testIds.prefix}
         translationPrefix="routeSearch.fieldLabels"
         fieldPath="priorities"

@@ -3,16 +3,16 @@ import { getValidityContainmentViolation } from '../../../../../utils';
 import { parseDate } from '../../../../../utils/time';
 import { mapDateInputToValidityEnd } from '../../../../common/Forms';
 import {
-  StopFormState,
-  StopModalStopAreaFormSchema,
+  StopFormOutputState,
+  StopModalStopAreaFormOutputState,
 } from '../../../../StopRegistry/Stops/Common/StopForm';
 
 type StopAreaValidityConflictParams = Partial<
-  Pick<StopFormState, 'validityStart' | 'validityEnd' | 'indefinite'>
+  Pick<StopFormOutputState, 'validityStart' | 'validityEnd' | 'indefinite'>
 > & {
   // Validity of the selected stop area, already present in the stop form state
   // so no extra query is needed to run this check.
-  readonly stopArea?: StopModalStopAreaFormSchema | null;
+  readonly stopArea?: StopModalStopAreaFormOutputState | null;
 };
 
 type StopAreaValidityConflictResult = {

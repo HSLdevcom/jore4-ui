@@ -6,7 +6,7 @@ import {
   ObservationDateFilter,
   SearchQueryFilter,
 } from '../../../../../common/Search/SearchBar';
-import { RouteSearchFilters } from '../../Types';
+import { RouteSearchFiltersOutput } from '../../Types';
 import { SearchForDropdown } from './SearchForDropdown';
 
 const testIds = {
@@ -38,7 +38,7 @@ export const BasicFilters: FC<BasicFilterProps> = ({
           testId={testIds.observationDateFilter}
         />
         <SearchForDropdown className="min-w-40 xl:w-1/6" />
-        <SearchQueryFilter<RouteSearchFilters>
+        <SearchQueryFilter<RouteSearchFiltersOutput>
           testIdPrefix={testIds.queryPrefix}
           fieldPath="query"
           translationPrefix="routeSearch.fieldLabels"

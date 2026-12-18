@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { twJoin } from 'tailwind-merge';
 import { SimpleDropdownMenu } from '../../../common/Dropdowns';
 import { ResultSelection } from '../../../common/Search/ResultSelection';
-import { StopSearchFilters } from '../Types';
+import { StopSearchFiltersOutput } from '../Types';
 import {
   EquipmentReportMenuItem,
   InfoSpotReportReportMenuItem,
@@ -17,7 +17,7 @@ const testIds = {
 
 type ResultsActionMenuProps = {
   readonly className?: string;
-  readonly filters: StopSearchFilters;
+  readonly filters: StopSearchFiltersOutput;
   readonly resultCount: number;
   readonly resultSelection: ResultSelection;
 };

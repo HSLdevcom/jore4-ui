@@ -1,9 +1,9 @@
 import { renderHook } from '@testing-library/react';
-import { StopModalStopAreaFormSchema } from '../../../../StopRegistry/Stops/Common/StopForm';
+import { StopModalStopAreaFormOutputState } from '../../../../StopRegistry/Stops/Common/StopForm';
 import { useStopAreaValidityConflict } from './useStopAreaValidityConflict';
 
 // Stop area is valid 2020-01-01 - 2030-01-01.
-const stopArea: StopModalStopAreaFormSchema = {
+const stopArea: StopModalStopAreaFormOutputState = {
   netexId: 'area1',
   privateCode: '1',
   validityStart: '2020-01-01',
@@ -20,7 +20,7 @@ const stopArea: StopModalStopAreaFormSchema = {
 };
 
 // Stop area is valid indefinitely from 2020-01-01 onwards.
-const unboundedEndStopArea: StopModalStopAreaFormSchema = {
+const unboundedEndStopArea: StopModalStopAreaFormOutputState = {
   ...stopArea,
   netexId: 'area2',
   validityEnd: null,

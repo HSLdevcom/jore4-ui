@@ -11,10 +11,10 @@ import {
   patchKeyValues,
   showDangerToast,
 } from '../../../../../utils';
-import { MaintenanceDetailsFormState } from './schema';
+import { MaintenanceDetailsFormOutputState } from './schema';
 
 type EditTiamatParams = {
-  readonly state: MaintenanceDetailsFormState;
+  readonly state: MaintenanceDetailsFormOutputState;
   readonly stop: StopWithDetails;
 };
 
@@ -63,7 +63,7 @@ export function useEditStopMaintenanceDetails() {
     state,
     stop,
   }: {
-    state: MaintenanceDetailsFormState;
+    state: MaintenanceDetailsFormOutputState;
     stop: StopWithDetails;
   }) =>
     updateStopPlaceMutation({

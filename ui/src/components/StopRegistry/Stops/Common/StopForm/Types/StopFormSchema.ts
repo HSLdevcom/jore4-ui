@@ -18,7 +18,8 @@ const publicCodeSchema = z.object({
   expectedPrefix: z.string().nullable(),
 });
 
-export type StopPublicCodeState = z.infer<typeof publicCodeSchema>;
+export type StopPublicCodeInputState = z.input<typeof publicCodeSchema>;
+export type StopPublicCodeOutputState = z.output<typeof publicCodeSchema>;
 
 const keyValueSchema = z.object({
   key: requiredString,
@@ -65,4 +66,5 @@ export const stopFormSchema = z
   })
   .superRefine(refineValidityPeriodSchema);
 
-export type StopFormState = z.infer<typeof stopFormSchema>;
+export type StopFormInputState = z.input<typeof stopFormSchema>;
+export type StopFormOutputState = z.output<typeof stopFormSchema>;

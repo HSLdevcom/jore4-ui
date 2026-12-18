@@ -3,9 +3,9 @@ import { RouteDirection } from '../../../types/RouteDirection';
 import { defaultLocalizedString } from '../../../utils';
 import { mapToISODate, parseDate } from '../../../utils/time';
 import { mapDateInputToValidityEnd } from '../../common/Forms';
-import { RouteFormState } from './RoutePropertiesForm.types';
+import { RouteFormOutputState } from './RoutePropertiesForm.types';
 
-export function mapRouteFormToInput(state: RouteFormState) {
+export function mapRouteFormToInput(state: RouteFormOutputState) {
   return {
     name_i18n: { fi_FI: state.finnishName },
     label: state.label,
@@ -31,7 +31,7 @@ export function mapRouteFormToInput(state: RouteFormState) {
 
 export function mapRouteToFormState(
   route: RouteAllFieldsFragment,
-): RouteFormState {
+): RouteFormOutputState {
   return {
     finnishName: route.name_i18n?.fi_FI ?? '',
     versionComment: '',

@@ -15,8 +15,8 @@ import { mapToShortDate } from '../../../../../utils/time';
 import { comboboxStyles } from '../../../../common/Dropdowns';
 import { ValidationErrorList } from '../../../../common/Inputs';
 import {
-  StopFormState,
-  StopModalStopAreaFormSchema,
+  StopFormInputState,
+  StopModalStopAreaFormInputState,
   useFindStopAreas,
 } from '../../../../StopRegistry/Stops/Common/StopForm';
 
@@ -39,7 +39,7 @@ export const FindStopArea: FC<FindStopAreaProps> = ({
   const {
     watch,
     formState: { errors },
-  } = useFormContext<StopFormState>();
+  } = useFormContext<StopFormInputState>();
   const vehicleMode = watch('vehicleMode');
 
   const [query, setQuery] = useState('');
@@ -54,7 +54,7 @@ export const FindStopArea: FC<FindStopAreaProps> = ({
 
   const {
     field: { onChange: onSelect, value: selected, ref },
-  } = useController<StopFormState, 'stopArea'>({ name: 'stopArea' });
+  } = useController<StopFormInputState, 'stopArea'>({ name: 'stopArea' });
 
   const hasError = !!errors.stopArea;
 
@@ -110,7 +110,7 @@ export const FindStopArea: FC<FindStopAreaProps> = ({
         )}
       </Label>
       <div className="flex h-(--input-height)">
-        <ComboboxInput<StopModalStopAreaFormSchema>
+        <ComboboxInput<StopModalStopAreaFormInputState>
           ref={ref}
           className={comboboxStyles.input(
             'grow border-r-0 outline-0 ui-not-open:rounded-tr-none ui-not-open:rounded-br-none',
@@ -132,7 +132,7 @@ export const FindStopArea: FC<FindStopAreaProps> = ({
           <MdOutlineSearch color="white" />
         </ComboboxButton>
       </div>
-      <ValidationErrorList<StopFormState> fieldPath="stopArea" />
+      <ValidationErrorList<StopFormInputState> fieldPath="stopArea" />
       <ComboboxOptions
         anchor="bottom start"
         className={comboboxStyles.options(

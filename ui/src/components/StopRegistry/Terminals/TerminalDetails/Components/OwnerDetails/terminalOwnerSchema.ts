@@ -6,4 +6,5 @@ export const terminalOwnerSchema = z.object({
   ownerRef: z.string().optional().nullable(),
 });
 
-export type TerminalOwnerFormState = z.infer<typeof terminalOwnerSchema>;
+export type TerminalOwnerFormInputState = z.input<typeof terminalOwnerSchema>;
+export type TerminalOwnerFormOutputState = z.output<typeof terminalOwnerSchema>;

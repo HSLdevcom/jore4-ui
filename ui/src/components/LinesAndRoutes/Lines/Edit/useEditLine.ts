@@ -16,7 +16,7 @@ import {
   resolveStopInfoByLine,
   useGetConflictingLines,
 } from '../../Common';
-import { FormState } from '../Components/LineForm/LineForm';
+import { FormOutputState } from '../Components/LineForm/LineForm';
 import { mapFormToInput } from '../Create/useCreateLine';
 import { useValidateLine } from './useValidateLine';
 
@@ -30,7 +30,7 @@ const GQL_UPDATE_LINE = gql`
 
 type EditParams = {
   readonly lineId: UUID;
-  readonly form: FormState;
+  readonly form: FormOutputState;
 };
 
 export type EditLineChanges = {

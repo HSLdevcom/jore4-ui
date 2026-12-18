@@ -14,7 +14,7 @@ import { useToggle } from '../../../common/Utils';
 import { CombineSameContractWarning } from '../Common/CombineSameContractWarning';
 import { SpecialDayMixedPrioritiesWarning } from '../Common/SpecialDayMixedPrioritiesWarning';
 import {
-  FormState,
+  FormOutputState,
   getDefaultValues,
 } from '../Common/TimetablesImportFormSchema';
 import {
@@ -100,7 +100,7 @@ export const PreviewTimetablesPage: FC = () => {
     submitFormByRef(formRef);
   };
 
-  const onSubmit = async (state: FormState) => {
+  const onSubmit = async (state: FormOutputState) => {
     try {
       await onConfirmTimetablesImport(
         vehicleScheduleFrames.map((vsf) => vsf.vehicle_schedule_frame_id),

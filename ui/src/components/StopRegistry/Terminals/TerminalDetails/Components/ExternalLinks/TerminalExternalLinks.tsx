@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { EnrichedParentStopPlace } from '../../../../../../types';
 import { showSuccessToast } from '../../../../../../utils';
 import { ExternalLinks } from '../../../../Components/ExternalLinks/ExternalLinks';
-import { ExternalLinksFormState } from '../../../../Components/ExternalLinks/schema';
+import { ExternalLinksFormOutputState } from '../../../../Components/ExternalLinks/schema';
 import { useEditTerminalExternalLinks } from './useEditTerminalExternalLinks';
 
 type ExternalLinksProps = {
@@ -17,7 +17,7 @@ export const TerminalExternalLinks: FC<ExternalLinksProps> = ({ terminal }) => {
   const { saveParentStopPlaceExternalLinks, defaultErrorHandler } =
     useEditTerminalExternalLinks();
 
-  const onSubmit = async (state: ExternalLinksFormState) => {
+  const onSubmit = async (state: ExternalLinksFormOutputState) => {
     try {
       await saveParentStopPlaceExternalLinks({ state, terminal });
 

@@ -1,9 +1,9 @@
 import { StopInfoTimingPlaceInfoFragment } from '../../../../generated/graphql';
 import { RequiredNonNullableKeys } from '../../../../types';
-import { StopFormState } from '../../../StopRegistry/Stops/Common/StopForm';
+import { StopFormOutputState } from '../../../StopRegistry/Stops/Common/StopForm';
 
 export type ExistingStopFormState = RequiredNonNullableKeys<
-  StopFormState,
+  StopFormOutputState,
   | 'publicCode'
   | 'quayId'
   | 'stopId'

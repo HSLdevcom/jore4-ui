@@ -1,6 +1,6 @@
 import { TFunction } from 'i18next';
 import { mapInfoSpotPurposeToUiName } from '../../../../../utils/i18n';
-import { InfoSpotPurposeEnum, InfoSpotPurposeState } from '../Types';
+import { InfoSpotPurposeEnum, InfoSpotPurposeOutputState } from '../Types';
 
 export function stringToInfoSpotPurposeEnum(
   purposeString: string | null | undefined,
@@ -34,7 +34,7 @@ export function mapPurposeToString(purpose: {
 
 export function mapStringToPurpose(
   purposeString: string | null | undefined,
-): InfoSpotPurposeState {
+): InfoSpotPurposeOutputState {
   if (!purposeString) {
     return {
       purposeType: InfoSpotPurposeEnum.NULL,

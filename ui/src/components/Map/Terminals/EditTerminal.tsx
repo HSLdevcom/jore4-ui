@@ -4,16 +4,16 @@ import { useMap } from 'react-map-gl/maplibre';
 import { EnrichedParentStopPlace } from '../../../types';
 import { getGeometryPoint } from '../../../utils';
 import { ConfirmationDialog } from '../../common/Modals';
-import { TerminalFormState } from '../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
+import { TerminalFormOutputState } from '../../StopRegistry/Terminals/TerminalDetails/Components/BasicDetails/Edit/schema';
 import { useTerminalEdit } from './useTerminalEdit';
 
 type EditTerminalProps = {
   readonly isOpen: boolean;
   readonly setIsOpen: (isOpen: boolean) => void;
   readonly terminal: EnrichedParentStopPlace;
-  readonly terminalEditChanges: TerminalFormState | null;
+  readonly terminalEditChanges: TerminalFormOutputState | null;
   readonly setTerminalEditChanges: (
-    terminalEditChanges: TerminalFormState | null,
+    terminalEditChanges: TerminalFormOutputState | null,
   ) => void;
 };
 

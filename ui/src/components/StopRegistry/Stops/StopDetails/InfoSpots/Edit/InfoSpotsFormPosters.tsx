@@ -5,7 +5,7 @@ import { AddNewButton, SimpleButton } from '../../../../../common/Buttons';
 import { InputField } from '../../../../../common/Inputs';
 import { Row } from '../../../../../common/LayoutComponents';
 import {
-  InfoSpotsFormState,
+  InfoSpotsFormOutputState,
   PositionMoveControls,
   PurposeFormFragment,
   SizeFormFragment,
@@ -44,7 +44,7 @@ export const InfoSpotsFormPosters: FC<InfoSpotsFormPostersProps> = ({
   isLastPoster,
   totalPosters,
 }) => {
-  const { watch } = useFormContext<InfoSpotsFormState>();
+  const { watch } = useFormContext<InfoSpotsFormOutputState>();
   const toBeDeletedPoster = watch(
     `infoSpots.${infoSpotIndex}.poster.${posterIndex}.toBeDeletedPoster`,
   );
@@ -52,18 +52,18 @@ export const InfoSpotsFormPosters: FC<InfoSpotsFormPostersProps> = ({
   return (
     <div data-testid={testIds.posterContainer}>
       <Row className="my-5 flex-wrap items-end gap-4 pr-5 pl-10">
-        <SizeFormFragment<InfoSpotsFormState>
+        <SizeFormFragment<InfoSpotsFormOutputState>
           titlePath="stopDetails.infoSpots.posterSize"
           sizeStatePath={`infoSpots.${infoSpotIndex}.poster.${posterIndex}.size`}
           disabled={toBeDeletedPoster || infoSpotToBeDeleted}
         />
 
-        <PurposeFormFragment<InfoSpotsFormState>
+        <PurposeFormFragment<InfoSpotsFormOutputState>
           purposeStatePath={`infoSpots.${infoSpotIndex}.poster.${posterIndex}.label`}
           titlePath="stopDetails.infoSpots.posterPurpose"
           disabled={toBeDeletedPoster || infoSpotToBeDeleted}
         />
-        <InputField<InfoSpotsFormState>
+        <InputField<InfoSpotsFormOutputState>
           type="text"
           translationPrefix="stopDetails"
           fieldPath={`infoSpots.${infoSpotIndex}.poster.${posterIndex}.lines`}

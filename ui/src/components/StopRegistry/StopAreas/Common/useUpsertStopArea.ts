@@ -18,7 +18,7 @@ import {
 } from '../../../../utils';
 import { useStopAreaDetailsApolloErrorHandler } from './DeleteStopArea/stopAreaDetailsErrorHandler';
 import { getEnrichedStopPlace } from './getEnrichedStopPlace';
-import { StopAreaFormState } from './stopAreaFormSchema';
+import { StopAreaFormOutputState } from './stopAreaFormSchema';
 
 const GQL_UPSERT_STOP_AREA = gql`
   mutation UpsertStopArea($input: stop_registry_StopPlaceInput!) {
@@ -43,7 +43,7 @@ function initializeStopArea(
 
 type UpsertStopAreaInputs = {
   readonly stop: EnrichedStopPlace;
-  readonly state: StopAreaFormState;
+  readonly state: StopAreaFormOutputState;
 };
 
 function mapFormStateToInput({
@@ -160,7 +160,7 @@ export function useUpsertStopArea() {
   );
 
   const defaultErrorHandler = useCallback(
-    (error: unknown, details?: StopAreaFormState) => {
+    (error: unknown, details?: StopAreaFormOutputState) => {
       if (error instanceof ApolloError) {
         const isKnowError = tryHandleApolloError(error, details);
         if (isKnowError) {

@@ -4,10 +4,10 @@ import { PagingInfo } from '../../../../../types';
 import { SelectAllCheckbox } from '../../../../common/Search';
 import {
   CountAndSortingRowProps,
-  PgIdType,
+  PgIdTypeOutput,
   SortStopsBy,
   SortingInfo,
-  StopSearchFilters,
+  StopSearchFiltersOutput,
   commonSortingFields,
   defaultFilters,
 } from '../../Types';
@@ -22,7 +22,7 @@ const testIds = {
 };
 
 type CountAndSortingRowImplProps = CountAndSortingRowProps & {
-  readonly selectedGroups: ReadonlyArray<PgIdType>;
+  readonly selectedGroups: ReadonlyArray<PgIdTypeOutput>;
   readonly setPagingInfo: (pagingInfo: PagingInfo) => void;
   readonly setSortingInfo: Dispatch<SetStateAction<SortingInfo>>;
   readonly sortingInfo: SortingInfo;
@@ -43,7 +43,7 @@ const StopPlaceCountAndSortingRowImpl: FC<CountAndSortingRowImplProps> = ({
 }) => {
   const { sortBy } = sortingInfo;
 
-  const filters: StopSearchFilters = useMemo(
+  const filters: StopSearchFiltersOutput = useMemo(
     () => ({
       ...defaultFilters,
       stopPlaces: selectedGroups.slice(),
@@ -113,7 +113,7 @@ export const GroupedCountAndSortingRow: FC<CountAndSortingRowProps> = (
 };
 
 type NonGroupedCountAndSortingRowProps = CountAndSortingRowProps & {
-  readonly stopPlaceIds: ReadonlyArray<PgIdType>;
+  readonly stopPlaceIds: ReadonlyArray<PgIdTypeOutput>;
 };
 
 export const NonGroupedCountAndSortingRow: FC<

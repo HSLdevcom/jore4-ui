@@ -11,7 +11,7 @@ import { showDangerToastWithError } from '../../../../utils';
 import { parseDate } from '../../../../utils/time';
 import { mapDateInputToValidityEnd } from '../../../common/Forms';
 import { useGetConflictingLines } from '../../Common';
-import { FormState } from '../Components';
+import { FormOutputState } from '../Components';
 
 const GQL_INSERT_LINE = gql`
   mutation InsertLineOne($object: route_line_insert_input!) {
@@ -22,14 +22,14 @@ const GQL_INSERT_LINE = gql`
 `;
 
 type CreateParams = {
-  readonly form: FormState;
+  readonly form: FormOutputState;
 };
 type CreateChanges = {
   readonly input: RouteLineInsertInput;
   readonly conflicts?: ReadonlyArray<LineAllFieldsFragment>;
 };
 
-export function mapFormToInput(state: FormState): RouteLineInsertInput {
+export function mapFormToInput(state: FormOutputState): RouteLineInsertInput {
   return {
     label: state.label,
     description: state.description,

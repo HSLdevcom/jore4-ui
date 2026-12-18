@@ -2,7 +2,11 @@ import { SelectorParam } from 'i18next';
 import { ComponentType, FC } from 'react';
 import { FindStopPlaceInfoFragment } from '../../../../../generated/graphql';
 import { useGroupedResultSelection } from '../../../../common/Search/ResultSelection';
-import { PgIdType, SortStopsBy, StopSearchHistoryState } from '../../Types';
+import {
+  PgIdTypeOutput,
+  SortStopsBy,
+  StopSearchHistoryState,
+} from '../../Types';
 import { useStopSearchRouterState } from '../../Utils';
 import { GroupedCountAndSortingRow } from './StopPlaceCountAndSortingRow';
 import { StopPlaceHeaderPublicPropsProps } from './StopPlaceHeader';
@@ -38,7 +42,7 @@ export const SearchGroupedStopsResults: FC<SearchGroupedStopsResultsProps> = ({
     onBatchUpdateSelection,
     onToggleSelectAll,
     onToggleSelection,
-  } = useGroupedResultSelection<StopSearchHistoryState, PgIdType>(
+  } = useGroupedResultSelection<StopSearchHistoryState, PgIdTypeOutput>(
     setHistoryState,
   );
 
