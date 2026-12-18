@@ -65,6 +65,21 @@ function useInitialFilterInfo() {
       label: t(($) => $.filters.mapEntityType.tramNetwork),
       disabled: false,
     },
+    {
+      type: MapEntityType.MetroNetwork,
+      label: t(($) => $.filters.mapEntityType.metroNetwork),
+      disabled: false,
+    },
+    {
+      type: MapEntityType.TrainNetwork,
+      label: t(($) => $.filters.mapEntityType.trainNetwork),
+      disabled: false,
+    },
+    {
+      type: MapEntityType.FerryNetwork,
+      label: t(($) => $.filters.mapEntityType.ferryNetwork),
+      disabled: false,
+    },
   ];
 
   return { initialInfoTypes, initialStopTypes, initialNetworkTypes };
