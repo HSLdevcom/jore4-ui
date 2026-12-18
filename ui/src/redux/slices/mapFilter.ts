@@ -9,6 +9,9 @@ export enum MapEntityType {
   InfoSpot = 'show-info-spots',
   BusNetwork = 'show-bus-network',
   TramNetwork = 'show-tram-network',
+  MetroNetwork = 'show-metro-network',
+  TrainNetwork = 'show-train-network',
+  FerryNetwork = 'show-ferry-network',
 }
 
 export enum FilterType {
@@ -73,6 +76,9 @@ const initialState: IState = {
     [MapEntityType.InfoSpot]: false,
     [MapEntityType.BusNetwork]: false,
     [MapEntityType.TramNetwork]: false,
+    [MapEntityType.MetroNetwork]: false,
+    [MapEntityType.TrainNetwork]: false,
+    [MapEntityType.FerryNetwork]: false,
   },
 };
 

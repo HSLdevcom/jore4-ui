@@ -92,6 +92,9 @@ function useSetupMapReduxStore() {
           [MapEntityType.InfoSpot]: false,
           [MapEntityType.BusNetwork]: false,
           [MapEntityType.TramNetwork]: false,
+          [MapEntityType.MetroNetwork]: false,
+          [MapEntityType.TrainNetwork]: false,
+          [MapEntityType.FerryNetwork]: false,
         }),
       );
 
