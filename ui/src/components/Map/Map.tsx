@@ -251,7 +251,15 @@ export const MapComponent: ForwardRefRenderFunction<
   const showMapEntityTypes = useAppSelector(selectShowMapEntityTypes);
   const showBusNetwork = showMapEntityTypes[MapEntityType.BusNetwork];
   const showTramNetwork = showMapEntityTypes[MapEntityType.TramNetwork];
-  const showInfraLinks = showBusNetwork || showTramNetwork;
+  const showMetroNetwork = showMapEntityTypes[MapEntityType.MetroNetwork];
+  const showTrainNetwork = showMapEntityTypes[MapEntityType.TrainNetwork];
+  const showFerryNetwork = showMapEntityTypes[MapEntityType.FerryNetwork];
+  const showInfraLinks =
+    showBusNetwork ||
+    showTramNetwork ||
+    showMetroNetwork ||
+    showTrainNetwork ||
+    showFerryNetwork;
 
   const { areas, displayedRouteIds, stops, terminals, depotStops } =
     useGetMapData();
@@ -297,6 +305,9 @@ export const MapComponent: ForwardRefRenderFunction<
         }
         showBusNetwork={showBusNetwork}
         showTramNetwork={showTramNetwork}
+        showMetroNetwork={showMetroNetwork}
+        showTrainNetwork={showTrainNetwork}
+        showFerryNetwork={showFerryNetwork}
       />
 
       <Routes showRoute={showRoute} ref={editorRefs.routeEditorRef} />

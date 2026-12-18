@@ -1264,7 +1264,10 @@
       "infoSpot": "Infopaikat",
       "stopLabel": "Pysäkkitunnukset",
       "busNetwork": "Bussiverkko",
-      "tramNetwork": "Raitiotieverkko"
+      "tramNetwork": "Raitiotieverkko",
+      "metroNetwork": "Metroverkko",
+      "trainNetwork": "Junaverkko",
+      "ferryNetwork": "Lauttaverkko"
     }
   },
   "search": {

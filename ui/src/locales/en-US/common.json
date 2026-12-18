@@ -1264,7 +1264,10 @@
       "infoSpot": "Info spots",
       "stopLabel": "Stop labels",
       "busNetwork": "Bus network",
-      "tramNetwork": "Tram network"
+      "tramNetwork": "Tram network",
+      "metroNetwork": "Metro network",
+      "trainNetwork": "Train network",
+      "ferryNetwork": "Ferry network"
     }
   },
   "search": {
