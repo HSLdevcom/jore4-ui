@@ -12,7 +12,6 @@ export * from './SubstituteDaySettingsPage';
 export * from './TimeRangeControl';
 export * from './TimetableVersionTableRow';
 export * from './TimetableVersionsPage';
-export * from './TimetablesMainPage';
 export * from './VehicleJourneyGroupInfo';
 export * from './VehicleScheduleDetailsPage';
 export * from './VehicleScheduleFrameBlocksView';

@@ -8,7 +8,6 @@ export * from './DepotStopForm';
 export * from './LineForm';
 export * from './OccasionalSubstitutePeriodForm';
 export * from './ObservationPeriodForm';
-export * from './PriorityCondition';
 export * from './PriorityForm';
 export * from './ReasonForChangeForm';
 export * from './RoutePropertiesForm';
