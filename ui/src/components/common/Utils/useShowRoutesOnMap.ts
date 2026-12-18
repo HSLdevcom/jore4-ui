@@ -2,13 +2,9 @@ import { gql, useApolloClient } from '@apollo/client';
 import type { LineString } from 'geojson';
 import merge from 'lodash/merge';
 import {
-  GetLineRouteShapeForMapDocument,
-  GetLineRouteShapeForMapQuery,
-  GetLineRouteShapeForMapQueryVariables,
   GetRouteMapParamsDocument,
   GetRouteMapParamsQuery,
   GetRouteMapParamsQueryVariables,
-  LineTableRowFragment,
   RouteMapParamsFragment,
 } from '../../../generated/graphql';
 import { useObservationDateQueryParam } from '../../../hooks';
@@ -161,37 +157,6 @@ export function useShowRoutesOnMap(observationDate: Temporal.PlainDate) {
     dispatch(setSelectedRouteIdAction(route.route_id));
   };
 
-  const showRoutesOnMapByLineLabel = async (line: LineTableRowFragment) => {
-    const { data } = await apollo.query<
-      GetLineRouteShapeForMapQuery,
-      GetLineRouteShapeForMapQueryVariables
-    >({
-      query: GetLineRouteShapeForMapDocument,
-      variables: { lineId: line.line_id },
-    });
-    const { latitude, longitude } = getRouteShapeFirstCoordinates(
-      data?.routes.at(0),
-    );
-
-    // Draft routes are filtered out by the "show situation on the selected
-    // date" mode, so it has to be turned off for draft lines.
-    const isDraft = line.priority === Priority.Draft;
-
-    showRoutesOnMap({
-      displayedRoute: {
-        lineLabel: line.label,
-      },
-      priorities: isDraft
-        ? [Priority.Draft]
-        : [Priority.Standard, ...temporaryPriorities],
-      showSelectedDaySituation: !isDraft,
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-      validityStart: line.validity_start!,
-      validityEnd: line.validity_end,
-      viewPort: latitude && longitude ? { latitude, longitude } : undefined,
-    });
-  };
-
   const showRouteOnMapById = (route: RouteMapParams) => {
     const { latitude, longitude } = getRouteShapeFirstCoordinates(route);
 
@@ -242,7 +207,6 @@ export function useShowRoutesOnMap(observationDate: Temporal.PlainDate) {
   };
 
   return {
-    showRoutesOnMapByLineLabel,
     showRouteOnMap,
     showRouteOnMapByID,
   };

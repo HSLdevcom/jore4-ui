@@ -18,7 +18,6 @@ const testIds = {
   mapOverlayHeader: 'LineRoutesOverlay::mapOverlayHeader',
   lineLink: 'LineRoutesOverlay::lineLink',
 };
-export const lineRoutesOverlayTestIds = testIds;
 
 type LineRoutesOverlayProps = {
   readonly className?: string;

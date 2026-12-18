@@ -29,7 +29,6 @@ const testIds = {
   visibilitySwitch: (label: string, direction: RouteDirectionEnum) =>
     `LineRouteRow::visibility::${label}-${direction}`,
 };
-export const lineRouteRowTestIds = testIds;
 
 type LineRouteRowProps = {
   readonly route: DisplayedRouteFragment;

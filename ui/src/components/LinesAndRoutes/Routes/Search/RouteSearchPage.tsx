@@ -3,7 +3,6 @@ import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { defaultPagingInfo } from '../../../../types';
 import { PageTitle } from '../../../common/Jore';
-import { RouteLineTableRowVariant } from '../../../common/Jore/RouteLineSearch';
 import { Container, Row, Visible } from '../../../common/LayoutComponents';
 import { defaultNoneSelectedResultSelection } from '../../../common/Search/ResultSelection';
 import {
@@ -37,13 +36,11 @@ function determineDisplayInformation(
     case RouteSearchTarget.TIMETABLES:
       return {
         title: t(($) => $.timetables.timetables),
-        rowVariant: RouteLineTableRowVariant.Timetables,
       };
     case RouteSearchTarget.ROUTE:
     default:
       return {
         title: t(($) => $.routes.routes),
-        rowVariant: RouteLineTableRowVariant.RoutesAndLines,
       };
   }
 }

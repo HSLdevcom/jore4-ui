@@ -1,6 +1,5 @@
 import { UnknownAction, combineReducers } from '@reduxjs/toolkit';
 import { errorModalReducer } from './slices/errorModal';
-import { exportReducer } from './slices/export';
 import { loaderReducer } from './slices/loader';
 import { mapDepotStopEditorReducer } from './slices/mapDepotStopEditor';
 import { mapFilterReducer } from './slices/mapFilter';
@@ -15,7 +14,6 @@ import { timetableVersionPanelReducer } from './slices/timetableVersionPanel';
 import { loginFailedAction, userReducer } from './slices/user';
 
 const appReducer = combineReducers({
-  export: exportReducer,
   loader: loaderReducer,
   mapStopAreaEditor: mapStopAreaEditorReducer,
   mapStopEditor: mapStopEditorReducer,
