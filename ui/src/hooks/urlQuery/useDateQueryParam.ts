@@ -13,6 +13,8 @@ type Props = {
  * of this query parameter can be set to false if you don't want to initialize it.
  * TODO: This is currently partly copypasted from useObservationDateQueryParam, and
  * these could maybe be combined at least from some parts.
+ *
+ * @deprecated Please use {@link import('../../components/common/Utils/typedRouterState').useTypedRouterState useTypedRouterState} instead.
  */
 export function useDateQueryParam({
   initialize = true,

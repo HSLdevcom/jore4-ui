@@ -2,8 +2,6 @@ import { produce } from 'immer';
 import qs from 'qs';
 import { useCallback, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { ReusableComponentsVehicleModeEnum } from '../../generated/graphql';
-import { Priority } from '../../types/enums';
 import { parseDate } from '../../utils/time';
 
 export enum QueryParameterName {
@@ -18,7 +16,6 @@ export enum QueryParameterName {
   DayType = 'dayType',
   StartDate = 'startDate',
   EndDate = 'endDate',
-  // eslint-disable-next-line @typescript-eslint/no-shadow
   Priority = 'priority',
   ReturnTo = 'returnTo',
 }
@@ -35,17 +32,8 @@ export type QueryParameterTypes =
 type ParameterWriteOptions = { replace?: boolean };
 
 /**
- * Maps the query parameters into QueryParameter<QueryParameterTypes> for
- * setMultipleParametersToUrlQuery function.
+ * @deprecated Please use {@link import('../../components/common/Utils/typedRouterState').useTypedRouterState useTypedRouterState} instead.
  */
-export function mapObjectToQueryParameterObjects<
-  T extends Record<string, QueryParameterTypes>,
->(queryStringParameters: T): QueryParameter<QueryParameterTypes>[] {
-  return Object.entries(queryStringParameters).map(([key, value]) => {
-    return { paramName: key, value };
-  });
-}
-
 export function useUrlQuery() {
   const { search: query, state: routerState } = useLocation();
   const queryParams = useMemo(
@@ -92,19 +80,6 @@ export function useUrlQuery() {
     const queryString = qs.stringify(updatedUrlQuery);
 
     setQueryString(queryString, replace);
-  };
-
-  /** Sets boolean parameter to URL query
-   * replace flag can be given to replace the earlier url query instead
-   * of pushing it. This affects how the back button or history.back() works.
-   * If the history is replaced, it means that back button will not go to the
-   * url which was replaced, but rather the one before it.
-   */
-  const setBooleanToUrlQuery = (
-    { paramName, value }: QueryParameter<boolean>,
-    { replace }: ParameterWriteOptions = {},
-  ) => {
-    setToUrlQuery({ paramName, value: value.toString(), replace });
   };
 
   /** Sets date parameter to URL query as ISO Date
@@ -183,45 +158,6 @@ export function useUrlQuery() {
       ?.filter((item) => item !== '');
   };
 
-  /** Returns a query parameter in Priority array type */
-  const getPriorityArrayFromUrlQuery = (
-    paramName: string,
-  ): Priority[] | undefined => {
-    return getArrayFromUrlQuery(paramName)
-      ?.map((p) => parseInt(p, 10))
-      ?.filter((p) => Object.values(Priority).includes(p));
-  };
-
-  /** Returns a query parameter in TransportMode array type */
-  const getTransportModeArrayFromUrlQuery = (
-    paramName: string,
-  ): ReusableComponentsVehicleModeEnum[] | undefined => {
-    const arr = getArrayFromUrlQuery(paramName);
-    if (arr && arr.length === 1 && arr[0] === 'all') {
-      return undefined;
-    }
-
-    return arr
-      ?.map((p) => p as ReusableComponentsVehicleModeEnum)
-      ?.filter((p) =>
-        Object.values(ReusableComponentsVehicleModeEnum).includes(p),
-      );
-  };
-
-  /** Returns a query parameter as given enum if exists,
-   * otherwise returns undefined
-   */
-  const getEnumFromUrlQuery = <T extends object>(
-    paramName: string,
-    enumType: T,
-  ): T[keyof T] | undefined => {
-    const paramValue = queryParams[paramName] as T[keyof T];
-
-    return Object.values(enumType).includes(paramValue)
-      ? paramValue
-      : undefined;
-  };
-
   /** Returns a query parameter in string type */
   const getStringParamFromUrlQuery = (paramName: string) => {
     return queryParams[paramName] as string | undefined;
@@ -241,22 +177,6 @@ export function useUrlQuery() {
     },
     [queryParams],
   );
-
-  /** Returns float query parameter if exists, otherwise returns null */
-  const getFloatParamFromUrlQuery = (paramName: string) => {
-    return queryParams[paramName]
-      ? parseFloat(queryParams[paramName] as string)
-      : null;
-  };
-
-  const getEnumArrayFromUrlQuery = <T extends object>(
-    paramName: string,
-    enumType: T,
-  ): T[keyof T][] | undefined => {
-    return getArrayFromUrlQuery(paramName)
-      ?.filter((s) => s && Object.values(enumType).includes(s))
-      .map((s) => s as T[keyof T]);
-  };
 
   /** Deletes parameter from URL query
    * replace flag can be given to replace the earlier url query instead
@@ -307,18 +227,12 @@ export function useUrlQuery() {
   return {
     queryParams,
     setToUrlQuery,
-    setBooleanToUrlQuery,
     setDateTimeToUrlQuery,
     setArrayToUrlQuery,
     getArrayFromUrlQuery,
-    getEnumArrayFromUrlQuery,
-    getPriorityArrayFromUrlQuery,
-    getTransportModeArrayFromUrlQuery,
-    getEnumFromUrlQuery,
     getStringParamFromUrlQuery,
     getBooleanParamFromUrlQuery,
     getDateTimeFromUrlQuery,
-    getFloatParamFromUrlQuery,
     setMultipleParametersToUrlQuery,
     deleteFromUrlQuery,
     deleteMultipleFromUrlQuery,

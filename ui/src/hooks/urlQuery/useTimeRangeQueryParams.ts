@@ -4,6 +4,9 @@ import { showWarningToast } from '../../utils/toastService';
 import { useDateQueryParam } from './useDateQueryParam';
 import { QueryParameterName, useUrlQuery } from './useUrlQuery';
 
+/**
+ * @deprecated Please use {@link import('../../components/common/Utils/typedRouterState').useTypedRouterState useTypedRouterState} instead.
+ */
 export function useTimeRangeQueryParams() {
   const { t } = useTranslation();
   const { setMultipleParametersToUrlQuery } = useUrlQuery();

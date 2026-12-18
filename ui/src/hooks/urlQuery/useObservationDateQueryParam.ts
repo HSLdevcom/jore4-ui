@@ -12,6 +12,8 @@ type Props = {
 /**
  * Query parameter hook for setting and getting observationDate. Initialization
  * of this query parameter can be set to false if you don't want to initialize it.
+ *
+ * @deprecated Please use {@link import('../../components/common/Utils/typedRouterState').useTypedRouterState useTypedRouterState} instead.
  */
 export function useObservationDateQueryParam(
   { initialize }: Props = { initialize: true },
