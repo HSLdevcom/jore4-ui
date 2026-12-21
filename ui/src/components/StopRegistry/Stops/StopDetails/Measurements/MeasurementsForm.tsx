@@ -1,3 +1,4 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { ForwardRefRenderFunction, forwardRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -19,7 +20,7 @@ import {
   EnumDropdown,
   NullableBooleanDropdown,
 } from '../../../../common/Dropdowns';
-import { FormActionButtons, typedZodResolver } from '../../../../common/Forms';
+import { FormActionButtons } from '../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../common/Forms/NavigationBlocker';
 import { InputElement, InputField } from '../../../../common/Inputs';
 import {
@@ -82,7 +83,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
     MeasurementsFormOutputState
   >({
     defaultValues,
-    resolver: typedZodResolver(measurementsFormSchema),
+    resolver: zodResolver(measurementsFormSchema),
   });
   useDirtyFormBlockNavigation(methods.formState, 'MeasurementsForm');
   const { handleSubmit } = methods;

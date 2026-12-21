@@ -1,3 +1,4 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import {
   ForwardRefRenderFunction,
   RefObject,
@@ -6,7 +7,7 @@ import {
   useRef,
 } from 'react';
 import { FormProvider, UseFormReturn, useForm } from 'react-hook-form';
-import { FormActionButtons, typedZodResolver } from '../../../../common/Forms';
+import { FormActionButtons } from '../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../common/Forms/NavigationBlocker';
 import {
   HorizontalSeparator,
@@ -64,7 +65,7 @@ const SheltersFormComponent: ForwardRefRenderFunction<
     SheltersFormOutputState
   > = useForm<SheltersFormInputState, unknown, SheltersFormOutputState>({
     defaultValues,
-    resolver: typedZodResolver(sheltersFormSchema),
+    resolver: zodResolver(sheltersFormSchema),
   });
   useDirtyFormBlockNavigation(methods.formState, 'SheltersForm');
 

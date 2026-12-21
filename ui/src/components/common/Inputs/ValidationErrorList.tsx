@@ -100,7 +100,7 @@ export const ValidationErrorList = <FormState extends FieldValues>({
           : t(($) => $.formValidation.tooBig);
       case 'custom':
         return translateErrorMessage(message);
-      case 'invalid_string':
+      case 'invalid_format':
         if (message === INVALID_EMAIL_MESSAGE) {
           return t(($) => $.formValidation.invalidEmail);
         }

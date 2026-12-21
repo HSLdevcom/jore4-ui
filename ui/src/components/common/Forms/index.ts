@@ -9,7 +9,6 @@ export * from './DateRange';
 export * from './PriorityForm';
 export * from './PriorityForm.schema';
 export * from './ReasonForChangeForm';
-export * from './typedZodResolver';
 export * from './utils';
 export * from './ValidityPeriodForm';
 export * from './ValidityPeriodForm.schema';

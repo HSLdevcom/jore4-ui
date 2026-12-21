@@ -6,7 +6,6 @@ import { z } from 'zod';
  */
 export type ObjectSchema = z.ZodType<
   Record<string, unknown>,
-  z.ZodTypeDef,
   Record<string, unknown>
 >;
 
@@ -36,12 +35,6 @@ function readTopLevelKeys(schema: unknown): ReadonlyArray<string> | null {
     if (typeof shape === 'object' && shape !== null) {
       return Object.keys(shape);
     }
-  }
-
-  // A refined schema (`refine` / `superRefine`) wraps its source schema.
-  if ('innerType' in schema && typeof schema.innerType === 'function') {
-    const inner: unknown = schema.innerType();
-    return readTopLevelKeys(inner);
   }
 
   return null;
@@ -74,5 +67,5 @@ export function buildFormDefaultValues<S extends ObjectSchema>(
     keys.map((key) => [key, undefined]),
   );
 
-  return { ...allKeysUndefined, ...values };
+  return { ...allKeysUndefined, ...values } as z.input<S>;
 }

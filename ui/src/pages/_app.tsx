@@ -2,6 +2,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import type { AppProps } from 'next/app';
 import { FC, PropsWithChildren, StrictMode, useEffect, useState } from 'react';
 import '../generated/fontello/css/hsl-icons.css';
+import '../components/common/Forms/zodDefaultMessages';
 import '../i18n';
 import '../styles/globals.css';
 

@@ -28,7 +28,7 @@ const keyValueSchema = z.object({
 
 export const stopFormSchema = z
   .object({
-    stopId: z.string().uuid().optional(), // for stops that are edited
+    stopId: z.string().guid().optional(), // for stops that are edited
     quayId: z.string().optional(), // for stops that are edited
     stopArea: stopModalStopAreaFormSchema.nullable(),
     vehicleMode: z
@@ -40,7 +40,7 @@ export const stopFormSchema = z
     longitude: requiredNumber.min(-180).max(180),
     locationFin: z.string().nullable().optional(),
     locationSwe: z.string().nullable().optional(),
-    timingPlaceId: z.string().uuid().nullable().optional(),
+    timingPlaceId: z.string().guid().nullable().optional(),
     keyValues: z.array(keyValueSchema).optional(),
   })
   .merge(reasonForChangeFormSchema)

@@ -1,4 +1,5 @@
 import { Field } from '@headlessui/react';
+import { zodResolver } from '@hookform/resolvers/zod';
 import {
   ForwardRefRenderFunction,
   forwardRef,
@@ -26,7 +27,6 @@ import {
   ChangeValidityForm,
   FormActionButtons,
   hasSavableDirtyFields,
-  typedZodResolver,
 } from '../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../common/Forms/NavigationBlocker';
 import { InputField } from '../../../../common/Inputs';
@@ -112,7 +112,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
 
   const methods = useForm<RouteFormInputState, unknown, RouteFormOutputState>({
     defaultValues,
-    resolver: typedZodResolver(routeFormSchema),
+    resolver: zodResolver(routeFormSchema),
   });
   useDirtyFormBlockNavigation(methods.formState, 'RoutePropertiesForm', {
     allowSearchChange: true, // Allow search change so that moving the map does not show the navigation blocked dialog

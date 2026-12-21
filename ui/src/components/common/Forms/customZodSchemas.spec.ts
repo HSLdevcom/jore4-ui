@@ -1,6 +1,8 @@
 // Characterisation tests of the shared zod helpers.
 import { z } from 'zod';
+import { Priority } from '../../../types/enums';
 import { AllOptionEnum, NullOptionEnum } from '../../../utils';
+import { stopVersionSchema } from '../../StopRegistry/Stops/StopDetails/StopVersion/Types/StopVersionFormState';
 import {
   createNullableEnum,
   localizedStringRequired,
@@ -212,5 +214,56 @@ describe('zEnumArrayWithAll', () => {
 
   test('rejects an unknown value', () => {
     expect(schema.safeParse(['c']).success).toBe(false);
+  });
+});
+
+describe('helpers used for a key that is absent from the input', () => {
+  test('nullableNumber leaves the key out', () => {
+    const result = z.object({ a: nullableNumber }).safeParse({});
+    expect(result.success).toBe(true);
+    expect(result.data).toEqual({});
+    expect(result.data).not.toHaveProperty('a', expect.anything());
+  });
+
+  test('nullableBoolean gives null', () => {
+    const result = z.object({ a: nullableBoolean }).safeParse({});
+    expect(result.success).toBe(true);
+    expect(result.data).toEqual({ a: null });
+  });
+
+  test('createNullableEnum gives null', () => {
+    const result = z
+      .object({ a: createNullableEnum<TestEnum>() })
+      .safeParse({});
+    expect(result.success).toBe(true);
+    expect(result.data).toEqual({ a: null });
+  });
+
+  test('nullablePositiveNumber leaves the key out', () => {
+    const result = z.object({ a: nullablePositiveNumber }).safeParse({});
+    expect(result.success).toBe(true);
+    expect(result.data).toEqual({});
+    expect(result.data).not.toHaveProperty('a', expect.anything());
+  });
+});
+
+describe('stopVersionSchema', () => {
+  const validInput = {
+    validityStart: '2026-01-31',
+    indefinite: true,
+    priority: Priority.Standard,
+  };
+
+  test('accepts valid input without validityRangeIsValidVirtualField', () => {
+    expect(stopVersionSchema.safeParse(validInput).success).toBe(true);
+  });
+
+  test('accepts valid input with an undefined validityRangeIsValidVirtualField', () => {
+    expect(
+      stopVersionSchema.safeParse({
+        ...validInput,
+        validityRangeIsValidVirtualField: undefined,
+      }).success,
+    ).toBe(true);
   });
 });

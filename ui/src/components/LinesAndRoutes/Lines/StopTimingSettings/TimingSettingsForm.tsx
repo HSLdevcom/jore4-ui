@@ -16,7 +16,7 @@ export const schema = z.object({
   isUsedAsTimingPoint: z.boolean(),
   isRegulatedTimingPoint: z.boolean(),
   isLoadingTimeAllowed: z.boolean(),
-  timingPlaceId: z.string().uuid().nullable(),
+  timingPlaceId: z.string().guid().nullable(),
 });
 
 export type FormInputState = z.input<typeof schema>;

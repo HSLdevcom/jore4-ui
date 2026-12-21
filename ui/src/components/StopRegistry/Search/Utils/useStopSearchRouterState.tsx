@@ -1,6 +1,6 @@
 import identity from 'lodash/identity';
 import { FC, PropsWithChildren, createContext, useContext } from 'react';
-import { ZodArray, ZodTypeAny, z } from 'zod';
+import { z } from 'zod';
 import { AllOptionEnum, NullOptionEnum } from '../../../../utils';
 import {
   SearchPageUrlFlatState,
@@ -107,10 +107,9 @@ function cleanupEnumArrayWithAllAndNullOptions<Enum>(
   return values;
 }
 
-function parseZodEnumArrayWithAllAndNullOptions<
-  EnumT extends ZodTypeAny,
-  Parser extends ZodArray<EnumT>,
->(parser: Parser): (value: string) => z.output<Parser> {
+function parseZodEnumArrayWithAllAndNullOptions<Enum>(
+  parser: z.ZodType<Array<Enum | AllOptionEnum | NullOptionEnum>>,
+): (value: string) => Array<Enum | AllOptionEnum | NullOptionEnum> {
   return parseZodEnumArray(parser, cleanupEnumArrayWithAllAndNullOptions);
 }
 

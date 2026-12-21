@@ -10,7 +10,7 @@ export const stopVersionSchema = z
   .object({})
   .merge(reasonForChangeFormSchema)
   .merge(validityPeriodFormSchema)
-  .merge(z.object({ validityRangeIsValidVirtualField: z.void() }))
+  .merge(z.object({ validityRangeIsValidVirtualField: z.void().optional() }))
   .merge(priorityFormSchema)
   .superRefine(refineValidityPeriodSchema);
 

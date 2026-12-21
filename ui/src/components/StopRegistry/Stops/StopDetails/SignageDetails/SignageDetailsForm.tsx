@@ -1,10 +1,11 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { ForwardRefRenderFunction, forwardRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StopPlaceSignType } from '../../../../../types/stop-registry';
 import { mapStopPlaceSignTypeToUiName } from '../../../../../utils/i18n';
 import { EnumDropdown } from '../../../../common/Dropdowns';
-import { FormActionButtons, typedZodResolver } from '../../../../common/Forms';
+import { FormActionButtons } from '../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../common/Forms/NavigationBlocker';
 import { InputElement, InputField } from '../../../../common/Inputs';
 import { Column, Row } from '../../../../common/LayoutComponents';
@@ -41,7 +42,7 @@ const SignageDetailsFormComponent: ForwardRefRenderFunction<
     SignageDetailsFormOutputState
   >({
     defaultValues,
-    resolver: typedZodResolver(signageDetailsFormSchema),
+    resolver: zodResolver(signageDetailsFormSchema),
   });
   useDirtyFormBlockNavigation(methods.formState, 'SignageDetailsForm');
   const { handleSubmit } = methods;

@@ -1,11 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { ForwardRefRenderFunction, forwardRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { InfoSpotDetailsFragment } from '../../../../../../../generated/graphql';
 import { EnrichedParentStopPlace } from '../../../../../../../types';
-import {
-  FormActionButtons,
-  typedZodResolver,
-} from '../../../../../../common/Forms';
+import { FormActionButtons } from '../../../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../../../common/Forms/NavigationBlocker';
 import {
   TerminalInfoSpotFormInputState,
@@ -51,7 +49,7 @@ const TerminalInfoSpotsFormComponent: ForwardRefRenderFunction<
     TerminalInfoSpotFormOutputState
   >({
     defaultValues,
-    resolver: typedZodResolver(terminalInfoSpotSchema),
+    resolver: zodResolver(terminalInfoSpotSchema),
   });
   const { setValue, getValues, handleSubmit, formState } = methods;
   useDirtyFormBlockNavigation(formState, 'TerminalInfoSpotsForm');

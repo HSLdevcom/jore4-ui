@@ -1,5 +1,5 @@
 import omit from 'lodash/omit';
-import { EnumLike, z } from 'zod';
+import { z } from 'zod';
 import {
   StopRegistryShelterElectricity,
   StopRegistryShelterType,
@@ -29,7 +29,9 @@ function zMunicipalityEnumArray() {
   return z.array(z.union([municipalityEnum, allEnum]));
 }
 
-function zEnumArrayWithAllAndNull<Elements extends EnumLike>(values: Elements) {
+function zEnumArrayWithAllAndNull<Elements extends z.core.util.EnumLike>(
+  values: Elements,
+) {
   return z.array(z.union([z.nativeEnum(values), allEnum, nullEnum]));
 }
 

@@ -1,4 +1,4 @@
-import { ZodArray, ZodTypeAny, z } from 'zod';
+import { z } from 'zod';
 import { knownPriorityValues } from '../../../../types/enums';
 import { AllOptionEnum } from '../../../../utils';
 
@@ -106,13 +106,10 @@ function cleanupEnumArrayWithAllOption<Enum>(
   return [AllOptionEnum.All];
 }
 
-export function parseZodEnumArray<
-  EnumT extends ZodTypeAny,
-  Parser extends ZodArray<EnumT>,
->(
-  parser: Parser,
-  cleanerFn: (dirty: z.output<Parser>) => z.output<Parser>,
-): (value: string) => z.output<Parser> {
+export function parseZodEnumArray<Element>(
+  parser: z.ZodType<Array<Element>>,
+  cleanerFn: (dirty: Array<Element>) => Array<Element>,
+): (value: string) => Array<Element> {
   return (value) => {
     const splut = splitString(value);
     const parsed = parser.parse(splut);
@@ -120,9 +117,8 @@ export function parseZodEnumArray<
   };
 }
 
-export function parseZodEnumArrayWithAllOption<
-  EnumT extends ZodTypeAny,
-  Parser extends ZodArray<EnumT>,
->(parser: Parser): (value: string) => z.output<Parser> {
+export function parseZodEnumArrayWithAllOption<Enum>(
+  parser: z.ZodType<Array<Enum | AllOptionEnum>>,
+): (value: string) => Array<Enum | AllOptionEnum> {
   return parseZodEnumArray(parser, cleanupEnumArrayWithAllOption);
 }

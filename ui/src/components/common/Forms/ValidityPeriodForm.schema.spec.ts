@@ -6,7 +6,7 @@ import {
 
 const schema = validityPeriodFormSchema.superRefine(refineValidityPeriodSchema);
 
-type Issue = { path: Array<string | number>; message: string };
+type Issue = { path: PropertyKey[]; message: string };
 
 function issuesOf(value: unknown): Array<Issue> {
   const result = schema.safeParse(value);

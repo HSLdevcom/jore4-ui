@@ -29,7 +29,7 @@ export const schema = z
       .optional()
       .nullable(),
     elyNumber: z.string(),
-    timingPlaceId: z.string().uuid().nullable(),
+    timingPlaceId: z.string().guid().nullable(),
     stopState: z.nativeEnum(StopPlaceState),
   })
   .merge(reasonForChangeFormSchema);

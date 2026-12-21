@@ -1,3 +1,4 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { ForwardRefRenderFunction, forwardRef, useMemo } from 'react';
 import { FormProvider, useController, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -17,7 +18,6 @@ import { mapToISODate } from '../../../../../../../utils/time';
 import {
   FormActionButtons,
   buildFormDefaultValues,
-  typedZodResolver,
 } from '../../../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../../../common/Forms/NavigationBlocker';
 import { InputField, InputLabel } from '../../../../../../common/Inputs';
@@ -139,7 +139,7 @@ const TerminalLocationDetailsEditImpl: ForwardRefRenderFunction<
     TerminalLocationDetailsFormOutputState
   >({
     defaultValues,
-    resolver: typedZodResolver(terminalLocationDetailsFormSchema),
+    resolver: zodResolver(terminalLocationDetailsFormSchema),
   });
   useDirtyFormBlockNavigation(methods.formState, 'LocationDetailsEdit');
   const { handleSubmit } = methods;

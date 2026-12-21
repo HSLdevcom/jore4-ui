@@ -8,6 +8,7 @@ import {
   mockResizeObserver,
 } from 'jsdom-testing-mocks';
 import 'cross-fetch/polyfill';
+import './src/components/common/Forms/zodDefaultMessages';
 
 import { TextEncoder, TextDecoder } from 'node:util';
 

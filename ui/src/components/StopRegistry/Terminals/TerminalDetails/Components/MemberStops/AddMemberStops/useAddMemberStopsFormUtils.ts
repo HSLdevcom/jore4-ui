@@ -1,3 +1,4 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -15,10 +16,7 @@ import {
   showSuccessToast,
 } from '../../../../../../../utils';
 import { mapToISODate } from '../../../../../../../utils/time';
-import {
-  buildFormDefaultValues,
-  typedZodResolver,
-} from '../../../../../../common/Forms';
+import { buildFormDefaultValues } from '../../../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../../../common/Forms/NavigationBlocker';
 import { SelectedStopOutput } from '../../../../../Components/SelectMemberStops/common';
 import { useEditMembersOfTerminal } from '../../../../Common';
@@ -86,7 +84,7 @@ export function useAddMemberStopsFormUtils(terminal: EnrichedParentStopPlace) {
     TerminalAddStopsFormOutputState
   >({
     defaultValues,
-    resolver: typedZodResolver(terminalAddStopsFormSchema),
+    resolver: zodResolver(terminalAddStopsFormSchema),
   });
 
   useDirtyFormBlockNavigation(methods.formState, 'TerminalMemberStopsForm');

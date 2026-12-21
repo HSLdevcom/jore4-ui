@@ -6,18 +6,25 @@ import { z } from 'zod';
 import fiCommon from '../../../locales/fi-FI/common.json';
 import { render, screen, waitFor } from '../../../utils/test-utils';
 import {
+  requiredDate,
   requiredInterval,
   requiredNumber,
   requiredString,
+  requiredUuid,
 } from '../Forms/customZodSchemas';
 import { ValidationErrorList } from './ValidationErrorList';
+
+enum TestEnum {
+  A = 'a',
+  B = 'b',
+}
 
 const fv = fiCommon.formValidation as Record<string, string>;
 
 type Values = Record<string, unknown>;
 
 const TestForm: FC<{
-  readonly schema: z.ZodTypeAny;
+  readonly schema: z.ZodType<Values, Values>;
   readonly values: Values;
   readonly onSubmit?: () => void;
 }> = ({ schema, values, onSubmit = () => undefined }) => {
@@ -160,5 +167,47 @@ describe('ValidationErrorList', () => {
   test('shows a message without a "<type>: " prefix for a failing field', async () => {
     const text = await submitAndGetMessage(z.string().min(3), 'a');
     expect(text).not.toMatch(/^[a-z_]+: /);
+  });
+
+  test.each([
+    ['z.string()', z.string()],
+    ['requiredString', requiredString],
+    ['z.number()', z.number()],
+    ['z.boolean()', z.boolean()],
+    ['z.nativeEnum()', z.nativeEnum(TestEnum)],
+    ['z.array(z.string())', z.array(z.string())],
+    ['z.object()', z.object({ inner: z.string() })],
+  ])('shows required for an undefined value of %s', async (_name, shape) => {
+    expect(await submitAndGetMessage(shape, undefined)).toBe(fv.required);
+  });
+
+  test('shows the zod default text for z.array().min(1) without a message', async () => {
+    expect(await submitAndGetMessage(z.array(z.string()).min(1), [])).toBe(
+      'Array must contain at least 1 element(s)',
+    );
+  });
+
+  test('shows Invalid for requiredDate with a string that is no date', async () => {
+    expect(await submitAndGetMessage(requiredDate, 'not a date')).toBe(
+      'Invalid',
+    );
+  });
+
+  test('shows Invalid uuid for requiredUuid with a non-UUID string', async () => {
+    expect(await submitAndGetMessage(requiredUuid, 'abc')).toBe('Invalid uuid');
+  });
+
+  test.each([
+    ['z.array().min(1)', z.array(z.string()).min(1), []],
+    ['requiredDate', requiredDate, 'not a date'],
+    ['requiredUuid', requiredUuid, 'abc'],
+  ])('shows no "<type>: " prefix for %s', async (_name, shape, value) => {
+    expect(await submitAndGetMessage(shape, value)).not.toMatch(/^[a-z_]+: /);
+  });
+
+  test('a message given in the schema wins over the default text', async () => {
+    expect(
+      await submitAndGetMessage(z.number().min(5, 'nameValueTooLong'), 1),
+    ).toBe(fv.nameValueTooLong);
   });
 });

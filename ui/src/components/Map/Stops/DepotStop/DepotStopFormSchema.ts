@@ -11,7 +11,7 @@ export const depotStopFormSchema = z
     label: requiredString,
     latitude: requiredNumber.min(-180).max(180),
     longitude: requiredNumber.min(-180).max(180),
-    timingPlaceId: z.string().uuid().nullable().optional(),
+    timingPlaceId: z.string().guid().nullable().optional(),
   })
   .merge(validityPeriodFormSchema)
   .superRefine(refineValidityPeriodSchema);

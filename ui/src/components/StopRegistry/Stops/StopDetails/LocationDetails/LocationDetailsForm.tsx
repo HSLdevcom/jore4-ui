@@ -1,3 +1,4 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { ForwardRefRenderFunction, forwardRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -8,7 +9,6 @@ import { EnumDropdown } from '../../../../common/Dropdowns';
 import {
   FormActionButtons,
   ReasonForChangeForm,
-  typedZodResolver,
 } from '../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../common/Forms/NavigationBlocker';
 import { InputField, InputLabel } from '../../../../common/Inputs';
@@ -63,7 +63,7 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
     LocationDetailsFormOutputState
   >({
     defaultValues,
-    resolver: typedZodResolver(locationDetailsFormSchema),
+    resolver: zodResolver(locationDetailsFormSchema),
   });
   useDirtyFormBlockNavigation(methods.formState, 'LocationDetailsForm');
   const { handleSubmit } = methods;

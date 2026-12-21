@@ -1,4 +1,4 @@
-import { EnumLike, z } from 'zod';
+import { z } from 'zod';
 import {
   AllOptionEnum,
   NullOptionEnum,
@@ -16,10 +16,10 @@ export const requiredString = z.string().min(1, REQUIRED_FIELD_ERROR_MESSAGE);
  * accept the value as a number.
  */
 export const requiredNumber = z.number({
-  invalid_type_error: REQUIRED_FIELD_ERROR_MESSAGE,
+  error: REQUIRED_FIELD_ERROR_MESSAGE,
 });
 
-export const requiredUuid = requiredString.uuid();
+export const requiredUuid = requiredString.guid();
 
 export const localizedStringRequired = z.object({
   fi_FI: requiredString,
@@ -42,30 +42,39 @@ export const localizedStringOptional = z.object({
 // Therefore we cannot use z.number, because it would always fail with
 // "Expected number, received nan"
 // As a workaround just map all values that are not numbers to null
-export const nullableNumber = z.any().transform((value): number | null => {
-  return Number.isNaN(value) ? null : value;
-});
+export const nullableNumber = z
+  .any()
+  .optional()
+  .transform((value): number | null => {
+    return Number.isNaN(value) ? null : value;
+  });
 
 // A helper to create zod enums for fields that accept booleans + null.
 // Intended to be used with `NullableBooleanDropdown`.
-export const nullableBoolean = z.any().transform((value): boolean | null => {
-  if (value === true || value === 'true') {
-    return true;
-  }
-  if (value === false || value === 'false') {
-    return false;
-  }
-  return null;
-});
+export const nullableBoolean = z
+  .any()
+  .optional()
+  .transform((value): boolean | null => {
+    if (value === true || value === 'true') {
+      return true;
+    }
+    if (value === false || value === 'false') {
+      return false;
+    }
+    return null;
+  });
 
 // A helper to create zod fields that accept an enum + a null value.
 export function createNullableEnum<T>() {
-  return z.any().transform((value): T | NullOptionEnum | null => {
-    if (!value || value === NullOptionEnum.Null) {
-      return null;
-    }
-    return value as T;
-  });
+  return z
+    .any()
+    .optional()
+    .transform((value): T | NullOptionEnum | null => {
+      if (!value || value === NullOptionEnum.Null) {
+        return null;
+      }
+      return value as T;
+    });
 }
 
 export const requiredDate = requiredString.regex(/[0-9]{4}-[0-9]{2}-[0-9]{2}/);
@@ -81,6 +90,7 @@ export const requiredInterval = requiredString.regex(
 
 export const nullablePositiveNumber = z
   .any()
+  .optional()
   .transform((value, ctx): number | null => {
     if (Number.isInteger(value)) {
       if (value < 0) {
@@ -88,7 +98,7 @@ export const nullablePositiveNumber = z
           code: z.ZodIssueCode.too_small,
           minimum: 0,
           inclusive: true,
-          type: 'number',
+          origin: 'number',
         });
       }
     }
@@ -97,12 +107,16 @@ export const nullablePositiveNumber = z
 
 export const instanceOfPlainDate = z.instanceof(Temporal.PlainDate);
 
-export function zEnumArray<Elements extends EnumLike>(values: Elements) {
+export function zEnumArray<Elements extends z.core.util.EnumLike>(
+  values: Elements,
+) {
   return z.array(z.nativeEnum(values));
 }
 
 export const allEnum = z.nativeEnum(AllOptionEnum);
 
-export function zEnumArrayWithAll<Elements extends EnumLike>(values: Elements) {
+export function zEnumArrayWithAll<Elements extends z.core.util.EnumLike>(
+  values: Elements,
+) {
   return z.array(z.union([z.nativeEnum(values), allEnum]));
 }
