@@ -1,4 +1,3 @@
-import { zodResolver } from '@hookform/resolvers/zod';
 import { ForwardRefRenderFunction, forwardRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -20,7 +19,7 @@ import {
   EnumDropdown,
   NullableBooleanDropdown,
 } from '../../../../common/Dropdowns';
-import { FormActionButtons } from '../../../../common/Forms';
+import { FormActionButtons, typedZodResolver } from '../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../common/Forms/NavigationBlocker';
 import { InputElement, InputField } from '../../../../common/Inputs';
 import {
@@ -77,9 +76,13 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
   MeasurementsFormComponentProps
 > = ({ className, defaultValues, onSubmit, onCancel, testIdPrefix }, ref) => {
   const { t } = useTranslation();
-  const methods = useForm<MeasurementsFormOutputState>({
+  const methods = useForm<
+    MeasurementsFormInputState,
+    unknown,
+    MeasurementsFormOutputState
+  >({
     defaultValues,
-    resolver: zodResolver(measurementsFormSchema),
+    resolver: typedZodResolver(measurementsFormSchema),
   });
   useDirtyFormBlockNavigation(methods.formState, 'MeasurementsForm');
   const { handleSubmit } = methods;
@@ -94,7 +97,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
       >
         <Column className="gap-4">
           <Row className="flex-wrap items-end gap-4">
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               translationPrefix="stopDetails.measurements"
               fieldPath="stopType"
               testId={testIds.stopType}
@@ -111,7 +114,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
                 />
               )}
             />
-            <InputField<MeasurementsFormOutputState, boolean | null>
+            <InputField<MeasurementsFormInputState, boolean | null>
               translationPrefix="stopDetails.measurements"
               fieldPath="curvedStop"
               testId={testIds.curvedStop}
@@ -124,7 +127,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
                 />
               )}
             />
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               translationPrefix="stopDetails.measurements"
               fieldPath="shelterType"
               testId={testIds.shelterType}
@@ -141,7 +144,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
                 />
               )}
             />
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               type="number"
               translationPrefix="stopDetails.measurements"
               min={0}
@@ -151,7 +154,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               inputClassName="w-20"
               testId={testIds.shelterLaneDistance}
             />
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               type="number"
               translationPrefix="stopDetails.measurements"
               min={0}
@@ -163,7 +166,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
             />
           </Row>
           <Row className="flex-wrap items-end gap-4">
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               type="number"
               translationPrefix="stopDetails.measurements"
               step="any"
@@ -172,7 +175,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               inputClassName="w-20"
               testId={testIds.stopAreaSideSlope}
             />
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               type="number"
               translationPrefix="stopDetails.measurements"
               min={0}
@@ -182,7 +185,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               inputClassName="w-20"
               testId={testIds.stopAreaLengthwiseSlope}
             />
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               type="number"
               translationPrefix="stopDetails.measurements"
               min={0}
@@ -192,7 +195,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               inputClassName="w-20"
               testId={testIds.structureLaneDistance}
             />
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               type="number"
               translationPrefix="stopDetails.measurements"
               min={0}
@@ -202,7 +205,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               inputClassName="w-20"
               testId={testIds.stopElevationFromRailTop}
             />
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               type="number"
               translationPrefix="stopDetails.measurements"
               min={0}
@@ -212,7 +215,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               inputClassName="w-20"
               testId={testIds.stopElevationFromSidewalk}
             />
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               type="number"
               translationPrefix="stopDetails.measurements"
               min={0}
@@ -223,7 +226,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
             />
           </Row>
           <Row className="flex-wrap items-end gap-4">
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               type="number"
               translationPrefix="stopDetails.measurements"
               min={0}
@@ -233,7 +236,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               inputClassName="w-20"
               testId={testIds.curbDriveSideOfRailDistance}
             />
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               type="number"
               translationPrefix="stopDetails.measurements"
               step="any"
@@ -242,7 +245,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               inputClassName="w-20"
               testId={testIds.endRampSlope}
             />
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               type="number"
               translationPrefix="stopDetails.measurements"
               min={0}
@@ -252,7 +255,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               inputClassName="w-20"
               testId={testIds.serviceAreaWidth}
             />
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               type="number"
               translationPrefix="stopDetails.measurements"
               min={0}
@@ -262,7 +265,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               inputClassName="w-20"
               testId={testIds.serviceAreaLength}
             />
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               translationPrefix="stopDetails.measurements"
               fieldPath="pedestrianCrossingRampType"
               testId={testIds.pedestrianCrossingRampType}
@@ -282,7 +285,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
           </Row>
           <HorizontalSeparator />
           <Row className="flex-wrap items-end gap-4">
-            <InputField<MeasurementsFormOutputState, boolean | null>
+            <InputField<MeasurementsFormInputState, boolean | null>
               translationPrefix="stopDetails.measurements"
               fieldPath="stopAreaSurroundingsAccessible"
               testId={testIds.stopAreaSurroundingsAccessible}
@@ -300,7 +303,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
                 />
               )}
             />
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               translationPrefix="stopDetails.measurements"
               fieldPath="guidanceType"
               testId={testIds.guidanceType}
@@ -318,7 +321,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
                 />
               )}
             />
-            <InputField<MeasurementsFormOutputState>
+            <InputField<MeasurementsFormInputState>
               translationPrefix="stopDetails.measurements"
               fieldPath="mapType"
               testId={testIds.mapType}
@@ -342,7 +345,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               htmlFor="sidewalkAccessibleConnection"
               className="inline-flex font-normal"
             >
-              <InputElement<MeasurementsFormOutputState>
+              <InputElement<MeasurementsFormInputState>
                 type="checkbox"
                 id="sidewalkAccessibleConnection"
                 fieldPath="sidewalkAccessibleConnection"
@@ -357,7 +360,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               htmlFor="platformEdgeWarningArea"
               className="inline-flex font-normal"
             >
-              <InputElement<MeasurementsFormOutputState>
+              <InputElement<MeasurementsFormInputState>
                 type="checkbox"
                 id="platformEdgeWarningArea"
                 fieldPath="platformEdgeWarningArea"
@@ -367,7 +370,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               {t(($) => $.stopDetails.measurements.platformEdgeWarningArea)}
             </label>
             <label htmlFor="guidanceStripe" className="inline-flex font-normal">
-              <InputElement<MeasurementsFormOutputState>
+              <InputElement<MeasurementsFormInputState>
                 type="checkbox"
                 id="guidanceStripe"
                 fieldPath="guidanceStripe"
@@ -380,7 +383,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               htmlFor="serviceAreaStripes"
               className="inline-flex font-normal"
             >
-              <InputElement<MeasurementsFormOutputState>
+              <InputElement<MeasurementsFormInputState>
                 type="checkbox"
                 id="serviceAreaStripes"
                 fieldPath="serviceAreaStripes"
@@ -390,7 +393,7 @@ const MeasurementsFormComponent: ForwardRefRenderFunction<
               {t(($) => $.stopDetails.measurements.serviceAreaStripes)}
             </label>
             <label htmlFor="guidanceTiles" className="inline-flex font-normal">
-              <InputElement<MeasurementsFormOutputState>
+              <InputElement<MeasurementsFormInputState>
                 type="checkbox"
                 id="guidanceTiles"
                 fieldPath="guidanceTiles"

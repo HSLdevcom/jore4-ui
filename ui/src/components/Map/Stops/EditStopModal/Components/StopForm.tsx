@@ -303,7 +303,7 @@ const StopFormComponent: ForwardRefRenderFunction<
 ) => {
   const { t } = useTranslation();
 
-  const methods = useForm<StopFormInputState>({
+  const methods = useForm<StopFormInputState, unknown, StopFormOutputState>({
     defaultValues,
     resolver: zodResolver(stopFormSchema),
   });

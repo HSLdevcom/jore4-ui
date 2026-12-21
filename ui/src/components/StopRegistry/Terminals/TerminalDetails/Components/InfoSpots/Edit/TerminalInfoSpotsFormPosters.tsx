@@ -9,7 +9,7 @@ import {
   PurposeFormFragment,
   SizeFormFragment,
 } from '../../../../../Components/InfoSpots';
-import { TerminalInfoSpotFormOutputState } from '../Types';
+import { TerminalInfoSpotFormInputState } from '../Types';
 
 const testIds = {
   addInfoSpotPoster: 'TerminalInfoSpotFormFields::addInfoSpotPoster',
@@ -42,24 +42,24 @@ export const TerminalInfoSpotsFormPosters: FC<
   isLastPoster,
   totalPosters,
 }) => {
-  const { watch } = useFormContext<TerminalInfoSpotFormOutputState>();
+  const { watch } = useFormContext<TerminalInfoSpotFormInputState>();
   const toBeDeletedPoster = watch(`poster.${posterIndex}.toBeDeletedPoster`);
 
   return (
     <div data-testid={testIds.posterContainer}>
       <Row className="my-5 flex-wrap items-end gap-4 pr-5 pl-10">
-        <SizeFormFragment<TerminalInfoSpotFormOutputState>
+        <SizeFormFragment<TerminalInfoSpotFormInputState>
           titlePath="stopDetails.infoSpots.posterSize"
           sizeStatePath={`poster.${posterIndex}.size`}
           disabled={toBeDeletedPoster}
         />
 
-        <PurposeFormFragment<TerminalInfoSpotFormOutputState>
+        <PurposeFormFragment<TerminalInfoSpotFormInputState>
           purposeStatePath={`poster.${posterIndex}.label`}
           titlePath="stopDetails.infoSpots.posterPurpose"
           disabled={toBeDeletedPoster}
         />
-        <InputField<TerminalInfoSpotFormOutputState>
+        <InputField<TerminalInfoSpotFormInputState>
           type="text"
           translationPrefix="terminalDetails"
           fieldPath={`poster.${posterIndex}.lines`}

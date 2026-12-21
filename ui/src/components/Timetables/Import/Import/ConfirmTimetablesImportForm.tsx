@@ -48,7 +48,7 @@ export const ConfirmTimetablesImportForm: FC<
   const { t } = useTranslation();
   const formRef = useRef<ExplicitAny>(null);
 
-  const methods = useForm<FormInputState>({
+  const methods = useForm<FormInputState, unknown, FormOutputState>({
     defaultValues,
     resolver: zodResolver(timetablesImportFormSchema),
   });

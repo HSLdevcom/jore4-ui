@@ -17,7 +17,7 @@ import {
 import { InputField } from '../../../../../common/Inputs';
 import { Column, Row } from '../../../../../common/LayoutComponents';
 import {
-  InfoSpotsFormOutputState,
+  InfoSpotsFormInputState,
   PositionMoveControls,
   PosterOutputState,
   SizeFormFragment,
@@ -68,7 +68,7 @@ export const InfoSpotFormFields: FC<InfoSpotFormFieldsProps> = ({
   totalCount,
 }) => {
   const { register, watch, getValues, setValue, control } =
-    useFormContext<InfoSpotsFormOutputState>();
+    useFormContext<InfoSpotsFormInputState>();
   const toBeDeleted = watch(`infoSpots.${infoSpotIndex}.toBeDeleted`);
 
   const {
@@ -136,7 +136,7 @@ export const InfoSpotFormFields: FC<InfoSpotFormFieldsProps> = ({
           })}
         </span>
         <Row className="flex-wrap items-end gap-4 py-2.5">
-          <InputField<InfoSpotsFormOutputState>
+          <InputField<InfoSpotsFormInputState>
             type="text"
             translationPrefix="stopDetails"
             fieldPath={`infoSpots.${infoSpotIndex}.label`}
@@ -144,7 +144,7 @@ export const InfoSpotFormFields: FC<InfoSpotFormFieldsProps> = ({
             disabled={toBeDeleted}
           />
 
-          <InputField<InfoSpotsFormOutputState>
+          <InputField<InfoSpotsFormInputState>
             translationPrefix="stopDetails"
             fieldPath={`infoSpots.${infoSpotIndex}.intendedUser`}
             testId={testIds.intendedUser}
@@ -168,13 +168,13 @@ export const InfoSpotFormFields: FC<InfoSpotFormFieldsProps> = ({
             )}
           />
 
-          <SizeFormFragment<InfoSpotsFormOutputState>
+          <SizeFormFragment<InfoSpotsFormInputState>
             sizeStatePath={`infoSpots.${infoSpotIndex}.size`}
             titlePath="stopDetails.infoSpots.size"
             disabled={toBeDeleted}
           />
 
-          <InputField<InfoSpotsFormOutputState, boolean | null>
+          <InputField<InfoSpotsFormInputState, boolean | null>
             translationPrefix="stopDetails"
             fieldPath={`infoSpots.${infoSpotIndex}.backlight`}
             testId={testIds.backlight}
@@ -190,7 +190,7 @@ export const InfoSpotFormFields: FC<InfoSpotFormFieldsProps> = ({
           />
         </Row>
         <Row className="flex-wrap items-end gap-4 py-2.5 lg:flex-nowrap">
-          <InputField<InfoSpotsFormOutputState>
+          <InputField<InfoSpotsFormInputState>
             translationPrefix="stopDetails"
             fieldPath={`infoSpots.${infoSpotIndex}.zoneLabel`}
             testId={testIds.zoneLabel}
@@ -207,7 +207,7 @@ export const InfoSpotFormFields: FC<InfoSpotFormFieldsProps> = ({
             )}
           />
 
-          <InputField<InfoSpotsFormOutputState>
+          <InputField<InfoSpotsFormInputState>
             type="text"
             translationPrefix="stopDetails"
             fieldPath={`infoSpots.${infoSpotIndex}.railInformation`}
@@ -216,7 +216,7 @@ export const InfoSpotFormFields: FC<InfoSpotFormFieldsProps> = ({
             disabled={toBeDeleted}
           />
 
-          <InputField<InfoSpotsFormOutputState>
+          <InputField<InfoSpotsFormInputState>
             type="text"
             translationPrefix="stopDetails"
             fieldPath={`infoSpots.${infoSpotIndex}.floor`}
@@ -226,7 +226,7 @@ export const InfoSpotFormFields: FC<InfoSpotFormFieldsProps> = ({
           />
         </Row>
         <Column className="items-stretch gap-4 bg-background py-2.5">
-          <InputField<InfoSpotsFormOutputState>
+          <InputField<InfoSpotsFormInputState>
             type="text"
             translationPrefix="stopDetails"
             fieldPath={`infoSpots.${infoSpotIndex}.description.value`}

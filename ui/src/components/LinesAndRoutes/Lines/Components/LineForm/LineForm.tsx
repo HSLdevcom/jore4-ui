@@ -75,7 +75,7 @@ export const LineForm: FC<LineFormProps> = ({
   const formRef = useRef<ExplicitAny>(null);
   const { t } = useTranslation();
 
-  const methods = useForm<FormInputState>({
+  const methods = useForm<FormInputState, unknown, FormOutputState>({
     defaultValues,
     resolver: zodResolver(formSchema),
   });

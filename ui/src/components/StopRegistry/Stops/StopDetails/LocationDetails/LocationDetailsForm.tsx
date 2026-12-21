@@ -1,4 +1,3 @@
-import { zodResolver } from '@hookform/resolvers/zod';
 import { ForwardRefRenderFunction, forwardRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +8,7 @@ import { EnumDropdown } from '../../../../common/Dropdowns';
 import {
   FormActionButtons,
   ReasonForChangeForm,
+  typedZodResolver,
 } from '../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../common/Forms/NavigationBlocker';
 import { InputField, InputLabel } from '../../../../common/Inputs';
@@ -57,9 +57,13 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
 ) => {
   const { t } = useTranslation();
 
-  const methods = useForm<LocationDetailsFormOutputState>({
+  const methods = useForm<
+    LocationDetailsFormInputState,
+    unknown,
+    LocationDetailsFormOutputState
+  >({
     defaultValues,
-    resolver: zodResolver(locationDetailsFormSchema),
+    resolver: typedZodResolver(locationDetailsFormSchema),
   });
   useDirtyFormBlockNavigation(methods.formState, 'LocationDetailsForm');
   const { handleSubmit } = methods;
@@ -70,13 +74,13 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
         <LocationTerminalDetails stop={stop} />
         <FormColumn>
           <Row className="mt-5 flex-wrap gap-4">
-            <InputField<LocationDetailsFormOutputState>
+            <InputField<LocationDetailsFormInputState>
               type="text"
               translationPrefix="stopDetails.location"
               fieldPath="streetAddress"
               testId={testIds.streetAddress}
             />
-            <InputField<LocationDetailsFormOutputState>
+            <InputField<LocationDetailsFormInputState>
               type="text"
               inputClassName="w-24"
               translationPrefix="stopDetails.location"
@@ -127,7 +131,7 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
             </Column>
           </Row>
           <Row className="flex-wrap gap-4">
-            <InputField<LocationDetailsFormOutputState>
+            <InputField<LocationDetailsFormInputState>
               type="number"
               inputClassName="w-36"
               translationPrefix="stopDetails.location"
@@ -136,7 +140,7 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
               fieldPath="latitude"
               testId={testIds.latitude}
             />
-            <InputField<LocationDetailsFormOutputState>
+            <InputField<LocationDetailsFormInputState>
               type="number"
               inputClassName="w-36"
               translationPrefix="stopDetails.location"
@@ -144,7 +148,7 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
               fieldPath="longitude"
               testId={testIds.longitude}
             />
-            <InputField<LocationDetailsFormOutputState>
+            <InputField<LocationDetailsFormInputState>
               type="number"
               inputClassName="w-32"
               translationPrefix="stopDetails.location"
@@ -152,7 +156,7 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
               fieldPath="altitude"
               testId={testIds.altitude}
             />
-            <InputField<LocationDetailsFormOutputState>
+            <InputField<LocationDetailsFormInputState>
               type="number"
               inputClassName="w-32"
               translationPrefix="stopDetails.location.input"
@@ -163,13 +167,13 @@ const LocationDetailsFormComponent: ForwardRefRenderFunction<
           </Row>
           <HorizontalSeparator />
           <Row className="flex-wrap gap-4">
-            <InputField<LocationDetailsFormOutputState>
+            <InputField<LocationDetailsFormInputState>
               type="text"
               translationPrefix="stopDetails.location"
               fieldPath="platformNumber"
               testId={testIds.platformNumber}
             />
-            <InputField<LocationDetailsFormOutputState>
+            <InputField<LocationDetailsFormInputState>
               translationPrefix="stopDetails.location"
               fieldPath="signContentType"
               testId={testIds.signContentType}

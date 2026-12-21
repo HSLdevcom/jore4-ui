@@ -124,7 +124,11 @@ export function useCopyStopFormUtils(
 
   const defaultValues = useDefaultValues(originalStop);
 
-  const methods = useForm<StopVersionFormInputState>({
+  const methods = useForm<
+    StopVersionFormInputState,
+    unknown,
+    StopVersionFormOutputState
+  >({
     defaultValues,
     resolver: zodResolver(stopVersionSchema),
     mode: 'all',

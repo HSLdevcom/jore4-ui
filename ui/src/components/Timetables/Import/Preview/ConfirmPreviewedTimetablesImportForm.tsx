@@ -34,7 +34,7 @@ export const ConfirmPreviewedTimetablesImportFormComponent: ForwardRefRenderFunc
   },
   externalRef,
 ) => {
-  const methods = useForm<FormInputState>({
+  const methods = useForm<FormInputState, unknown, FormOutputState>({
     defaultValues,
     resolver: zodResolver(timetablesImportFormSchema),
   });

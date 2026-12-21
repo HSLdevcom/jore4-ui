@@ -59,7 +59,7 @@ export const TimingSettingsForm: FC<TimingSettingsFormProps> = ({
   const formRef = useRef<ExplicitAny>(null);
   const dispatch = useAppDispatch();
 
-  const methods = useForm<FormInputState>({
+  const methods = useForm<FormInputState, unknown, FormOutputState>({
     defaultValues,
     resolver: zodResolver(schema),
   });

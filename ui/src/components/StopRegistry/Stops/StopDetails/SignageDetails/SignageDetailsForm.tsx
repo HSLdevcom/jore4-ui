@@ -1,11 +1,10 @@
-import { zodResolver } from '@hookform/resolvers/zod';
 import { ForwardRefRenderFunction, forwardRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { StopPlaceSignType } from '../../../../../types/stop-registry';
 import { mapStopPlaceSignTypeToUiName } from '../../../../../utils/i18n';
 import { EnumDropdown } from '../../../../common/Dropdowns';
-import { FormActionButtons } from '../../../../common/Forms';
+import { FormActionButtons, typedZodResolver } from '../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../common/Forms/NavigationBlocker';
 import { InputElement, InputField } from '../../../../common/Inputs';
 import { Column, Row } from '../../../../common/LayoutComponents';
@@ -36,9 +35,13 @@ const SignageDetailsFormComponent: ForwardRefRenderFunction<
   SignageDetailsFormProps
 > = ({ className, defaultValues, onSubmit, onCancel, testIdPrefix }, ref) => {
   const { t } = useTranslation();
-  const methods = useForm<SignageDetailsFormOutputState>({
+  const methods = useForm<
+    SignageDetailsFormInputState,
+    unknown,
+    SignageDetailsFormOutputState
+  >({
     defaultValues,
-    resolver: zodResolver(signageDetailsFormSchema),
+    resolver: typedZodResolver(signageDetailsFormSchema),
   });
   useDirtyFormBlockNavigation(methods.formState, 'SignageDetailsForm');
   const { handleSubmit } = methods;
@@ -49,7 +52,7 @@ const SignageDetailsFormComponent: ForwardRefRenderFunction<
         <Row className="flex-wrap gap-10">
           <Column className="shrink gap-y-5">
             <Row className="flex-wrap gap-8">
-              <InputField<SignageDetailsFormOutputState>
+              <InputField<SignageDetailsFormInputState>
                 translationPrefix="stopDetails.signs"
                 fieldPath="signType"
                 testId={testIds.signType}
@@ -65,7 +68,7 @@ const SignageDetailsFormComponent: ForwardRefRenderFunction<
                   />
                 )}
               />
-              <InputField<SignageDetailsFormOutputState>
+              <InputField<SignageDetailsFormInputState>
                 type="number"
                 translationPrefix="stopDetails.signs"
                 min={0}
@@ -79,7 +82,7 @@ const SignageDetailsFormComponent: ForwardRefRenderFunction<
                 htmlFor="replacesRailSign"
                 className="inline-flex font-normal"
               >
-                <InputElement<SignageDetailsFormOutputState>
+                <InputElement<SignageDetailsFormInputState>
                   type="checkbox"
                   id="replacesRailSign"
                   fieldPath="replacesRailSign"
@@ -91,7 +94,7 @@ const SignageDetailsFormComponent: ForwardRefRenderFunction<
             </Row>
           </Column>
           <Column className="h-auto grow">
-            <InputField<SignageDetailsFormOutputState>
+            <InputField<SignageDetailsFormInputState>
               translationPrefix="stopDetails.signs"
               fieldPath="signageInstructionExceptions"
               testId={testIds.signageInstructionExceptions}

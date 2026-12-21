@@ -40,7 +40,7 @@ const AddMemberStopsFormImpl: ForwardRefRenderFunction<
       >
         <div className="mb-2 text-sm font-bold">
           {t(($) => $.terminalDetails.location.memberStopsTotal, {
-            total: selectedStops.length,
+            total: selectedStops?.length ?? 0,
           })}
         </div>
 

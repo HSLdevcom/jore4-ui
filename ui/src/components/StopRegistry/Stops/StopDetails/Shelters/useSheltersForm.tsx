@@ -1,15 +1,23 @@
 import { useCallback } from 'react';
 import { UseFormReturn, useFieldArray } from 'react-hook-form';
 import { ShelterEquipmentDetailsFragment } from '../../../../../generated/graphql';
-import { SheltersFormOutputState, mapShelterDataToFormState } from './schema';
+import {
+  SheltersFormInputState,
+  SheltersFormOutputState,
+  mapShelterDataToFormState,
+} from './schema';
 
 type UtilProps = {
-  readonly methods: UseFormReturn<SheltersFormOutputState>;
+  readonly methods: UseFormReturn<
+    SheltersFormInputState,
+    unknown,
+    SheltersFormOutputState
+  >;
   readonly onShelterCountChanged: (newShelterCount: number) => void;
 };
 
 function getNextShelterNumber(
-  shelters: SheltersFormOutputState['shelters'],
+  shelters: SheltersFormInputState['shelters'],
 ): number {
   const usedNumbers = shelters
     .map((shelter) => shelter.shelterNumber)

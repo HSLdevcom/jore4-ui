@@ -57,7 +57,11 @@ export const DepotStopForm: FC<DepotStopFormProps> = ({
   const defaultErrorHandler = useDefaultErrorHandler();
   const isTimingPlaceModalOpen = useAppSelector(selectIsTimingPlaceModalOpen);
 
-  const methods = useForm<DepotStopFormInputState>({
+  const methods = useForm<
+    DepotStopFormInputState,
+    unknown,
+    DepotStopFormOutputState
+  >({
     defaultValues: { label: '', ...defaultValues },
     resolver: zodResolver(depotStopFormSchema),
   });

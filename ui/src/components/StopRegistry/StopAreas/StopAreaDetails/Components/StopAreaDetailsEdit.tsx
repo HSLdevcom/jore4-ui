@@ -122,7 +122,7 @@ const StopAreaDetailsEditImpl: ForwardRefRenderFunction<
   };
 
   const defaultValues = useMemo(() => mapStopAreaDataToFormState(area), [area]);
-  const methods = useForm<FormInputState>({
+  const methods = useForm<FormInputState, unknown, StopAreaFormOutputState>({
     defaultValues,
     resolver: zodResolver(stopAreaFormSchema),
     mode: 'onChange',

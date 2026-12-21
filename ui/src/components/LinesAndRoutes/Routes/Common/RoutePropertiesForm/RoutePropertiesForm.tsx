@@ -1,5 +1,4 @@
 import { Field } from '@headlessui/react';
-import { zodResolver } from '@hookform/resolvers/zod';
 import {
   ForwardRefRenderFunction,
   forwardRef,
@@ -27,6 +26,7 @@ import {
   ChangeValidityForm,
   FormActionButtons,
   hasSavableDirtyFields,
+  typedZodResolver,
 } from '../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../common/Forms/NavigationBlocker';
 import { InputField } from '../../../../common/Inputs';
@@ -110,9 +110,9 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
   );
   const hasDraftRouteGeometry = useAppSelector(selectHasDraftRouteGeometry);
 
-  const methods = useForm<RouteFormOutputState>({
+  const methods = useForm<RouteFormInputState, unknown, RouteFormOutputState>({
     defaultValues,
-    resolver: zodResolver(routeFormSchema),
+    resolver: typedZodResolver(routeFormSchema),
   });
   useDirtyFormBlockNavigation(methods.formState, 'RoutePropertiesForm', {
     allowSearchChange: true, // Allow search change so that moving the map does not show the navigation blocked dialog
@@ -234,7 +234,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
               mdColumns={5}
               smColumns={4}
             >
-              <InputField<RouteFormOutputState>
+              <InputField<RouteFormInputState>
                 type="text"
                 translationPrefix="routes"
                 fieldPath="finnishName"
@@ -242,7 +242,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
                 className="sm:col-span-3"
                 required
               />
-              <InputField<RouteFormOutputState>
+              <InputField<RouteFormInputState>
                 type="text"
                 translationPrefix="routes"
                 fieldPath="label"
@@ -250,7 +250,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
                 className="col-span-1"
                 required
               />
-              <InputField<RouteFormOutputState>
+              <InputField<RouteFormInputState>
                 type="number"
                 translationPrefix="routes"
                 fieldPath="variant"
@@ -258,7 +258,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
                 className="col-span-1"
                 min={0}
               />
-              <InputField<RouteFormOutputState>
+              <InputField<RouteFormInputState>
                 translationPrefix="routes"
                 fieldPath="direction"
                 testId={testIds.directionDropdown}
@@ -269,7 +269,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
                 className="col-span-2"
                 required
               />
-              <InputField<RouteFormOutputState, string | null>
+              <InputField<RouteFormInputState, string | null>
                 translationPrefix="routes"
                 fieldPath="onLineId"
                 testId={testIds.lineChoiceDropdown}
@@ -283,7 +283,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
                 className="sm:col-span-3"
                 required
               />
-              <InputField<RouteFormOutputState>
+              <InputField<RouteFormInputState>
                 className="col-span-2"
                 type="number"
                 translationPrefix="routes"
@@ -304,7 +304,7 @@ export const RoutePropertiesFormComponent: ForwardRefRenderFunction<
           </FormColumn>
           <TerminusNameInputs />
           <FormRow className="border-t border-light-grey p-4">
-            <ChangeValidityForm<RouteFormOutputState>
+            <ChangeValidityForm<RouteFormInputState>
               dateInputRowClassName="sm:gap-x-4 md:gap-x-4 lg:gap-x-4"
               modalLayout={modalLayout}
               title={t(($) => $.routes.routeValidityPeriod)}

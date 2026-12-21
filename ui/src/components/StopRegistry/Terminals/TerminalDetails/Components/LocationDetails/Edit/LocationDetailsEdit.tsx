@@ -1,4 +1,3 @@
-import { zodResolver } from '@hookform/resolvers/zod';
 import { ForwardRefRenderFunction, forwardRef, useMemo } from 'react';
 import { FormProvider, useController, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +17,7 @@ import { mapToISODate } from '../../../../../../../utils/time';
 import {
   FormActionButtons,
   buildFormDefaultValues,
+  typedZodResolver,
 } from '../../../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../../../common/Forms/NavigationBlocker';
 import { InputField, InputLabel } from '../../../../../../common/Inputs';
@@ -133,9 +133,13 @@ const TerminalLocationDetailsEditImpl: ForwardRefRenderFunction<
     [terminal],
   );
 
-  const methods = useForm<TerminalLocationDetailsFormOutputState>({
+  const methods = useForm<
+    TerminalLocationDetailsFormInputState,
+    unknown,
+    TerminalLocationDetailsFormOutputState
+  >({
     defaultValues,
-    resolver: zodResolver(terminalLocationDetailsFormSchema),
+    resolver: typedZodResolver(terminalLocationDetailsFormSchema),
   });
   useDirtyFormBlockNavigation(methods.formState, 'LocationDetailsEdit');
   const { handleSubmit } = methods;
@@ -153,13 +157,13 @@ const TerminalLocationDetailsEditImpl: ForwardRefRenderFunction<
       <form className={className} onSubmit={handleSubmit(onSubmit)} ref={ref}>
         <FormColumn>
           <Row className="flex-wrap gap-4">
-            <InputField<TerminalLocationDetailsFormOutputState>
+            <InputField<TerminalLocationDetailsFormInputState>
               type="text"
               translationPrefix="terminalDetails.location"
               fieldPath="streetAddress"
               testId={testIds.streetAddress}
             />
-            <InputField<TerminalLocationDetailsFormOutputState>
+            <InputField<TerminalLocationDetailsFormInputState>
               type="text"
               inputClassName="w-24"
               translationPrefix="terminalDetails.location"
@@ -208,7 +212,7 @@ const TerminalLocationDetailsEditImpl: ForwardRefRenderFunction<
                 <i className="icon-info mx-2 text-lg text-brand" />
               </div>
             </Column>
-            <InputField<TerminalLocationDetailsFormOutputState>
+            <InputField<TerminalLocationDetailsFormInputState>
               type="number"
               inputClassName="w-32"
               translationPrefix="terminalDetails.location"
@@ -217,7 +221,7 @@ const TerminalLocationDetailsEditImpl: ForwardRefRenderFunction<
               fieldPath="latitude"
               testId={testIds.latitude}
             />
-            <InputField<TerminalLocationDetailsFormOutputState>
+            <InputField<TerminalLocationDetailsFormInputState>
               type="number"
               inputClassName="w-32"
               translationPrefix="terminalDetails.location"
@@ -230,7 +234,7 @@ const TerminalLocationDetailsEditImpl: ForwardRefRenderFunction<
             <div className="lg:w-1/2">
               <div className="mb-2 text-sm font-bold">
                 {t(($) => $.terminalDetails.location.memberStopsTotal, {
-                  total: selectedStops.length,
+                  total: selectedStops?.length ?? 0,
                 })}
               </div>
               <SelectTerminalMemberStopsDropdown

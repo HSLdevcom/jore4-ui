@@ -54,7 +54,11 @@ const MirroredQuayBasicDetailsFormComponent: ForwardRefRenderFunction<
 ) => {
   const { t } = useTranslation();
 
-  const methods = useForm<MirroredQuayFormInputState>({
+  const methods = useForm<
+    MirroredQuayFormInputState,
+    unknown,
+    MirroredQuayFormOutputState
+  >({
     defaultValues,
     resolver: zodResolver(mirroredQuayFormSchema),
   });

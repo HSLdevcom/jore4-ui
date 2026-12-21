@@ -57,7 +57,11 @@ const StopBasicDetailsFormComponent: ForwardRefRenderFunction<
   const dispatch = useDispatch();
   const isTimingPlaceModalOpen = useAppSelector(selectIsTimingPlaceModalOpen);
 
-  const methods = useForm<StopBasicDetailsFormInputState>({
+  const methods = useForm<
+    StopBasicDetailsFormInputState,
+    unknown,
+    StopBasicDetailsFormOutputState
+  >({
     defaultValues,
     resolver: zodResolver(schema),
   });

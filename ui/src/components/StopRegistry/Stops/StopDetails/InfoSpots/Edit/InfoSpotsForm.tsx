@@ -1,4 +1,3 @@
-import { zodResolver } from '@hookform/resolvers/zod';
 import {
   ForwardRefRenderFunction,
   RefObject,
@@ -8,7 +7,10 @@ import {
 } from 'react';
 import { FormProvider, useFieldArray, useForm } from 'react-hook-form';
 import { InfoSpotDetailsFragment } from '../../../../../../generated/graphql';
-import { FormActionButtons } from '../../../../../common/Forms';
+import {
+  FormActionButtons,
+  typedZodResolver,
+} from '../../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../../common/Forms/NavigationBlocker';
 import {
   InfoSpotsFormInputState,
@@ -63,9 +65,13 @@ const InfoSpotsFormComponent: ForwardRefRenderFunction<
 ) => {
   const formElementRef = useRef<HTMLFormElement | null>(null);
 
-  const methods = useForm<InfoSpotsFormOutputState>({
+  const methods = useForm<
+    InfoSpotsFormInputState,
+    unknown,
+    InfoSpotsFormOutputState
+  >({
     defaultValues,
-    resolver: zodResolver(InfoSpotsFormSchema),
+    resolver: typedZodResolver(InfoSpotsFormSchema),
   });
   useDirtyFormBlockNavigation(methods.formState, 'InfoSpotsForm');
   const { formState, control, setValue, getValues, handleSubmit } = methods;
