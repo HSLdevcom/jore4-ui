@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Operation, useLoader } from '../../../../../../redux';
 import { EnrichedParentStopPlace } from '../../../../../../types';
 import { showToast } from '../../../../../../utils';
+import { buildFormDefaultValues } from '../../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../../common/Forms/NavigationBlocker';
 import { EditTerminalValidityResult } from '../../Types';
 import {
@@ -18,12 +19,12 @@ function useDefaultValues(
   originalTerminal: EnrichedParentStopPlace,
 ): TerminalValidityFormInputState {
   return useMemo(() => {
-    return {
+    return buildFormDefaultValues(terminalValidityFormSchema, {
       indefinite: !originalTerminal.validityEnd,
       validityStart: originalTerminal.validityStart ?? '',
       validityEnd: originalTerminal.validityEnd,
       reasonForChange: null,
-    };
+    });
   }, [originalTerminal]);
 }
 
@@ -39,7 +40,7 @@ export function useEditTerminalValidityFormUtils(
   const { editTerminalValidity, defaultErrorHandler } =
     useEditTerminalValidity();
 
-  const methods = useForm<TerminalValidityFormInputState>({
+  const methods = useForm({
     defaultValues,
     resolver: zodResolver(terminalValidityFormSchema),
     mode: 'all',

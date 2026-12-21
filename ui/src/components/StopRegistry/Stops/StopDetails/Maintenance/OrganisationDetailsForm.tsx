@@ -17,7 +17,7 @@ const testIds = {
   email: 'OrganisationDetailsForm::email',
 };
 
-const organisationDetailsFormSchema = z.object({
+export const organisationDetailsFormSchema = z.object({
   id: z.string().optional(),
   name: requiredString,
   privateContactDetails: z.object({
@@ -34,7 +34,7 @@ export type OrganisationDetailsFormOutputState = z.output<
 >;
 
 type OrganisationDetailsFormProps = {
-  readonly defaultValues: Partial<OrganisationDetailsFormInputState>;
+  readonly defaultValues: OrganisationDetailsFormInputState;
   readonly onSubmit: (state: OrganisationDetailsFormOutputState) => void;
   readonly onCancel: () => void;
 };
@@ -46,7 +46,7 @@ export const OrganisationDetailsForm: FC<OrganisationDetailsFormProps> = ({
 }) => {
   const formRef = useRef<HTMLFormElement | null>(null);
 
-  const methods = useForm<OrganisationDetailsFormInputState>({
+  const methods = useForm({
     defaultValues,
     resolver: zodResolver(organisationDetailsFormSchema),
   });

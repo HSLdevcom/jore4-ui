@@ -42,7 +42,7 @@ const TerminalFormComponent: ForwardRefRenderFunction<
 > = ({ className, defaultValues, onSubmit, onCancel, testIdPrefix }, ref) => {
   const { t } = useTranslation();
 
-  const methods = useForm<TerminalFormInputState>({
+  const methods = useForm({
     defaultValues,
     resolver: zodResolver(terminalFormSchema),
   });

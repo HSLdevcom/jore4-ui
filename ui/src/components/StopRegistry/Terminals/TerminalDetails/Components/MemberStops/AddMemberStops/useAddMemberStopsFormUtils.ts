@@ -16,6 +16,7 @@ import {
   showSuccessToast,
 } from '../../../../../../../utils';
 import { mapToISODate } from '../../../../../../../utils/time';
+import { buildFormDefaultValues } from '../../../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../../../common/Forms/NavigationBlocker';
 import { SelectedStopOutput } from '../../../../../Components/SelectMemberStops/common';
 import { useEditMembersOfTerminal } from '../../../../Common';
@@ -52,7 +53,7 @@ function mapQuayToSelectedStop(
 function mapTerminalDataToFormState(
   terminal: EnrichedParentStopPlace,
 ): TerminalAddStopsFormInputState {
-  return {
+  return buildFormDefaultValues(terminalAddStopsFormSchema, {
     selectedStops:
       terminal.children
         ?.filter(notNullish)
@@ -63,7 +64,7 @@ function mapTerminalDataToFormState(
               .map((quay) => mapQuayToSelectedStop(terminal, child, quay)) ??
             [],
         ) ?? [],
-  };
+  });
 }
 
 export function useAddMemberStopsFormUtils(terminal: EnrichedParentStopPlace) {

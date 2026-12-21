@@ -1,12 +1,14 @@
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StopPlaceOrganisationFieldsFragment } from '../../../../../generated/graphql';
+import { buildFormDefaultValues } from '../../../../common/Forms';
 import { useWrapInContextNavigation } from '../../../../common/Forms/NavigationBlocker';
 import { Modal, ModalBody, ModalHeader } from '../../../../common/Modals';
 import {
   OrganisationDetailsForm,
   OrganisationDetailsFormInputState,
   OrganisationDetailsFormOutputState,
+  organisationDetailsFormSchema,
 } from './OrganisationDetailsForm';
 import { useUpsertOrganisation } from './useUpsertOrganisation';
 
@@ -26,15 +28,15 @@ type OrganisationDetailsModalProps = {
 
 function mapOrganisationToFormState(
   organisation: StopPlaceOrganisationFieldsFragment | undefined | null,
-): Partial<OrganisationDetailsFormInputState> {
-  return {
+): OrganisationDetailsFormInputState {
+  return buildFormDefaultValues(organisationDetailsFormSchema, {
     id: organisation?.id ?? undefined,
-    name: organisation?.name ?? undefined,
+    name: organisation?.name ?? '',
     privateContactDetails: {
       email: organisation?.privateContactDetails?.email,
       phone: organisation?.privateContactDetails?.phone,
     },
-  };
+  });
 }
 
 export const OrganisationDetailsModal: FC<OrganisationDetailsModalProps> = ({

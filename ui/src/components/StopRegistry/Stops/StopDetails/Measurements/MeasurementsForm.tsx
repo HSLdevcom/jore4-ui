@@ -66,7 +66,7 @@ const testIds = {
 
 type MeasurementsFormComponentProps = {
   readonly className?: string;
-  readonly defaultValues: Partial<MeasurementsFormInputState>;
+  readonly defaultValues: MeasurementsFormInputState;
   readonly onSubmit: (state: MeasurementsFormOutputState) => void;
   readonly onCancel: () => void;
   readonly testIdPrefix: string;

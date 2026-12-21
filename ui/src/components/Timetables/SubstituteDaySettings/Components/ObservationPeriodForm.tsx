@@ -11,7 +11,7 @@ import { DateRange } from '../../../../types';
 import { areEqual } from '../../../../utils';
 import { parseDate } from '../../../../utils/time';
 import { SimpleButton } from '../../../common/Buttons';
-import { requiredDate } from '../../../common/Forms';
+import { buildFormDefaultValues, requiredDate } from '../../../common/Forms';
 import { InputField } from '../../../common/Inputs';
 import { Row, Visible } from '../../../common/LayoutComponents';
 
@@ -76,11 +76,11 @@ const observationPeriodSchema = z
 
 type ObservationPeriodInputState = z.input<typeof observationPeriodSchema>;
 
-function toDefaultValues(dateRange: DateRange) {
-  return {
+function toDefaultValues(dateRange: DateRange): ObservationPeriodInputState {
+  return buildFormDefaultValues(observationPeriodSchema, {
     startDate: dateRange.startDate.toString(),
     endDate: dateRange.endDate.toString(),
-  };
+  });
 }
 
 type ObservationPeriodFormProps = {
@@ -101,7 +101,7 @@ export const ObservationPeriodForm: FC<ObservationPeriodFormProps> = ({
     },
   } = useAppSelector(selectTimetable);
 
-  const form = useForm<ObservationPeriodInputState>({
+  const form = useForm({
     defaultValues: toDefaultValues(dateRange),
     resolver: zodResolver(observationPeriodSchema),
   });

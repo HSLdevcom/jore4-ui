@@ -9,7 +9,10 @@ import {
 } from '../../../../../generated/graphql';
 import { StopWithDetails } from '../../../../../types';
 import { showSuccessToast } from '../../../../../utils';
-import { submitFormByRef } from '../../../../common/Forms';
+import {
+  buildFormDefaultValues,
+  submitFormByRef,
+} from '../../../../common/Forms';
 import {
   InfoContainer,
   useInfoContainerControls,
@@ -22,6 +25,7 @@ import { MeasurementsViewCard } from './MeasurementsViewCard';
 import {
   MeasurementsFormInputState,
   MeasurementsFormOutputState,
+  measurementsFormSchema,
 } from './schema';
 import { useEditStopMeasurementDetails } from './useEditStopMeasurementDetails';
 
@@ -36,12 +40,12 @@ type MeasurementsSectionProps = {
 
 function mapMeasurementsDataToFormState(
   stop: StopWithDetails,
-): Partial<MeasurementsFormInputState> {
+): MeasurementsFormInputState {
   const accessibilityProps =
     extractRelevantAccessibilityAssessment(stop)?.hslAccessibilityProperties ??
     {};
 
-  return {
+  return buildFormDefaultValues(measurementsFormSchema, {
     stopAreaSideSlope: accessibilityProps.stopAreaSideSlope ?? null,
     stopAreaLengthwiseSlope: accessibilityProps.stopAreaLengthwiseSlope ?? null,
     endRampSlope: accessibilityProps.endRampSlope ?? null,
@@ -81,7 +85,7 @@ function mapMeasurementsDataToFormState(
     pedestrianCrossingRampType: accessibilityProps.pedestrianCrossingRampType
       ? (accessibilityProps.pedestrianCrossingRampType as StopRegistryPedestrianCrossingRampType)
       : null,
-  };
+  });
 }
 
 export const MeasurementsSection: FC<MeasurementsSectionProps> = ({ stop }) => {

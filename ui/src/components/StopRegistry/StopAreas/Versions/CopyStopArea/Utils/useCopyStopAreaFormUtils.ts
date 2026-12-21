@@ -9,6 +9,7 @@ import { EnrichedStopPlace } from '../../../../../../types';
 import { showToast } from '../../../../../../utils';
 import { getApolloErrorMessage } from '../../../../../../utils/apolloErrors';
 import { mapToISODate } from '../../../../../../utils/time';
+import { buildFormDefaultValues } from '../../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../../common/Forms/NavigationBlocker';
 import {
   FailedToResolveExistingShelter,
@@ -32,12 +33,12 @@ function useDefaultValues(): StopAreaVersionFormInputState {
   const { observationDate } = useObservationDateQueryParam();
 
   return useMemo(() => {
-    return {
+    return buildFormDefaultValues(stopAreaVersionSchema, {
       indefinite: false,
       validityStart: mapToISODate(observationDate),
       validityEnd: '',
       reasonForChange: null,
-    };
+    });
   }, [observationDate]);
 }
 
@@ -147,7 +148,7 @@ export function useCopyStopAreaFormUtils(
 
   const defaultValues = useDefaultValues();
 
-  const methods = useForm<StopAreaVersionFormInputState>({
+  const methods = useForm({
     defaultValues,
     resolver: zodResolver(stopAreaVersionSchema),
     mode: 'all',

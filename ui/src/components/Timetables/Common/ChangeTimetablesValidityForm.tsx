@@ -24,7 +24,7 @@ export type FormInputState = z.input<typeof schema>;
 export type FormOutputState = z.output<typeof schema>;
 
 type ChangeTimetablesValidityFormProps = {
-  readonly defaultValues?: Partial<FormInputState>;
+  readonly defaultValues?: FormInputState;
   readonly className?: string;
   readonly onSubmit: (state: FormOutputState) => void;
   readonly onCancel: () => void;
@@ -43,7 +43,7 @@ export const ChangeTimetablesValidityForm: FC<
   const { t } = useTranslation();
   const formRef = useRef<ExplicitAny>(null);
 
-  const methods = useForm<FormInputState>({
+  const methods = useForm({
     defaultValues,
     resolver: zodResolver(schema),
   });

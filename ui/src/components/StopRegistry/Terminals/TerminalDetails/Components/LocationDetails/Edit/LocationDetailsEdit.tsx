@@ -15,7 +15,10 @@ import {
   showSuccessToast,
 } from '../../../../../../../utils';
 import { mapToISODate } from '../../../../../../../utils/time';
-import { FormActionButtons } from '../../../../../../common/Forms';
+import {
+  FormActionButtons,
+  buildFormDefaultValues,
+} from '../../../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../../../common/Forms/NavigationBlocker';
 import { InputField, InputLabel } from '../../../../../../common/Inputs';
 import {
@@ -82,13 +85,13 @@ function extractSelectedStops(terminal: EnrichedParentStopPlace) {
 function mapTerminalLocationDataToFormState(
   terminal: EnrichedParentStopPlace,
 ): TerminalLocationDetailsFormInputState {
-  return {
+  return buildFormDefaultValues(terminalLocationDetailsFormSchema, {
     streetAddress: terminal.streetAddress ?? '',
     postalCode: terminal.postalCode ?? '',
     latitude: terminal.geometry?.coordinates?.[1] ?? 0,
     longitude: terminal.geometry?.coordinates?.[0] ?? 0,
     selectedStops: extractSelectedStops(terminal),
-  };
+  });
 }
 
 type TerminalDetailsEditProps = {

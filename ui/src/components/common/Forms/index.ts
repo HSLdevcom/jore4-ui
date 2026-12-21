@@ -1,4 +1,5 @@
 export * from './AutomaticallyResizingTextArea';
+export * from './buildFormDefaultValues';
 export * from './ChangeValidityForm';
 export * from './ChangeValidityForm.schema';
 export * from './customZodSchemas';

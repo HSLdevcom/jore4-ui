@@ -8,6 +8,7 @@ import {
   TerminalExternalLinksDetailsFragment,
 } from '../../../../generated/graphql';
 import { AddNewButton, SimpleButton } from '../../../common/Buttons';
+import { buildFormDefaultValues } from '../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../common/Forms/NavigationBlocker';
 import {
   HorizontalSeparator,
@@ -47,13 +48,16 @@ export const ExternalLinksForm: FC<ExternalLinksFormProps> = ({
 }) => {
   const { t } = useTranslation();
 
-  const defaultValues: ExternalLinksFormInputState = {
-    externalLinks: externalLinks?.length
-      ? externalLinks.map(mapExternalLinkDataToFormState)
-      : [mapExternalLinkDataToFormState({})],
-  };
+  const defaultValues: ExternalLinksFormInputState = buildFormDefaultValues(
+    externalLinksFormSchema,
+    {
+      externalLinks: externalLinks?.length
+        ? externalLinks.map(mapExternalLinkDataToFormState)
+        : [mapExternalLinkDataToFormState({})],
+    },
+  );
 
-  const methods = useForm<ExternalLinksFormInputState>({
+  const methods = useForm({
     defaultValues,
     resolver: zodResolver(externalLinksFormSchema),
   });

@@ -7,6 +7,7 @@ import { ScheduledStopPointInJourneyPatternAllFieldsFragment } from '../../../..
 import { defaultLocalizedString } from '../../../../utils';
 import { SimpleButton } from '../../../common/Buttons';
 import {
+  buildFormDefaultValues,
   localizedStringRequired,
   submitFormByRef,
 } from '../../../common/Forms';
@@ -46,13 +47,13 @@ type DestinationFormProps = {
 export function mapStopJourneyPatternToFormState(
   stopInfo: ScheduledStopPointInJourneyPatternAllFieldsFragment,
 ): DestinationFormInputState {
-  return {
+  return buildFormDefaultValues(destinationSchema, {
     isDestinationPoint: stopInfo.is_destination_point,
     name: defaultLocalizedString(stopInfo.destination_point_name_i18n),
     shortName: defaultLocalizedString(
       stopInfo.destination_point_short_name_i18n,
     ),
-  };
+  });
 }
 
 export const DestinationForm: FC<DestinationFormProps> = ({
@@ -65,7 +66,7 @@ export const DestinationForm: FC<DestinationFormProps> = ({
 }) => {
   const { t } = useTranslation();
   const formRef = useRef<HTMLFormElement>(null);
-  const methods = useForm<DestinationFormInputState>({
+  const methods = useForm({
     defaultValues,
     resolver: zodResolver(destinationSchema),
   });

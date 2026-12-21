@@ -3,7 +3,7 @@ import {
   ExternalLinksDetailsFragment,
   TerminalExternalLinksDetailsFragment,
 } from '../../../../generated/graphql';
-import { requiredString } from '../../../common/Forms';
+import { buildFormDefaultValues, requiredString } from '../../../common/Forms';
 
 export const externalLinksSchema = z.object({
   name: requiredString,
@@ -29,10 +29,10 @@ export function mapExternalLinkDataToFormState(
   externalLink:
     ExternalLinksDetailsFragment | TerminalExternalLinksDetailsFragment,
 ): ExternalLinksInputState {
-  return {
+  return buildFormDefaultValues(externalLinksSchema, {
     name: externalLink.name ?? '',
     location: externalLink.location ?? '',
     orderNum: externalLink.orderNum ?? 0,
     toBeDeleted: false,
-  };
+  });
 }

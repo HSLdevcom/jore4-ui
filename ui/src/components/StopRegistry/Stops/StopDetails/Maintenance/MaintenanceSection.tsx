@@ -4,7 +4,10 @@ import { FC, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StopWithDetails } from '../../../../../types';
 import { showSuccessToast } from '../../../../../utils';
-import { submitFormByRef } from '../../../../common/Forms';
+import {
+  buildFormDefaultValues,
+  submitFormByRef,
+} from '../../../../common/Forms';
 import {
   InfoContainer,
   useInfoContainerControls,
@@ -16,6 +19,7 @@ import { MaintenanceViewCard } from './MaintenanceViewCard';
 import {
   MaintenanceDetailsFormInputState,
   MaintenanceDetailsFormOutputState,
+  maintenanceDetailsFormSchema,
 } from './schema';
 import { useEditStopMaintenanceDetails } from './useEditStopMaintenanceDetails';
 
@@ -38,7 +42,10 @@ function mapMaintenanceDetailsToFormState(
 
   const stopOwner = stop.quay?.stopOwner ?? null;
 
-  return { stopOwner, maintainers: maintainerIdsByType };
+  return buildFormDefaultValues(maintenanceDetailsFormSchema, {
+    stopOwner,
+    maintainers: maintainerIdsByType,
+  });
 }
 
 export const MaintenanceSection: FC<MaintenanceSectionProps> = ({ stop }) => {

@@ -7,6 +7,7 @@ import { JourneyPatternScheduledStopPointInJourneyPattern } from '../../../../ge
 import { defaultLocalizedString } from '../../../../utils';
 import { SimpleButton } from '../../../common/Buttons';
 import {
+  buildFormDefaultValues,
   localizedStringRequired,
   submitFormByRef,
 } from '../../../common/Forms';
@@ -24,7 +25,7 @@ export type FormInputState = z.input<typeof schema>;
 export type FormOutputState = z.output<typeof schema>;
 
 type ViaFormProps = {
-  readonly defaultValues?: Partial<FormInputState>;
+  readonly defaultValues?: FormInputState;
   readonly className?: string;
   readonly onSubmit: (state: FormOutputState) => void;
   readonly onRemove: () => void;
@@ -44,14 +45,14 @@ const testIds = {
 
 export function mapStopJourneyPatternToFormState(
   stopInfo: JourneyPatternScheduledStopPointInJourneyPattern,
-) {
-  return {
+): FormInputState {
+  return buildFormDefaultValues(schema, {
     isViaPoint: stopInfo.is_via_point,
     viaPointName: defaultLocalizedString(stopInfo.via_point_name_i18n),
     viaPointShortName: defaultLocalizedString(
       stopInfo.via_point_short_name_i18n,
     ),
-  };
+  });
 }
 
 export const ViaForm: FC<ViaFormProps> = ({
@@ -64,7 +65,7 @@ export const ViaForm: FC<ViaFormProps> = ({
   const { t } = useTranslation();
   const formRef = useRef<ExplicitAny>(null);
 
-  const methods = useForm<FormInputState>({
+  const methods = useForm({
     defaultValues,
     resolver: zodResolver(schema),
   });

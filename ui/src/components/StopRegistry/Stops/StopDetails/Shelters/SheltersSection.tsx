@@ -5,14 +5,22 @@ import { ShelterEquipmentDetailsFragment } from '../../../../../generated/graphq
 import { StopWithDetails } from '../../../../../types';
 import { showSuccessToast } from '../../../../../utils';
 import { AddNewButton } from '../../../../common/Buttons';
-import { submitFormByRef } from '../../../../common/Forms';
+import {
+  buildFormDefaultValues,
+  submitFormByRef,
+} from '../../../../common/Forms';
 import {
   InfoContainer,
   useInfoContainerControls,
 } from '../../../../common/InfoContainer';
 import { EmptyListHeaderButtons } from '../Common/EmptyListHeaderButtons';
 import { stopInfoContainerColors } from '../Common/stopInfoContainerColors';
-import { SheltersFormOutputState, mapShelterDataToFormState } from './schema';
+import {
+  SheltersFormInputState,
+  SheltersFormOutputState,
+  mapShelterDataToFormState,
+  sheltersFormSchema,
+} from './schema';
 import { SheltersForm, SheltersFormRef } from './SheltersForm';
 import { SheltersViewList } from './SheltersViewList';
 import { useEditStopShelters } from './useEditStopShelters';
@@ -27,12 +35,16 @@ type SheltersSectionProps = {
 
 function getShelterFormDefaultValues(
   shelters: ReadonlyArray<ShelterEquipmentDetailsFragment>,
-) {
+): SheltersFormInputState {
   if (shelters.length === 0) {
-    return { shelters: [mapShelterDataToFormState({})] };
+    return buildFormDefaultValues(sheltersFormSchema, {
+      shelters: [mapShelterDataToFormState({})],
+    });
   }
 
-  return { shelters: shelters.map(mapShelterDataToFormState) };
+  return buildFormDefaultValues(sheltersFormSchema, {
+    shelters: shelters.map(mapShelterDataToFormState),
+  });
 }
 
 export const SheltersSection: FC<SheltersSectionProps> = ({ stop }) => {

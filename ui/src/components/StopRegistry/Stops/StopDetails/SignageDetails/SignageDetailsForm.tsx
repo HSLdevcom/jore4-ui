@@ -25,7 +25,7 @@ const testIds = {
 
 type SignageDetailsFormProps = {
   readonly className?: string;
-  readonly defaultValues: Partial<SignageDetailsFormInputState>;
+  readonly defaultValues: SignageDetailsFormInputState;
   readonly onSubmit: (state: SignageDetailsFormOutputState) => void;
   readonly onCancel: () => void;
   readonly testIdPrefix: string;

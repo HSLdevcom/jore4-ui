@@ -3,7 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { StopWithDetails } from '../../../../../types';
 import { StopPlaceSignType } from '../../../../../types/stop-registry';
 import { showSuccessToast } from '../../../../../utils';
-import { submitFormByRef } from '../../../../common/Forms';
+import {
+  buildFormDefaultValues,
+  submitFormByRef,
+} from '../../../../common/Forms';
 import {
   InfoContainer,
   useInfoContainerControls,
@@ -12,6 +15,7 @@ import { stopInfoContainerColors } from '../Common/stopInfoContainerColors';
 import {
   SignageDetailsFormInputState,
   SignageDetailsFormOutputState,
+  signageDetailsFormSchema,
 } from './schema';
 import { SignageDetailsForm } from './SignageDetailsForm';
 import { SignageDetailsViewCard } from './SignageDetailsViewCard';
@@ -23,16 +27,16 @@ type SignageDetailsSectionProps = {
 
 function mapSignageDetailsToFormState(
   stop: StopWithDetails,
-): Partial<SignageDetailsFormInputState> {
+): SignageDetailsFormInputState {
   const generalSign = stop.quay?.placeEquipments?.generalSign?.[0];
   const signType = generalSign?.privateCode?.value;
 
-  return {
+  return buildFormDefaultValues(signageDetailsFormSchema, {
     signType: signType ? (signType as StopPlaceSignType) : undefined,
     numberOfFrames: generalSign?.numberOfFrames,
     replacesRailSign: generalSign?.replacesRailSign,
     signageInstructionExceptions: generalSign?.note?.value,
-  };
+  });
 }
 
 export const SignageDetailsSection: FC<SignageDetailsSectionProps> = ({

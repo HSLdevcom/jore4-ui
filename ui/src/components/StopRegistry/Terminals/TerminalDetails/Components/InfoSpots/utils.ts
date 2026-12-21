@@ -11,13 +11,19 @@ import {
   StopPlaceInfoSpots,
 } from '../../../../../../types';
 import { getGeometryPoint } from '../../../../../../utils';
+import { buildFormDefaultValues } from '../../../../../common/Forms';
 import {
   InfoSpotPurposeEnum,
   formatSizedDbItem,
   mapInfoSpotDataToFormState,
   mapPurposeToString,
 } from '../../../../Components/InfoSpots';
-import { SortConfig, SortField, TerminalInfoSpotFormInputState } from './Types';
+import {
+  SortConfig,
+  SortField,
+  TerminalInfoSpotFormInputState,
+  terminalInfoSpotSchema,
+} from './Types';
 
 export const CSS_CLASSES = {
   evenRow: 'bg-background',
@@ -237,11 +243,11 @@ export function mapTerminalInfoSpotDataToFormState(
 ): TerminalInfoSpotFormInputState {
   const location = getTerminalInfoSpotLocation(infoSpot, terminal);
 
-  return {
+  return buildFormDefaultValues(terminalInfoSpotSchema, {
     ...mapInfoSpotDataToFormState(infoSpot),
     latitude: location?.latitude ?? 0,
     longitude: location?.longitude ?? 0,
-  };
+  });
 }
 
 export function getDefaultIntendedUser(

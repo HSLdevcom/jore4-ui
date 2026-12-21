@@ -6,7 +6,11 @@ import { EnrichedStopPlace } from '../../../../types';
 import { JoreStopRegistryTransportModeType } from '../../../../types/stop-registry';
 import { mapLngLatToPoint } from '../../../../utils';
 import { mapToISODate } from '../../../../utils/time';
-import { FormActionButtons, ValidityPeriodForm } from '../../../common/Forms';
+import {
+  FormActionButtons,
+  ValidityPeriodForm,
+  buildFormDefaultValues,
+} from '../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../common/Forms/NavigationBlocker';
 import { InputField } from '../../../common/Inputs';
 import { FormColumn, FormRow } from '../../../common/LayoutComponents';
@@ -37,7 +41,7 @@ export function mapStopAreaDataToFormState(
     stopArea?.geometry?.coordinates ?? [],
   );
 
-  return {
+  return buildFormDefaultValues(stopAreaFormSchema, {
     id: stopArea.id ?? undefined,
     privateCode: stopArea.privateCode?.value ?? '',
     name: stopArea.name ?? '',
@@ -55,7 +59,7 @@ export function mapStopAreaDataToFormState(
     validityStart: mapToISODate(stopArea.validityStart) ?? '',
     validityEnd: mapToISODate(stopArea.validityEnd),
     indefinite: !stopArea.validityEnd,
-  };
+  });
 }
 
 type StopAreaFormProps = {
@@ -88,7 +92,7 @@ const StopAreaFormComponent: ForwardRefRenderFunction<
   },
   ref,
 ) => {
-  const methods = useForm<StopAreaFormInputState>({
+  const methods = useForm({
     defaultValues,
     resolver: zodResolver(stopAreaFormSchema),
     mode: 'onChange',

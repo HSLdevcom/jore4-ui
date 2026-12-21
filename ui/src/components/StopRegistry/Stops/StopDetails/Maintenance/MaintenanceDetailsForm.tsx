@@ -40,7 +40,7 @@ const testIds = {
 
 type MaintenanceDetailsFormComponentProps = {
   readonly className?: string;
-  readonly defaultValues: Partial<MaintenanceDetailsFormInputState>;
+  readonly defaultValues: MaintenanceDetailsFormInputState;
   readonly onCancel: () => void;
   readonly onOrganizationUpdated: (netexId: string) => void;
   readonly onSubmit: (state: MaintenanceDetailsFormOutputState) => void;
@@ -65,7 +65,7 @@ const MaintenanceDetailsFormComponent: ForwardRefRenderFunction<
   const organisations = (organisationsResult.data?.stop_registry
     ?.organisation ?? []) as ReadonlyArray<StopPlaceOrganisationFieldsFragment>;
 
-  const methods = useForm<MaintenanceDetailsFormInputState>({
+  const methods = useForm({
     defaultValues,
     resolver: zodResolver(maintenanceDetailsFormSchema),
   });

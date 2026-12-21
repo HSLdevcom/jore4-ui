@@ -24,7 +24,6 @@ import {
 } from '../utils';
 import {
   CommonDayTypeOutput,
-  FormInputState,
   FormOutputState,
   UpdateField,
   schema,
@@ -136,7 +135,7 @@ export const CommonSubstitutePeriodForm: FC<
     return orderBy(displayedCommonDays, (day) => day.supersededDate, ['asc']);
   }, [generatedPresetDates, commonDays]);
 
-  const methods = useForm<FormInputState>({
+  const methods = useForm({
     values: { commonDays: orderedDisplayedCommonDays },
     resolver: zodResolver(schema),
   });

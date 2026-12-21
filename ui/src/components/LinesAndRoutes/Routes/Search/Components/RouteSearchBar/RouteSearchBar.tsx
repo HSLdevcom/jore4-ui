@@ -1,6 +1,6 @@
 import { FC, useId, useRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { RouteSearchFiltersInput, RouteSearchFiltersOutput } from '../../Types';
+import { RouteSearchFiltersOutput } from '../../Types';
 import { BasicFilters } from './BasicFilters';
 import { ExtraFilters } from './ExtraFilters';
 
@@ -21,7 +21,7 @@ export const RouteSearchBar: FC<RouteSearchBarProps> = ({
 
   const formRef = useRef<HTMLFormElement | null>(null);
 
-  const methods = useForm<RouteSearchFiltersInput>({
+  const methods = useForm({
     defaultValues: initialFilters,
   });
 

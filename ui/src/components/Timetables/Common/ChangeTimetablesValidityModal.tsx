@@ -11,11 +11,13 @@ import {
   showDangerToastWithError,
   showSuccessToast,
 } from '../../../utils/toastService';
+import { buildFormDefaultValues } from '../../common/Forms';
 import { useWrapInContextNavigation } from '../../common/Forms/NavigationBlocker';
 import { Modal, ModalBody, ModalHeader } from '../../common/Modals';
 import {
   ChangeTimetablesValidityForm,
   FormOutputState,
+  schema,
 } from './ChangeTimetablesValidityForm';
 import { useVehicleScheduleFrameValidity } from './useVehicleScheduleFrameValidity';
 
@@ -89,10 +91,10 @@ export const ChangeTimetablesValidityModal: FC<
         <ChangeTimetablesValidityForm
           onSubmit={onSave}
           onCancel={onClose}
-          defaultValues={{
+          defaultValues={buildFormDefaultValues(schema, {
             validityStart: mapToISODate(vehicleScheduleFrame.validity_start),
             validityEnd: mapToISODate(vehicleScheduleFrame.validity_end),
-          }}
+          })}
           affectedRouteLabels={affectedRouteLabels}
         />
       </ModalBody>

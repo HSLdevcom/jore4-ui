@@ -1,10 +1,6 @@
 import { FC, useEffect, useId, useRef } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import {
-  SearchFor,
-  StopSearchFiltersInput,
-  StopSearchFiltersOutput,
-} from '../../Types';
+import { SearchFor, StopSearchFiltersOutput } from '../../Types';
 import { BasicFilters } from './BasicFilters';
 import { ExtraFilters } from './ExtraFilters';
 
@@ -25,7 +21,7 @@ export const StopSearchBar: FC<StopSearchBarProps> = ({
 
   const formRef = useRef<HTMLFormElement | null>(null);
 
-  const methods = useForm<StopSearchFiltersInput>({
+  const methods = useForm({
     defaultValues: initialFilters,
   });
 

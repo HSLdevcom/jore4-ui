@@ -7,7 +7,7 @@ import { Priority } from '../../../../../types/enums';
 import { today } from '../../../../../utils/time';
 import {
   PriorityForm,
-  PriorityFormInputState,
+  buildFormDefaultValues,
   priorityFormSchema,
 } from '../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../common/Forms/NavigationBlocker';
@@ -35,10 +35,10 @@ export const TemplateRouteSelector: FC<TemplateRouteSelectorProps> = ({
   // PriorityForm uses a FormState.
   // However our parent component already has one with "priority" field,
   // which we don't want to mess with, so need to create a new one.
-  const methods = useForm<PriorityFormInputState>({
-    defaultValues: {
+  const methods = useForm({
+    defaultValues: buildFormDefaultValues(priorityFormSchema, {
       priority: Priority.Standard,
-    },
+    }),
     resolver: zodResolver(priorityFormSchema),
   });
   useDirtyFormBlockNavigation(methods.formState, 'TemplateRouteSelector');

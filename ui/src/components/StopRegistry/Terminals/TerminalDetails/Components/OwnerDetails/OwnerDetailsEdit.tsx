@@ -5,7 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { Operation, useLoader } from '../../../../../../redux';
 import { EnrichedParentStopPlace } from '../../../../../../types';
 import { showSuccessToast } from '../../../../../../utils';
-import { FormActionButtons } from '../../../../../common/Forms';
+import {
+  FormActionButtons,
+  buildFormDefaultValues,
+} from '../../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../../common/Forms/NavigationBlocker';
 import { InputField } from '../../../../../common/Inputs';
 import { Column, FormRow } from '../../../../../common/LayoutComponents';
@@ -26,11 +29,11 @@ const testIds = {
 function mapTerminalOwnerToFormState({
   owner,
 }: EnrichedParentStopPlace): TerminalOwnerFormInputState {
-  return {
+  return buildFormDefaultValues(terminalOwnerSchema, {
     ownerRef: owner?.organizationRef,
     contractId: owner?.contractId,
     note: owner?.note,
-  };
+  });
 }
 
 type OwnerDetailsEditProps = {
@@ -66,7 +69,7 @@ const OwnerDetailsEditImpl: ForwardRefRenderFunction<
     () => mapTerminalOwnerToFormState(terminal),
     [terminal],
   );
-  const methods = useForm<TerminalOwnerFormInputState>({
+  const methods = useForm({
     defaultValues,
     resolver: zodResolver(terminalOwnerSchema),
   });

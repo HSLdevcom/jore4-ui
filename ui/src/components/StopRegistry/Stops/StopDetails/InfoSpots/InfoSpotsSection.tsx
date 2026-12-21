@@ -5,13 +5,18 @@ import { StopPlaceInfoSpots, StopWithDetails } from '../../../../../types';
 import { NullOptionEnum, showSuccessToast } from '../../../../../utils';
 import { mapStopRegistryShelterTypeEnumToUiName } from '../../../../../utils/i18n';
 import { AddNewButton } from '../../../../common/Buttons';
-import { submitFormByRef } from '../../../../common/Forms';
+import {
+  buildFormDefaultValues,
+  submitFormByRef,
+} from '../../../../common/Forms';
 import {
   InfoContainer,
   useInfoContainerControls,
 } from '../../../../common/InfoContainer';
 import {
+  InfoSpotsFormInputState,
   InfoSpotsFormOutputState,
+  InfoSpotsFormSchema,
   defaultInfoSpotValues,
   getInfoSpotLabel,
   mapInfoSpotDataToFormState,
@@ -43,12 +48,14 @@ export function useInfoSpotFormDefaultValues(
     [stop.stop_place_ref, shelter.id],
   );
 
-  const infoSpotsFormDefaultValues = useMemo(() => {
+  const infoSpotsFormDefaultValues = useMemo((): InfoSpotsFormInputState => {
     if (infoSpots.length) {
-      return { infoSpots: infoSpots.map(mapInfoSpotDataToFormState) };
+      return buildFormDefaultValues(InfoSpotsFormSchema, {
+        infoSpots: infoSpots.map(mapInfoSpotDataToFormState),
+      });
     }
 
-    return {
+    return buildFormDefaultValues(InfoSpotsFormSchema, {
       infoSpots: [
         mapInfoSpotDataToFormState({
           infoSpotLocations,
@@ -56,7 +63,7 @@ export function useInfoSpotFormDefaultValues(
           ...defaultInfoSpotValues,
         }),
       ],
-    };
+    });
   }, [infoSpots, infoSpotLocations, stop.label]);
 
   return { infoSpotsFormDefaultValues, infoSpotLocations };

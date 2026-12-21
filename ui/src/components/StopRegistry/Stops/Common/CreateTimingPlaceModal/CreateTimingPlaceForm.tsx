@@ -8,6 +8,7 @@ import { Operation, useLoader } from '../../../../../redux';
 import { showDangerToast, showSuccessToast } from '../../../../../utils';
 import { SimpleButton } from '../../../../common/Buttons';
 import {
+  buildFormDefaultValues,
   localizedStringOptional,
   requiredString,
   submitFormByRef,
@@ -50,9 +51,12 @@ export const CreateTimingPlaceForm: FC<CreateTimingPlaceFormProps> = ({
   const { prepareCreate, insertTimingPlaceMutation, defaultErrorHandler } =
     useCreateTimingPlace();
 
-  const defaultValues = { label: '', description: { fi_FI: '', sv_FI: '' } };
+  const defaultValues: FormInputState = buildFormDefaultValues(schema, {
+    label: '',
+    description: { fi_FI: '', sv_FI: '' },
+  });
 
-  const methods = useForm<FormInputState>({
+  const methods = useForm({
     defaultValues,
     resolver: zodResolver(schema),
   });

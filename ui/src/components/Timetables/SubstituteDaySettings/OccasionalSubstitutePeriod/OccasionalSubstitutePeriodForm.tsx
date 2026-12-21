@@ -123,7 +123,7 @@ export const OccasionalSubstitutePeriodForm: FC<
   const [isResetting, setIsResetting] = useState<boolean>(false);
   const dispatch = useAppDispatch();
   const formRef = useRef<ExplicitAny>(null);
-  const methods = useForm<FormInputState>({
+  const methods = useForm({
     values: useMemo(() => convertToPeriodSchema(periods), [periods]),
     resolver: zodResolver(schema),
   });

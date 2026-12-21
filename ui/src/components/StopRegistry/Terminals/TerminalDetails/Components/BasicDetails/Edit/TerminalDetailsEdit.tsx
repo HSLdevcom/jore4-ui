@@ -16,7 +16,10 @@ import {
   showSuccessToast,
 } from '../../../../../../../utils';
 import { mapToISODate, today } from '../../../../../../../utils/time';
-import { FormActionButtons } from '../../../../../../common/Forms';
+import {
+  FormActionButtons,
+  buildFormDefaultValues,
+} from '../../../../../../common/Forms';
 import { useDirtyFormBlockNavigation } from '../../../../../../common/Forms/NavigationBlocker';
 import { InputField } from '../../../../../../common/Inputs';
 import {
@@ -90,7 +93,7 @@ export function mapTerminalDataToFormState(
     terminal.geometry?.coordinates ?? [],
   );
 
-  return {
+  return buildFormDefaultValues(terminalFormSchema, {
     privateCode: terminal.privateCode?.value ?? '',
     description: {
       lang: terminal.description?.lang ?? null,
@@ -118,7 +121,7 @@ export function mapTerminalDataToFormState(
     latitude,
     longitude,
     selectedStops: extractSelectedStops(terminal),
-  };
+  });
 }
 
 type TerminalDetailsEditProps = {
@@ -155,7 +158,7 @@ const TerminalDetailsEditImpl: ForwardRefRenderFunction<
     () => mapTerminalDataToFormState(terminal),
     [terminal],
   );
-  const methods = useForm<TerminalFormInputState>({
+  const methods = useForm({
     defaultValues,
     resolver: zodResolver(terminalFormSchema),
   });
