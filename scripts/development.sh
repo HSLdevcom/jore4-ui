@@ -16,10 +16,7 @@ DOCKER_COMPOSE_BUNDLE_REF=${BUNDLE_REF:-main}
 # this project from others.
 export COMPOSE_PROJECT_NAME=jore4-ui
 
-DUMP_FILENAME_BASE="2026-12-17/2026-12-17-jore4-local-"
-DUMP_ROUTES_FILENAME="${DUMP_FILENAME_BASE}jore4e2e.pgdump"
-DUMP_TIMETABLES_FILENAME="${DUMP_FILENAME_BASE}timetablesdb.pgdump"
-DUMP_STOPS_FILENAME="${DUMP_FILENAME_BASE}stopdb.pgdump"
+DUMP_MAIN_FILENAME="2026-12-17/2026-12-17-jore4-local-jore4main.pgdump"
 INFRALINKS_URL="https://stjore4dev001.blob.core.windows.net/jore4-ui/infraLinks_digiroad_r_2026-01_mml_2026-12-17.sql"
 
 POSTGIS_DUMP_RESTORE_LIST_FILE_DIR='./.dump_upgrade_helper_list_files'
@@ -397,9 +394,7 @@ setup_environment() {
   start_docker_containers $DOCKER_TESTDB_IMAGE
 
   wait_for_database_table testdb public spatial_ref_sys
-  import_dump $DUMP_ROUTES_FILENAME jore4e2e
-  import_dump $DUMP_TIMETABLES_FILENAME timetablesdb
-  import_dump $DUMP_STOPS_FILENAME stopdb
+  import_dump $DUMP_MAIN_FILENAME jore4main
 
   start_docker_containers "${DOCKER_IMAGES[@]}" "${additional_images[@]}"
 
