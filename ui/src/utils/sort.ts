@@ -51,14 +51,14 @@ export function compareValues<ValueT>(
 
   if (a === null && b !== null) {
     return nullOrder === 'NullsLast'
-      ? Number.NEGATIVE_INFINITY
-      : Number.POSITIVE_INFINITY;
+      ? Number.POSITIVE_INFINITY
+      : Number.NEGATIVE_INFINITY;
   }
 
   if (b === null && a !== null) {
     return nullOrder === 'NullsLast'
-      ? Number.POSITIVE_INFINITY
-      : Number.NEGATIVE_INFINITY;
+      ? Number.NEGATIVE_INFINITY
+      : Number.POSITIVE_INFINITY;
   }
 
   return 0;
